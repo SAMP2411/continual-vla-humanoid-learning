@@ -1,0 +1,25 @@
+name: Simulation lab CPU tests
+on:
+  push:
+    paths: ['simlab/**', '.github/workflows/simlab.yml']
+  pull_request:
+    paths: ['simlab/**', '.github/workflows/simlab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r simlab/requirements.txt
+      - run: python -m unittest discover -s simlab/tests -v
+      - run: python simlab/lab.py compare --out ci-runs --epochs 3 --samples 64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulation-smoke-results
+          path: ci-runs/

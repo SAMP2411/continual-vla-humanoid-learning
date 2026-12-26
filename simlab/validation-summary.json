@@ -1,0 +1,50 @@
+{
+  "runs": [
+    {
+      "strategy": "sequential",
+      "seed": 7,
+      "final_success": 0.390625,
+      "forgetting": 0.609375
+    },
+    {
+      "strategy": "replay",
+      "seed": 7,
+      "final_success": 1.0,
+      "forgetting": 0.0
+    },
+    {
+      "strategy": "sequential",
+      "seed": 21,
+      "final_success": 0.390625,
+      "forgetting": 0.609375
+    },
+    {
+      "strategy": "replay",
+      "seed": 21,
+      "final_success": 1.0,
+      "forgetting": 0.0
+    },
+    {
+      "strategy": "sequential",
+      "seed": 42,
+      "final_success": 0.4270833333333333,
+      "forgetting": 0.5729166666666666
+    },
+    {
+      "strategy": "replay",
+      "seed": 42,
+      "final_success": 0.984375,
+      "forgetting": 0.015625
+    }
+  ],
+  "means": {
+    "sequential": {
+      "final_success": 0.40277777777777773,
+      "forgetting": 0.5972222222222222
+    },
+    "replay": {
+      "final_success": 0.9947916666666666,
+      "forgetting": 0.005208333333333333
+    }
+  }
+}
