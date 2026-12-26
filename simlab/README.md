@@ -102,3 +102,12 @@ Registry entries are addressed by checkpoint SHA-256. A gate failure leaves the 
 6. Monitor success drift across simulation scenes and version data and model releases; promote only after regression tests.
 
 No physical robot or company data is necessary. A live cloud run, genuine physics integration, pretrained VLA and production multi-user services remain unverified future work, not features of this baseline.
+
+### Visualize the released model
+
+```powershell
+python simlab/visualize.py --registry my-first-pipeline/registry --out simulation-replay.html
+Start-Process .\simulation-replay.html
+```
+
+The generated offline HTML depicts actual trained-policy commands, target locations, joint movement and errors across 12 illustrative episodes. It is not a recorded or generated video.
