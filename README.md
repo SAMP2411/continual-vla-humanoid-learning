@@ -84,3 +84,7 @@ off. This model has fixed feet and one shared ankle hinge.
 - Add independent leg and torso joints, then evaluate walking with reinforcement learning.
 - Connect visual observations and language commands to humanoid control.
 - Build a local experiment dashboard for comparing runs.
+
+## Experiment dashboard
+
+Generate a local read-only report over completed arm, balance, and registry artifacts. See [Dashboard and monitoring lab](simlab/DASHBOARD.md) for commands, integrity checks and matched-run comparison.
