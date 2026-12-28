@@ -86,3 +86,11 @@ The [articulated standing exercise](simlab/README.md#humanoid-lesson-2---standin
 - Evaluate walking with reinforcement learning using the articulated model.
 - Connect visual observations and language commands to humanoid control.
 - Build a local experiment dashboard for comparing runs.
+
+## Experiment dashboard
+
+Generate a local read-only report over completed arm, balance, and registry artifacts. See [Dashboard and monitoring lab](simlab/DASHBOARD.md) for commands, integrity checks and matched-run comparison.
+
+## MLflow and Argo Workflows
+
+The [mandatory MLOps lab](simlab/mlops/README.md) connects the CPU benchmark to a real MLflow tracking server, native model registry and Argo Kubernetes DAG. Read the guide before running the free local cluster.

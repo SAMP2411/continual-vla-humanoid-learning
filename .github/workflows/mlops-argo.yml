@@ -1,0 +1,109 @@
+name: MLflow and Argo integration
+on:
+  push:
+    paths: ['simlab/mlops.py', 'simlab/track_balance.py', 'simlab/balance.*', 'simlab/physics.txt', 'simlab/lab.py', 'simlab/ops.py', 'simlab/dashboard.py', 'simlab/mlops/**', '.github/workflows/mlops-argo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mlops-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1.13.0
+        with:
+          cluster_name: simlab
+          version: v0.33.0
+      - name: Build CPU training and tracking image
+        run: |
+          docker build -f simlab/mlops/Dockerfile -t simlab-mlops:dev .
+          kind load docker-image simlab-mlops:dev --name simlab
+      - name: Install Argo Workflows
+        run: |
+          kubectl create namespace argo
+          kubectl apply --server-side -n argo -f https://github.com/argoproj/argo-workflows/releases/download/v4.1.8/quick-start-minimal.yaml
+          kubectl wait --for=condition=Established crd/workflows.argoproj.io --timeout=120s
+          kubectl -n argo rollout status deployment/workflow-controller --timeout=300s
+      - name: Start persistent MLflow server
+        run: |
+          kubectl apply -f simlab/mlops/services.yaml
+          kubectl -n argo rollout status deployment/simlab-mlflow --timeout=300s
+      - name: Run real Argo DAG and check result
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p mlops-evidence
+          name=$(kubectl create -f simlab/mlops/workflow.yaml -o jsonpath='{.metadata.name}')
+          echo "$name" > mlops-evidence/workflow-name.txt
+          for i in $(seq 1 160); do
+            phase=$(kubectl -n argo get workflow "$name" -o jsonpath='{.status.phase}')
+            echo "Workflow phase: ${phase:-Pending}"
+            case "$phase" in
+              Succeeded|Failed|Error) break ;;
+            esac
+            sleep 7
+          done
+          kubectl -n argo get workflow "$name" -o json > mlops-evidence/workflow.json
+          kubectl -n argo get pods -l workflows.argoproj.io/workflow="$name" -o wide > mlops-evidence/pods.txt
+          kubectl -n argo logs -l workflows.argoproj.io/workflow="$name" --all-containers --prefix --max-log-requests=20 > mlops-evidence/pod-logs.txt 2>&1 || true
+          test "$phase" = Succeeded
+      - name: Verify native MLflow model registry through REST
+        shell: bash
+        run: |
+          set -euo pipefail
+          kubectl -n argo port-forward service/simlab-mlflow 5000:5000 > mlops-evidence/port-forward.log 2>&1 &
+          pf=$!
+          trap 'kill "$pf" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS localhost:5000/health >/dev/null && break; sleep 1; done
+          curl -fsS --get --data-urlencode 'name=simlab-reaching-policy' http://localhost:5000/api/2.0/mlflow/registered-models/get > mlops-evidence/registered-model.json
+          curl -fsS --get --data-urlencode 'name=simlab-reaching-policy' --data-urlencode 'version=1' http://localhost:5000/api/2.0/mlflow/model-versions/get > mlops-evidence/model-version.json
+          python - <<'PY'
+          import json
+          v=json.load(open("mlops-evidence/model-version.json"))["model_version"]
+          assert v["status"]=="READY",v
+          print("Native model version verified:",v["name"],v["version"],v["status"])
+          PY
+      - name: Verify both experiments and save the isolated CI tracking store
+        shell: bash
+        run: |
+          set -euo pipefail
+          uid=$(python -c 'import json; print(json.load(open("mlops-evidence/workflow.json"))["metadata"]["uid"])')
+          kubectl -n argo exec -i deployment/simlab-mlflow -- python - "$uid" <<'PY'
+          import sqlite3, sys
+          from mlflow import MlflowClient
+          client = MlflowClient(tracking_uri="http://127.0.0.1:5000")
+          uid = sys.argv[1]
+          for name, count in [("simlab-continual-learning", 7), ("simlab-ankle-balance", 13)]:
+              experiment = client.get_experiment_by_name(name)
+              rows = client.search_runs([experiment.experiment_id], filter_string=f"tags.workflow_id = '{uid}'")
+              assert len(rows) == count and all(r.info.status == "FINISHED" for r in rows), name
+              print(name, len(rows), "finished")
+              if name == "simlab-ankle-balance":
+                  check, = [r for r in rows if r.info.run_name == "balance-verification"]
+                  assert check.data.metrics["holdout_recovered"] == 4
+                  assert check.data.metrics["baseline_recovered"] == 0
+              else:
+                  release, = [r for r in rows if r.info.run_name == "release-evidence"]
+                  assert client.get_model_version("simlab-reaching-policy", "1").run_id == release.info.run_id
+          with sqlite3.connect("file:/state/tracking.db?mode=ro", uri=True) as db, sqlite3.connect("/tmp/tracking.db") as backup:
+              db.backup(backup)
+          PY
+          kubectl -n argo exec deployment/simlab-mlflow -- cat /tmp/tracking.db > mlops-evidence/tracking.db
+          kubectl -n argo exec deployment/simlab-mlflow -- tar -C /state -cf - artifacts | tar -xf - -C mlops-evidence
+          test -d mlops-evidence/artifacts
+      - name: Diagnostics
+        if: always()
+        run: |
+          mkdir -p mlops-evidence
+          kubectl -n argo get pods,workflows,pvc -o wide > mlops-evidence/cluster.txt 2>&1 || true
+          kubectl -n argo logs deployment/workflow-controller --tail=150 > mlops-evidence/controller.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mlflow-argo-evidence
+          path: mlops-evidence/
+          if-no-files-found: warn

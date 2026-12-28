@@ -1,0 +1,107 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: simlab-learning-
+  namespace: argo
+spec:
+  entrypoint: pipeline
+  serviceAccountName: simlab-runner
+  activeDeadlineSeconds: 1200
+  parallelism: 2
+  arguments:
+    parameters:
+      - {name: epochs, value: "45"}
+      - {name: samples, value: "512"}
+  volumes:
+    - name: workspace
+      persistentVolumeClaim: {claimName: simlab-workspace}
+  templates:
+    - name: pipeline
+      dag:
+        tasks:
+          - name: train
+            template: train-one
+            arguments:
+              parameters:
+                - {name: strategy, value: "{{item.strategy}}"}
+                - {name: seed, value: "{{item.seed}}"}
+            withItems:
+              - {strategy: sequential, seed: "7"}
+              - {strategy: replay, seed: "7"}
+              - {strategy: sequential, seed: "21"}
+              - {strategy: replay, seed: "21"}
+              - {strategy: sequential, seed: "42"}
+              - {strategy: replay, seed: "42"}
+          - name: mlflow-track
+            dependencies: [train]
+            template: track
+          - name: verify-balance
+            dependencies: [mlflow-track]
+            template: balance
+          - name: quality-gate-and-register
+            dependencies: [mlflow-track]
+            template: release
+    - name: train-one
+      inputs:
+        parameters:
+          - {name: strategy}
+          - {name: seed}
+      retryStrategy:
+        limit: "1"
+        retryPolicy: Always
+      container:
+        image: simlab-mlops:dev
+        imagePullPolicy: IfNotPresent
+        command: [python, simlab/mlops.py, train]
+        args: ["--root", "/data/{{workflow.uid}}", "--strategy", "{{inputs.parameters.strategy}}",
+               "--seed", "{{inputs.parameters.seed}}", "--epochs", "{{workflow.parameters.epochs}}",
+               "--samples", "{{workflow.parameters.samples}}", "--device", "numpy"]
+        resources:
+          requests: {cpu: "100m", memory: "256Mi"}
+          limits: {cpu: "1", memory: "512Mi"}
+        volumeMounts:
+          - {name: workspace, mountPath: /data}
+    - name: track
+      retryStrategy:
+        limit: "1"
+        retryPolicy: OnFailure
+      container:
+        image: simlab-mlops:dev
+        imagePullPolicy: IfNotPresent
+        command: [python, simlab/mlops.py, track]
+        args: ["--root", "/data/{{workflow.uid}}", "--workflow", "{{workflow.uid}}"]
+        env:
+          - {name: MLFLOW_TRACKING_URI, value: "http://simlab-mlflow.argo.svc.cluster.local:5000"}
+        resources:
+          requests: {cpu: "100m", memory: "512Mi"}
+          limits: {cpu: "1", memory: "1Gi"}
+        volumeMounts:
+          - {name: workspace, mountPath: /data}
+    - name: release
+      container:
+        image: simlab-mlops:dev
+        imagePullPolicy: IfNotPresent
+        command: [python, simlab/mlops.py, release]
+        args: ["--root", "/data/{{workflow.uid}}", "--workflow", "{{workflow.uid}}"]
+        env:
+          - {name: MLFLOW_TRACKING_URI, value: "http://simlab-mlflow.argo.svc.cluster.local:5000"}
+        resources:
+          requests: {cpu: "200m", memory: "512Mi"}
+          limits: {cpu: "2", memory: "2Gi"}
+        volumeMounts:
+          - {name: workspace, mountPath: /data}
+
+    - name: balance
+      retryStrategy:
+        limit: "1"
+        retryPolicy: OnFailure
+      container:
+        image: simlab-mlops:dev
+        imagePullPolicy: IfNotPresent
+        command: [python, simlab/track_balance.py]
+        args: ["--workflow", "{{workflow.uid}}"]
+        env:
+          - {name: MLFLOW_TRACKING_URI, value: "http://simlab-mlflow.argo.svc.cluster.local:5000"}
+        resources:
+          requests: {cpu: "100m", memory: "512Mi"}
+          limits: {cpu: "1", memory: "1Gi"}
