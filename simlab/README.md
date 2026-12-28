@@ -111,3 +111,24 @@ Start-Process .\simulation-replay.html
 ```
 
 The generated offline HTML depicts actual trained-policy commands, target locations, joint movement and errors across 12 illustrative episodes. It is not a recorded or generated video.
+
+## Humanoid lesson 1 — recovering balance
+
+From the repository root in PowerShell, use the same virtual environment as the arm lab.
+
+```powershell
+.\.venv\Scripts\python -m pip install -r simlab/requirements.txt -r simlab/physics.txt
+.\.venv\Scripts\python simlab/balance.py train simlab/runs/lesson1
+.\.venv\Scripts\python simlab/balance.py verify simlab/runs/lesson1
+.\.venv\Scripts\python simlab/balance.py watch simlab/runs/lesson1
+.\.venv\Scripts\python -m unittest discover -s simlab/tests
+```
+
+Only watch needs a desktop. Each training run requires a fresh directory.
+The physics exercise is independent of the arm model and runs locally on CPU.
+
+1. Open balance.xml. The feet stay fixed. A single hinge represents the two ankles together. The legs, torso, arms and head move as one rigid body. This isolates forward and backward balance and excludes stepping and lateral falls.
+2. Follow episode() in balance.py. Every 5 ms the controller reads lean and angular speed. The proportional gain pushes toward vertical. The derivative gain resists motion to reduce overshoot. MuJoCo limits torque to 150 Nm. Crossing 0.6 radians ends a trial as a fall.
+3. Inspect metrics.json. Twelve gain pairs compete on four starting angles. Recovery count comes first, then mean squared lean plus a small torque penalty. Compare trials with the same proportional gain to see what damping changes.
+4. The winner must recover from all four unseen starting angles in two seconds, ending within 0.01 radians of upright and below 0.03 radians/s. The zero-torque baseline shows whether the task needs active control. These deterministic cases measure a narrow range of starting conditions.
+5. A passing run gets release.json. Verification checks the metrics checksum, model XML, controller source and MuJoCo version before repeating the holdout. Keep the same environment for exact replay. Local checksums detect accidental changes and provide no authentication.

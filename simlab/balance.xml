@@ -1,0 +1,20 @@
+<mujoco model="ankle balance">
+  <option timestep="0.005"/>
+  <worldbody>
+    <geom type="plane" size="3 3 .1" rgba=".3 .4 .5 1"/>
+    <geom type="box" pos="0 .12 .05" size=".16 .07 .05"/>
+    <geom type="box" pos="0 -.12 .05" size=".16 .07 .05"/>
+    <body name="humanoid" pos="0 0 .1">
+      <joint name="ankles" axis="0 1 0" damping="2"/>
+      <geom type="capsule" fromto="0 .12 0 0 .12 .8" size=".06" mass="8"/>
+      <geom type="capsule" fromto="0 -.12 0 0 -.12 .8" size=".06" mass="8"/>
+      <geom type="box" pos="0 0 1.05" size=".1 .2 .26" mass="26" rgba=".15 .55 .8 1"/>
+      <geom type="sphere" pos="0 0 1.45" size=".12" mass="5"/>
+      <geom type="capsule" fromto="0 .26 1.25 0 .26 .65" size=".05" mass="3"/>
+      <geom type="capsule" fromto="0 -.26 1.25 0 -.26 .65" size=".05" mass="3"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor joint="ankles" ctrllimited="true" ctrlrange="-150 150"/>
+  </actuator>
+</mujoco>

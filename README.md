@@ -49,3 +49,38 @@ latency are in [results/summary.json](results/summary.json).
 
 This benchmark’s data, action space, and model are intentionally small. Its results do
 not transfer automatically to pretrained VLAs, simulators, or robotic systems.
+
+## Local simulation exercises
+
+The [simulation lab](simlab/README.md) includes a continual learning experiment
+with a two-joint arm and a separate MuJoCo exercise on fixed-foot humanoid
+balance. Both run on CPU. The lab guide walks through training, evaluation,
+release checks and visual replay.
+
+### Completed work and local test results
+
+The arm pipeline trains six models, evaluates them and registers a candidate
+after it passes a separate holdout check. Checkpoint writes now retry temporary
+Windows file locks. The MuJoCo exercise tunes a balance controller and verifies
+the saved results by replaying the holdout trials.
+
+On Windows with Python 3.11 and CPU execution, all 11 benchmark tests and
+all 6 simulation tests passed. The arm experiment used seeds 7, 21 and 42,
+45 epochs per task and 512 training samples per task.
+
+| Arm training method | Mean final success | Mean forgetting |
+| --- | ---: | ---: |
+| Sequential | 40.28% | 59.72 percentage points |
+| Experience replay | 99.48% | 0.52 percentage points |
+
+The preselected replay model (seed 7) passed all 288 independent holdout
+episodes, 96 per color. In the separate balance experiment, the tuned
+controller recovered from 4 of 4 held-out tilts versus 0 of 4 with the motor
+off. This model has fixed feet and one shared ankle hinge.
+
+### Remaining simulation work
+
+- Check desktop rendering visually. The replay loop was tested with a mock viewer.
+- Add independent leg and torso joints, then evaluate walking with reinforcement learning.
+- Connect visual observations and language commands to humanoid control.
+- Build a local experiment dashboard for comparing runs.

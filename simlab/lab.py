@@ -139,7 +139,7 @@ class Model:
             np.savez(file, **state)
             file.flush()
             os.fsync(file.fileno())
-        os.replace(tmp, path)
+        replace_file(tmp, path)
 
     def load(self, path):
         with np.load(path, allow_pickle=False) as data:
@@ -165,10 +165,22 @@ def evaluate(model, seed, n=64):
     return results
 
 
+def replace_file(tmp, path):
+    # Windows readers may briefly lock a newly written checkpoint.
+    for attempt in range(7):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if os.name != "nt" or attempt == 6:
+                raise
+            time.sleep(0.01 * 2**attempt)
+
+
 def atomic_json(path, value):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(value, indent=2, allow_nan=False), encoding="utf-8")
-    os.replace(tmp, path)
+    replace_file(tmp, path)
 
 
 def digest(x):
