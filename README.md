@@ -103,12 +103,18 @@ with a 2 cm tolerance. This tests single-action interpolation in simulation.
 shoulder policy. Moving the camera 2 cm reduced accurate pushes from 12 to
 7 out of 12. Recalibration restored all 12 without retraining.
 
-### Remaining simulation work
+### Closed-loop control, adaptation and walking
 
-- Check desktop rendering visually. The replay loop was tested with a mock viewer.
-- Evaluate walking with reinforcement learning using the articulated model.
-- Connect visual observations and language commands to humanoid control.
-- Build a local experiment dashboard for comparing runs.
+[Run the seven-stage CPU lab](simlab/CLOSED_LOOP.md) or inspect the
+[private Humanoid lab](https://simlab-robotics.samarthp2411.chatgpt.site/#latest).
+With a 0.10 radian motor offset, camera feedback reached 12 of 12 goals
+versus 1 of 12 from one image. A separate reward-based gait search produced
+six upright six-second walks. The release audit and command runner operate
+locally. All 11 benchmark and 25 simulation tests passed with rendering enabled.
+
+The language parser supports three distances on a single slider. General
+pretrained VLA fine-tuning, unconstrained manipulation and real-world
+deployment remain outside the verified results.
 
 ## Experiment dashboard
 
