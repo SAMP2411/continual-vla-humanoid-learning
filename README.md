@@ -90,6 +90,13 @@ for the simulator and controller. At 42 cm the block moved only 5.7 cm,
 below the 8 cm threshold. The MLflow retry reused the original run ID.
 The new Argo stage was checked statically and awaits cluster execution.
 
+### Imitation learning
+
+[Lesson 4](simlab/IMITATION.md) trains a small neural network to imitate
+shoulder commands on CPU. On 12 held-out rail positions it achieved 12
+accurate pushes versus 2 for the fixed controller. The goal was 10 cm
+with a 2 cm tolerance. This tests single-action interpolation in simulation.
+
 ### Remaining simulation work
 
 - Check desktop rendering visually. The replay loop was tested with a mock viewer.

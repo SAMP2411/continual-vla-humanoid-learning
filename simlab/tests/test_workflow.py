@@ -19,6 +19,11 @@ class WorkflowTests(unittest.TestCase):
         for filename in ["standing.py", "standing.xml", "push.py", "track_humanoid.py"]:
             self.assertIn("simlab/" + filename, dockerfile)
             self.assertTrue((lab / filename).is_file())
+        clone = tasks["clone-shoulder"]
+        self.assertEqual(clone["dependencies"], ["verify-humanoid"])
+        command = templates[clone["template"]]["container"]["command"]
+        self.assertEqual(command, ["python", "simlab/imitate.py"])
+        self.assertIn(command[1], dockerfile)
         workflow = lab.parent / ".github/workflows/mlops-argo.yml"
         steps = yaml.safe_load(workflow.read_text())["jobs"]["end-to-end"]["steps"]
         checks = next(s["run"] for s in steps if "simlab-humanoid" in s.get("run", ""))

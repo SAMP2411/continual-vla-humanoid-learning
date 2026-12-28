@@ -18,38 +18,64 @@ img,input{width:100%;accent-color:#69decb}img{border-radius:12px}
 button{border:none;background:#69decb;color:#132432;font:bold 16px system-ui;
 border-radius:8px;padding:.6em 1em;margin:10px 12px 0 0}output{display:inline-block}
 p{color:#bfccd5;line-height:1.55}</style>
-<small>SIMLAB &nbsp; / &nbsp; MUJOCO &nbsp; / &nbsp; 03</small>
-<h1>Can the robot push without falling?</h1>
-<p>Watch the right arm touch the orange block. The rail allows horizontal movement only.
-Compare both trials from the same 28 cm starting position.</p>
+<small>SIMLAB &nbsp; / &nbsp; MUJOCO &nbsp; / &nbsp; LESSON</small>
+<h1>QUESTION</h1>
+<p>Compare both trials from a START cm starting position.
+The orange block moves on a horizontal rail.</p>
 <img id=frame alt="Standing robot beside a sliding block">
 <input id=timeline type=range min=0 max=59 value=0 aria-label="Simulation frame">
-<button id=play>Play</button><button id=mode>Show idle arm</button><output id=stats></output>
-<p>Pause at first contact. The arm is already moving, but the block only starts moving
-once the arm reaches it. The shoulder follows a fixed schedule with no camera feedback.</p>
+<button id=play>Play</button><button id=mode>Show SECOND</button><output id=stats></output>
+<p>NOTE</p>
 <script>
 const runs=DATA;
 let trial=0,i=0,timer;
 function show(){
  const [img,t,cm,contact]=runs[trial][i];
  frame.src='data:image/jpeg;base64,'+img; timeline.value=i;
- stats.textContent=t.toFixed(2)+' s   /   '+cm.toFixed(1)+' cm moved   /   '+
+ stats.textContent=(trial?'SECOND':'FIRST')+' / '+t.toFixed(2)+' s   /   '+
+ cm.toFixed(1)+' cm moved   /   '+
  (contact?'Contact observed':'No contact yet');
 }
 function stop(){clearInterval(timer);timer=null;play.textContent='Play'}
 play.onclick=()=>{if(timer)return stop();if(i===59)i=0;show();play.textContent='Pause';
 timer=setInterval(()=>{i++;show();if(i===59)stop()},40)}
 timeline.oninput=()=>{stop();i=+timeline.value;show()}
-mode.onclick=()=>{trial=1-trial;mode.textContent=trial?'Show push':'Show idle arm';show()}
+mode.onclick=()=>{trial=1-trial;mode.textContent=trial?'Show FIRST':'Show SECOND';show()}
 show()
 </script>"""
 
 
-def render(path):
+def render(path, policy=None):
+    if policy:
+        from imitate import predict
+
+        start = 0.42
+        angles = (predict(json.loads(policy.read_text()), start), 0.85)
+        labels = (
+            "04",
+            "Can the robot push exactly 10 cm?",
+            "Learned",
+            "Fixed",
+            "Pause at the end and switch controllers. The network chooses a shoulder angle"
+            " once from the starting position. Neither controller sees the camera.",
+        )
+    else:
+        start = 0.28
+        angles = (0.85, 0)
+        labels = (
+            "03",
+            "Can the robot push without falling?",
+            "Push",
+            "Idle arm",
+            "Pause at first contact. The block starts moving when the arm reaches it.",
+        )
+    page = PAGE.replace("START", str(round(start * 100)))
+    for key, value in zip(("LESSON", "QUESTION", "FIRST", "SECOND", "NOTE"), labels, strict=True):
+        page = page.replace(key, value)
     mj = push.mj
     model = mj.MjModel.from_xml_string(push.scene())
-    model.vis.headlight.ambient[:] = .55
-    model.vis.headlight.diffuse[:] = .85
+    model.vis.headlight.ambient[:] = 0.55
+    model.vis.headlight.diffuse[:] = 0.85
     camera = mj.MjvCamera()
     mj.mjv_defaultCamera(camera)
     camera.lookat[:] = (0.15, 0, 0.87)
@@ -63,17 +89,19 @@ def render(path):
             Image.fromarray(renderer.render()).save(stream, "JPEG", quality=86)
             encoded = base64.b64encode(stream.getvalue()).decode()
             runs[-1].append(
-                [encoded, data.time, 100 * (data.joint("rail").qpos[0] - 0.28), contact]
+                [encoded, data.time, 100 * (data.joint("rail").qpos[0] - start), contact]
             )
 
-        for angle in (0.85, 0):
+        for angle in angles:
             runs.append([])
-            print(push.trial(model, 0.28, angle, sample))
+            print(push.trial(model, start, angle, sample))
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(PAGE.replace("DATA", json.dumps(runs)), encoding="utf-8")
+    path.write_text(page.replace("DATA", json.dumps(runs)), encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    render(parser.parse_args().output)
+    parser.add_argument("--policy", type=Path)
+    args = parser.parse_args()
+    render(args.output, args.policy)

@@ -41,6 +41,9 @@ spec:
           - name: verify-humanoid
             dependencies: [verify-balance]
             template: humanoid
+          - name: clone-shoulder
+            dependencies: [verify-humanoid]
+            template: imitation
           - name: quality-gate-and-register
             dependencies: [mlflow-track]
             template: release
@@ -117,6 +120,21 @@ spec:
         image: simlab-mlops:dev
         imagePullPolicy: IfNotPresent
         command: [python, simlab/track_humanoid.py]
+        args: ["--workflow", "{{workflow.uid}}"]
+        env:
+          - {name: MLFLOW_TRACKING_URI, value: "http://simlab-mlflow.argo.svc.cluster.local:5000"}
+        resources:
+          requests: {cpu: "100m", memory: "512Mi"}
+          limits: {cpu: "1", memory: "1Gi"}
+
+    - name: imitation
+      retryStrategy:
+        limit: "1"
+        retryPolicy: OnFailure
+      container:
+        image: simlab-mlops:dev
+        imagePullPolicy: IfNotPresent
+        command: [python, simlab/imitate.py]
         args: ["--workflow", "{{workflow.uid}}"]
         env:
           - {name: MLFLOW_TRACKING_URI, value: "http://simlab-mlflow.argo.svc.cluster.local:5000"}
