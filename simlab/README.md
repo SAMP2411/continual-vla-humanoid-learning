@@ -132,3 +132,32 @@ The physics exercise is independent of the arm model and runs locally on CPU.
 3. Inspect metrics.json. Twelve gain pairs compete on four starting angles. Recovery count comes first, then mean squared lean plus a small torque penalty. Compare trials with the same proportional gain to see what damping changes.
 4. The winner must recover from all four unseen starting angles in two seconds, ending within 0.01 radians of upright and below 0.03 radians/s. The zero-torque baseline shows whether the task needs active control. These deterministic cases measure a narrow range of starting conditions.
 5. A passing run gets release.json. Verification checks the metrics checksum, model XML, controller source and MuJoCo version before repeating the holdout. Keep the same environment for exact replay. Local checksums detect accidental changes and provide no authentication.
+
+## Humanoid lesson 2 - standing on movable feet
+
+Run from the repository root. Use a fresh directory for each evaluation.
+
+```powershell
+.\.venv\Scripts\python simlab/standing.py evaluate simlab/runs/standing-lesson
+.\.venv\Scripts\python simlab/standing.py verify simlab/runs/standing-lesson
+(Get-Content simlab/runs/standing-lesson/metrics.json -Raw | ConvertFrom-Json).controlled | Format-Table
+```
+
+Open standing.xml. The free joint lets the pelvis translate and rotate. Ground
+contact supports the feet. Seven position servos hold the waist and each hip,
+knee and ankle at zero radians. Joint stiffness restores posture and damping
+slows the return. The arms are rigid and the hinges allow pitch only.
+
+In standing.py each trial settles for 0.5 seconds, then receives a 0.1 second
+torso push along the forward axis. A 120 N push supplies 12 N s of impulse.
+Compare the peak horizontal pelvis displacement after opposite pushes.
+During three seconds of recovery, sampled pelvis height must stay above
+0.75 m. At the end both feet must touch the ground, torso tilt must be under
+3 degrees, pelvis speed under 0.02 m/s and angular rates under 0.05 rad/s.
+
+Local CPU results were 8/8 recoveries with control and 0/8 with actuation
+disabled. These are fixed regression cases, including forces used during
+development. They do not measure walking or generalization to new pushes.
+The release check requires eight controlled recoveries and a lower passive
+score. Failed gates retain metrics. Verification checks the saved checksum
+and repeats the experiment in the same environment.

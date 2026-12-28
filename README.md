@@ -65,7 +65,7 @@ Windows file locks. The MuJoCo exercise tunes a balance controller and verifies
 the saved results by replaying the holdout trials.
 
 On Windows with Python 3.11 and CPU execution, all 11 benchmark tests and
-all 6 simulation tests passed. The arm experiment used seeds 7, 21 and 42,
+all 8 simulation tests passed. The arm experiment used seeds 7, 21 and 42,
 45 epochs per task and 512 training samples per task.
 
 | Arm training method | Mean final success | Mean forgetting |
@@ -78,9 +78,11 @@ episodes, 96 per color. In the separate balance experiment, the tuned
 controller recovered from 4 of 4 held-out tilts versus 0 of 4 with the motor
 off. This model has fixed feet and one shared ankle hinge.
 
+The [articulated standing exercise](simlab/README.md#humanoid-lesson-2---standing-on-movable-feet) adds independent hip, knee, ankle and waist control. It recovered from 8/8 scripted pushes versus 0/8 without actuation.
+
 ### Remaining simulation work
 
 - Check desktop rendering visually. The replay loop was tested with a mock viewer.
-- Add independent leg and torso joints, then evaluate walking with reinforcement learning.
+- Evaluate walking with reinforcement learning using the articulated model.
 - Connect visual observations and language commands to humanoid control.
 - Build a local experiment dashboard for comparing runs.

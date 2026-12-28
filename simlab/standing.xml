@@ -1,0 +1,57 @@
+<mujoco model="Standing biped">
+  <compiler angle="radian"/>
+  <option timestep=".002" integrator="implicitfast"/>
+  <default>
+    <joint axis="0 1 0" damping="5" armature=".1"/>
+    <geom type="capsule" size=".055" rgba=".2 .6 .8 1" condim="3"/>
+    <position kp="1800" kv="100" forcerange="-140 140"/>
+  </default>
+  <worldbody>
+    <light pos="0 -2 4"/>
+    <geom name="floor" type="plane" size="4 4 .1" rgba=".4 .45 .5 1"/>
+    <body name="pelvis" pos="0 0 .88">
+      <freejoint/>
+      <geom type="box" size=".09 .16 .06" mass="6"/>
+      <body name="torso">
+        <joint name="waist" range="-.5 .5"/>
+        <geom type="box" pos="0 0 .26" size=".1 .18 .2" mass="18"/>
+        <geom type="sphere" pos="0 0 .59" size=".12" mass="4"/>
+        <geom fromto="0 .24 .42 0 .24 -.1" mass="2"/>
+        <geom fromto="0 -.24 .42 0 -.24 -.1" mass="2"/>
+      </body>
+      <body name="left" pos="0 .12 0">
+        <joint name="left_hip" range="-1 1"/>
+        <geom fromto="0 0 0 0 0 -.4" mass="5"/>
+        <body pos="0 0 -.4">
+          <joint name="left_knee" range="-.05 1.8"/>
+          <geom fromto="0 0 0 0 0 -.4" mass="4"/>
+          <body name="left_foot" pos="0 0 -.4">
+            <joint name="left_ankle" range="-.6 .6"/>
+            <geom type="box" size=".16 .075 .04" pos="0 0 -.04" mass="2" rgba=".2 .3 .4 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="right" pos="0 -.12 0">
+        <joint name="right_hip" range="-1 1"/>
+        <geom fromto="0 0 0 0 0 -.4" mass="5"/>
+        <body pos="0 0 -.4">
+          <joint name="right_knee" range="-.05 1.8"/>
+          <geom fromto="0 0 0 0 0 -.4" mass="4"/>
+          <body name="right_foot" pos="0 0 -.4">
+            <joint name="right_ankle" range="-.6 .6"/>
+            <geom type="box" size=".16 .075 .04" pos="0 0 -.04" mass="2" rgba=".2 .3 .4 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="waist"/>
+    <position joint="left_hip"/>
+    <position joint="left_knee"/>
+    <position joint="left_ankle"/>
+    <position joint="right_hip"/>
+    <position joint="right_knee"/>
+    <position joint="right_ankle"/>
+  </actuator>
+</mujoco>
