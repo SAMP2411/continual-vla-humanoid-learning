@@ -65,7 +65,7 @@ Windows file locks. The MuJoCo exercise tunes a balance controller and verifies
 the saved results by replaying the holdout trials.
 
 On Windows with Python 3.11 and CPU execution, all 11 benchmark tests and
-all 8 simulation tests passed. The arm experiment used seeds 7, 21 and 42,
+all 18 simulation and MLOps tests passed. The arm experiment used seeds 7, 21 and 42,
 45 epochs per task and 512 training samples per task.
 
 | Arm training method | Mean final success | Mean forgetting |
@@ -79,6 +79,16 @@ controller recovered from 4 of 4 held-out tilts versus 0 of 4 with the motor
 off. This model has fixed feet and one shared ankle hinge.
 
 The [articulated standing exercise](simlab/README.md#humanoid-lesson-2---standing-on-movable-feet) adds independent hip, knee, ankle and waist control. It recovered from 8/8 scripted pushes versus 0/8 without actuation.
+
+### Humanoid manipulation and tracking
+
+[Lesson 3](simlab/PUSH.md) connects articulated standing to a shoulder-driven
+push, a local replay, MLflow evidence and an Argo verification job. The
+scripted arm moved the slider 15.7 to 27.7 cm in four deterministic trials.
+The stationary arm produced zero displacement. These are regression tests
+for the simulator and controller. At 42 cm the block moved only 5.7 cm,
+below the 8 cm threshold. The MLflow retry reused the original run ID.
+The new Argo stage was checked statically and awaits cluster execution.
 
 ### Remaining simulation work
 

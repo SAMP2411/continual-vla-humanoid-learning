@@ -25,7 +25,7 @@ class MLOpsTests(unittest.TestCase):
     def test_real_tracking_idempotency(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            uri=f"sqlite:///{(root/'tracking.db').as_posix()}"
+            uri=f"sqlite:///file:{root.name}?mode=memory&cache=shared&uri=true"
             client=mlops.get_client(uri)
             experiment=mlops.exp_id(client,(root/"artifacts").as_uri())
             f=root/"evidence.txt"

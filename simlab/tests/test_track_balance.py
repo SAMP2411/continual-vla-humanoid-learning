@@ -14,7 +14,7 @@ class BalanceTrackingTests(unittest.TestCase):
         import track_balance as job
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            uri = f"sqlite:///{(root / 'db.sqlite').as_posix()}"
+            uri = f"sqlite:///file:{root.name}?mode=memory&cache=shared&uri=true"
             location = (root / "files").as_uri()
             with self.assertRaisesRegex(ValueError, "mandatory"):
                 job.run("test", None)
