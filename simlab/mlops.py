@@ -64,14 +64,14 @@ def get_client(uri):
     return MlflowClient(tracking_uri=uri)
 
 
-def exp_id(client, artifact_location=None):
-    e = client.get_experiment_by_name(EXPERIMENT)
+def exp_id(client, artifact_location=None, *, name=EXPERIMENT):
+    e = client.get_experiment_by_name(name)
     if e is not None:
         return e.experiment_id
     try:
-        return client.create_experiment(EXPERIMENT, artifact_location=artifact_location)
+        return client.create_experiment(name, artifact_location=artifact_location)
     except Exception:
-        e = client.get_experiment_by_name(EXPERIMENT)
+        e = client.get_experiment_by_name(name)
         if e is None:
             raise
         return e.experiment_id

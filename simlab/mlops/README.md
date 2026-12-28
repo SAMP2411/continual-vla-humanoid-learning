@@ -128,3 +128,44 @@ shared deployment.
 - https://mlflow.org/docs/latest/self-hosting/security/network/
 - https://argo-workflows.readthedocs.io/en/latest/quick-start/
 - https://argo-workflows.readthedocs.io/en/latest/service-accounts/
+
+## Compare the two simulations
+
+After tracking the six arm policies, Argo starts two jobs in parallel.
+The arm release checks only the arm policy. The independent verify-balance
+job runs a headless fixed-foot MuJoCo experiment and checks the chosen gains
+on four unseen tilts. Both must finish for the whole workflow to succeed.
+The arm can already be registered if balance fails. The balance job never
+publishes an arm model. A retry regenerates its small sweep and reuses
+completed MLflow records under the same workflow ID and evidence hash.
+
+With the previous standalone MLflow terminal running, in the second terminal:
+
+```powershell
+python -m pip install -r simlab/physics.txt
+python simlab/track_balance.py --workflow local-01
+```
+
+Open **simlab-ankle-balance**. Compare kp-800-kd-100 and kp-1600-kd-100.
+Kp controls the restoring torque for a given tilt. Kd brakes motion. Rank
+training runs by train_recovered first, then by lower train_loss. Only
+balance-verification shows holdout_recovered and baseline_recovered.
+Open its Artifacts to inspect the XML, controller, metrics and release receipt.
+This is a deterministic one-hinge controller sweep. It cannot measure walking
+or lateral balance. The check is separate from the arm's learning metrics.
+
+### Reopen an exact Argo run after CI ends
+
+Download the mlflow-argo-evidence artifact from a successful integration run
+and extract it into an empty folder. It contains only the ephemeral simulation
+cluster's tracking store and job diagnostics. From that folder, in a Python
+3.12 environment with MLflow 3.19.0 installed, run
+
+```powershell
+$env:MLFLOW_DISABLE_TELEMETRY = "true"
+mlflow server --host 127.0.0.1 --port 5001 --workers 1 --backend-store-uri sqlite:///tracking.db --serve-artifacts --artifacts-destination ./artifacts
+```
+
+Open http://127.0.0.1:5001 and match the workflow_id tag to metadata.uid
+in workflow.json. The server opens a local snapshot. The CI cluster has
+already shut down. Only load Python models from sources you trust.

@@ -1,7 +1,7 @@
 name: MLflow and Argo integration
 on:
   push:
-    paths: ['simlab/mlops.py', 'simlab/mlops/**', '.github/workflows/mlops-argo.yml']
+    paths: ['simlab/mlops.py', 'simlab/track_balance.py', 'simlab/balance.*', 'simlab/physics.txt', 'simlab/lab.py', 'simlab/ops.py', 'simlab/dashboard.py', 'simlab/mlops/**', '.github/workflows/mlops-argo.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -67,6 +67,34 @@ jobs:
           assert v["status"]=="READY",v
           print("Native model version verified:",v["name"],v["version"],v["status"])
           PY
+      - name: Verify both experiments and save the isolated CI tracking store
+        shell: bash
+        run: |
+          set -euo pipefail
+          uid=$(python -c 'import json; print(json.load(open("mlops-evidence/workflow.json"))["metadata"]["uid"])')
+          kubectl -n argo exec -i deployment/simlab-mlflow -- python - "$uid" <<'PY'
+          import sqlite3, sys
+          from mlflow import MlflowClient
+          client = MlflowClient(tracking_uri="http://127.0.0.1:5000")
+          uid = sys.argv[1]
+          for name, count in [("simlab-continual-learning", 7), ("simlab-ankle-balance", 13)]:
+              experiment = client.get_experiment_by_name(name)
+              rows = client.search_runs([experiment.experiment_id], filter_string=f"tags.workflow_id = '{uid}'")
+              assert len(rows) == count and all(r.info.status == "FINISHED" for r in rows), name
+              print(name, len(rows), "finished")
+              if name == "simlab-ankle-balance":
+                  check, = [r for r in rows if r.info.run_name == "balance-verification"]
+                  assert check.data.metrics["holdout_recovered"] == 4
+                  assert check.data.metrics["baseline_recovered"] == 0
+              else:
+                  release, = [r for r in rows if r.info.run_name == "release-evidence"]
+                  assert client.get_model_version("simlab-reaching-policy", "1").run_id == release.info.run_id
+          with sqlite3.connect("file:/state/tracking.db?mode=ro", uri=True) as db, sqlite3.connect("/tmp/tracking.db") as backup:
+              db.backup(backup)
+          PY
+          kubectl -n argo exec deployment/simlab-mlflow -- cat /tmp/tracking.db > mlops-evidence/tracking.db
+          kubectl -n argo exec deployment/simlab-mlflow -- tar -C /state -cf - artifacts | tar -xf - -C mlops-evidence
+          test -d mlops-evidence/artifacts
       - name: Diagnostics
         if: always()
         run: |

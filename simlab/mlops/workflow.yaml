@@ -35,6 +35,9 @@ spec:
           - name: mlflow-track
             dependencies: [train]
             template: track
+          - name: verify-balance
+            dependencies: [mlflow-track]
+            template: balance
           - name: quality-gate-and-register
             dependencies: [mlflow-track]
             template: release
@@ -87,3 +90,18 @@ spec:
           limits: {cpu: "2", memory: "2Gi"}
         volumeMounts:
           - {name: workspace, mountPath: /data}
+
+    - name: balance
+      retryStrategy:
+        limit: "1"
+        retryPolicy: OnFailure
+      container:
+        image: simlab-mlops:dev
+        imagePullPolicy: IfNotPresent
+        command: [python, simlab/track_balance.py]
+        args: ["--workflow", "{{workflow.uid}}"]
+        env:
+          - {name: MLFLOW_TRACKING_URI, value: "http://simlab-mlflow.argo.svc.cluster.local:5000"}
+        resources:
+          requests: {cpu: "100m", memory: "512Mi"}
+          limits: {cpu: "1", memory: "1Gi"}
