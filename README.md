@@ -97,6 +97,12 @@ shoulder commands on CPU. On 12 held-out rail positions it achieved 12
 accurate pushes versus 2 for the fixed controller. The goal was 10 cm
 with a 2 cm tolerance. This tests single-action interpolation in simulation.
 
+### Camera-based perception
+
+[Lesson 5](simlab/CAMERA.md) uses rendered RGB frames to drive the frozen
+shoulder policy. Moving the camera 2 cm reduced accurate pushes from 12 to
+7 out of 12. Recalibration restored all 12 without retraining.
+
 ### Remaining simulation work
 
 - Check desktop rendering visually. The replay loop was tested with a mock viewer.
