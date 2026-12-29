@@ -44,3 +44,41 @@ The earlier imitation baseline used different starts and scoring checks.
 Do not promote this row or infer a GPU result from the local numbers.
 The JSON evidence includes each trial and actual hardware. The Argo run
 verifies the existing four CPU experiments separately from GPU training.
+
+## Kaggle T4 and camera feedback
+
+The free Kaggle run used revision 7006cc4 and one Tesla T4 with Torch 2.8.0+cu126.
+The original 12 trials improved from 3 hits (7.095 cm MAE) to 8 (1.629 cm).
+The CPU baseline scored 9 with a higher mean error. Keep both experimental.
+The action row SHA-256 is e821bd9ae9ee8a6635ad0edb6d164a55d7f433aa44e867d54aa5308ab636423f.
+The local MLflow run is 5f4b99cdd15d4f4e9baae3e7e5eaef41.
+
+Use the extracted archive and the existing lesson 5 camera calibration.
+Choose new output names on repeat runs. The holdout uses local CPU inference,
+a disk-backed FP32 copy and previously unseen starts of 25.5, 27, 31 and 35 cm.
+
+```powershell
+$g = 'simlab/runs/kaggle-1798565670'
+$v = 'simlab/runs/robotics/camera/lesson-5/vision.json'
+$ops = 'simlab/runs/ops-env/Scripts/python.exe'
+simlab/runs/vla/env/Scripts/python.exe simlab/smol_holdout.py simlab/runs/vla "$g/shoulder.safetensors" "$g/new-plans.json"
+& $ops simlab/smol_feedback.py "$g/metrics.json" $v "$g/replay-original.json"
+& $ops simlab/smol_feedback.py "$g/new-plans.json" $v "$g/replay-new.json" --fresh
+```
+
+Local MuJoCo replay uses the same three-second motion schedule across controllers.
+The model plans once. A separate visual controller corrects shortfalls and cannot undo overshoot.
+The shorter approach subtracts 0.1 rad from the plan before feedback starts.
+
+| Set | Motor offset (rad) | Plan only | Camera | Shorter + camera |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0 | 8 | 9 | 12 |
+| Original | 0.1 | 3 | 12 | 11 |
+| Additional | 0 | 6 | 6 | 12 |
+| Additional | 0.1 | 6 | 12 | 12 |
+
+Each cell counts 12 trials. The 47/48 result includes the original cases used to
+design the shorter approach. The additional split alone scored 24/24.
+The miss at 33 cm under offset had contact and balance but failed the settling check.
+These are deterministic simulated pushes with one slider and three command distances.
+Next evaluate retention after learning a second task and test camera shifts before promotion.

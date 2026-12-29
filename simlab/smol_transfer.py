@@ -19,7 +19,7 @@ TEST = (25, 29, 33, 37)
 GOALS = (6, 10, 14)
 
 
-def backbone(cache, device):
+def backbone(cache, device, mapped=False):
     from accelerate import init_empty_weights
     from huggingface_hub import hf_hub_download, snapshot_download
     from lerobot.policies.smolvla.configuration_smolvla import SmolVLAConfig
@@ -58,9 +58,25 @@ def backbone(cache, device):
     # unused vocabulary head and embedding lookup at checkpoint precision.
     model.eval().requires_grad_(False).to(device=device)
     vlm = model.vlm_with_expert.get_vlm_model()
-    vlm.vision_model.float()
-    vlm.connector.float()
-    vlm.text_model.layers.float()
+    for module in (vlm.vision_model, vlm.connector, vlm.text_model.layers):
+        if not mapped:
+            module.float()
+            continue
+        # CPU evaluation can keep the FP32 copy on disk to limit Windows commit usage.
+        import tempfile
+
+        for param in module.parameters():
+            if param.dtype == torch.float32:
+                continue
+            with tempfile.NamedTemporaryFile(dir=cache, delete=False) as tmp:
+                path = Path(tmp.name)
+            try:
+                view = torch.from_file(
+                    str(path), shared=True, size=param.numel(), dtype=torch.float32
+                )
+                param.data = view.view_as(param).copy_(param)
+            finally:
+                path.unlink(missing_ok=True)
     return model
 
 

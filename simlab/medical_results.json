@@ -1,0 +1,260 @@
+[
+  {
+    "shift_mm": 0,
+    "steps": [
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left"
+    ],
+    "forward_m": 0.5458773850761718,
+    "min_pelvis_m": 0.7476784957307301,
+    "assist_nm": 41.85591803064946,
+    "items": {
+      "gauze": {
+        "success": true,
+        "wall_mm": 2.47,
+        "lift_mm": 90.73,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.44487178772324726,
+          0.00645611884204914,
+          0.7558922445797843
+        ]
+      },
+      "dressing": {
+        "success": true,
+        "wall_mm": 18.87,
+        "lift_mm": 90.54,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.5126022954282634,
+          -0.006012260999813008,
+          0.755892244579785
+        ]
+      }
+    },
+    "success": true
+  },
+  {
+    "shift_mm": -3.0,
+    "steps": [
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left"
+    ],
+    "forward_m": 0.5458833298995525,
+    "min_pelvis_m": 0.7476784957307301,
+    "assist_nm": 41.85591803064946,
+    "items": {
+      "gauze": {
+        "success": true,
+        "wall_mm": 0.83,
+        "lift_mm": 90.61,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.4437953568918037,
+          0.007056799181756271,
+          0.7558922445797844
+        ]
+      },
+      "dressing": {
+        "success": true,
+        "wall_mm": 18.79,
+        "lift_mm": 89.7,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.5124615246950173,
+          -0.006206976832461014,
+          0.7558922445797848
+        ]
+      }
+    },
+    "success": true
+  },
+  {
+    "shift_mm": 3.0,
+    "steps": [
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left"
+    ],
+    "forward_m": 0.5458809690497717,
+    "min_pelvis_m": 0.7476784957307301,
+    "assist_nm": 41.85591803064946,
+    "items": {
+      "gauze": {
+        "success": true,
+        "wall_mm": 2.55,
+        "lift_mm": 90.59,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.4449991296347601,
+          0.0064405405549836,
+          0.7558922445797848
+        ]
+      },
+      "dressing": {
+        "success": true,
+        "wall_mm": 18.49,
+        "lift_mm": 91.24,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.5127902356668392,
+          -0.005920851082361479,
+          0.7558922445797844
+        ]
+      }
+    },
+    "success": true
+  },
+  {
+    "shift_mm": -6.0,
+    "steps": [
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left"
+    ],
+    "forward_m": 0.5458862635925447,
+    "min_pelvis_m": 0.7476784957307301,
+    "assist_nm": 41.85591803064946,
+    "items": {
+      "gauze": {
+        "success": true,
+        "wall_mm": 0.91,
+        "lift_mm": 90.62,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.4438821400701536,
+          0.00704800209147372,
+          0.7558922445797848
+        ]
+      },
+      "dressing": {
+        "success": true,
+        "wall_mm": 18.75,
+        "lift_mm": 89.24,
+        "grip_samples": 207,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.5123246958795684,
+          -0.006258982749212131,
+          0.7558922445797849
+        ]
+      }
+    },
+    "success": true
+  },
+  {
+    "shift_mm": 6.0,
+    "steps": [
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left"
+    ],
+    "forward_m": 0.5458842703821638,
+    "min_pelvis_m": 0.7476784957307301,
+    "assist_nm": 41.85591803064946,
+    "items": {
+      "gauze": {
+        "success": true,
+        "wall_mm": 1.93,
+        "lift_mm": 90.64,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.44498598148079055,
+          0.006409239895928909,
+          0.7558922445797847
+        ]
+      },
+      "dressing": {
+        "success": true,
+        "wall_mm": 18.98,
+        "lift_mm": 91.19,
+        "grip_samples": 208,
+        "released": true,
+        "on_floor": true,
+        "position": [
+          0.5122928175106789,
+          -0.006000141678113923,
+          0.7558922445797844
+        ]
+      }
+    },
+    "success": true
+  },
+  {
+    "shift_mm": 0,
+    "steps": [
+      "right"
+    ],
+    "forward_m": 0.013920448915907935,
+    "min_pelvis_m": 0.5987027340168325,
+    "assist_nm": 0.0,
+    "items": {
+      "gauze": {
+        "success": false,
+        "wall_mm": -162.0,
+        "lift_mm": 0.0,
+        "grip_samples": 0,
+        "released": false,
+        "on_floor": false,
+        "position": [
+          0.419,
+          -0.19,
+          0.755892244581673
+        ]
+      },
+      "dressing": {
+        "success": false,
+        "wall_mm": -162.0,
+        "lift_mm": 0.0,
+        "grip_samples": 0,
+        "released": false,
+        "on_floor": false,
+        "position": [
+          0.419,
+          0.19,
+          0.755892244581673
+        ]
+      }
+    },
+    "success": false
+  }
+]

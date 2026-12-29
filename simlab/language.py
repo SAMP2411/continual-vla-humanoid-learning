@@ -84,6 +84,9 @@ def episode(model, renderer, cal, policy, start, text, feedback, bias, planner=N
         visual_trace=trace,
         moved=moved,
         error=error,
+        contact=bool(touched),
+        stable=bool(stable),
+        settled=bool(settled),
         success=bool(touched and stable and settled and error <= 0.02),
     )
 

@@ -17,6 +17,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r simlab/requirements.txt -r simlab/physics.txt
+      - name: Test G1 supply transfer with pinned models
+        run: |
+          pip install -r simlab/g1-requirements.txt
+          python simlab/g1_assets.py
+          python simlab/inspire_assets.py
+          python simlab/g1_medical.py --smoke
       - run: python -m unittest discover -s simlab/tests -v
       - run: python simlab/lab.py compare --out ci-runs --epochs 3 --samples 64
       - uses: actions/upload-artifact@v4

@@ -1,3 +1,18 @@
+## Unitree G1 medical supply simulation
+
+[Watch the replay](https://simlab-robotics.samarthp2411.chatgpt.site/?v=supplies#latest) · [Run the experiment](simlab/G1.md) · [Trial data](simlab/medical_results.json) · [SmolVLA and Kaggle](simlab/TRANSFER.md)
+
+The G1 takes seven balance-assisted steps, grasps two sealed supply cartons
+with simulated Inspire DFQ hands and releases them into a green box with a
+15 × 15 × 5 cm interior. Five assisted trials passed. The unassisted trial
+failed. The feedback loop reads simulator state. Camera-only control,
+independent balance and hardware evaluation remain open.
+
+Local verification passed 27 simulation tests plus 3 transfer tests in the VLA
+environment. The G1 smoke test uses pinned models. The full six-run sweep
+includes the unassisted control. See [the workbench notes](simlab/G1.md) and
+[the free GPU notebook](simlab/SmolVLA-Kaggle.ipynb).
+
 # Compact Continual Vision-Language Policy Benchmark
 
 **Status: locally complete benchmark; remote CI and release pending.**
