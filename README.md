@@ -1,17 +1,15 @@
-## Unitree G1 medical supply simulation
+## Unitree G1 | Camera-guided medical supply sorting
 
-[Watch the replay](https://simlab-robotics.samarthp2411.chatgpt.site/?v=supplies#latest) · [Run the experiment](simlab/G1.md) · [Trial data](simlab/medical_results.json) · [SmolVLA and Kaggle](simlab/TRANSFER.md)
+[Watch the simulation](https://simlab-robotics.samarthp2411.chatgpt.site/?v=stride#latest) | [Reproduce](simlab/G1.md) | [Trial records](simlab/stride_results.json) | [SmolVLA](simlab/TRANSFER.md)
 
-The G1 takes seven balance-assisted steps, grasps two sealed supply cartons
-with simulated Inspire DFQ hands and releases them into a green box with a
-15 × 15 × 5 cm interior. Five assisted trials passed. The unassisted trial
-failed. The feedback loop reads simulator state. Camera-only control,
-independent balance and hardware evaluation remain open.
-
-Local verification passed 27 simulation tests plus 3 transfer tests in the VLA
-environment. The G1 smoke test uses pinned models. The full six-run sweep
-includes the unassisted control. See [the workbench notes](simlab/G1.md) and
-[the free GPU notebook](simlab/SmolVLA-Kaggle.ipynb).
+The free-base G1 walked 53.4 cm in seven steps without external balance
+forces. Its Inspire DFQ fingers lifted a capped syringe model and a rigid
+catheter pack into a 15 x 15 x 5 cm green box. All three layouts passed
+(nominal and opposite 6 mm shifts). Disabling finger curl yielded zero
+placements. This scripted simulation uses calibrated RGB-D views, colored
+tags, simulator proprioception and simplified finger contacts. Remaining
+work includes unmarked objects, one-handed precision grips, flexible tubing
+and hardware validation. All 30 existing tests passed locally across the base, OpenGL and VLA runs.
 
 # Compact Continual Vision-Language Policy Benchmark
 

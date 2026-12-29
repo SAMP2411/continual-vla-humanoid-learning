@@ -24,7 +24,7 @@ def vec(v):
     return " ".join(map(str, v))
 
 
-def build():
+def build(xml_only=False):
     root = base.scene(xml_only=True)
     asset = root.find("asset")
     w = root.find("worldbody")
@@ -190,6 +190,8 @@ def build():
                 conaffinity="0",
             )
     root.find("option").attrib.update(cone="elliptic", impratio="12", timestep=".002")
+    if xml_only:
+        return root
     return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 

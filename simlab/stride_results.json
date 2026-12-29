@@ -1,0 +1,162 @@
+[
+  {
+    "forward_m": 0.5342,
+    "dx": 0.0,
+    "curl": 0.19,
+    "clearance_mm": [
+      31.1,
+      32.09,
+      32.02,
+      31.8,
+      31.86,
+      31.87,
+      31.85
+    ],
+    "min_pelvis_m": 0.7437,
+    "camera_updates": [
+      31,
+      31
+    ],
+    "peak_flex_rad": [
+      0.195,
+      0.192
+    ],
+    "lift_mm": [
+      103.9,
+      103.8
+    ],
+    "bilateral_ms": [
+      2098,
+      2100
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "release_check_failed": [
+      false,
+      false
+    ],
+    "success": true
+  },
+  {
+    "forward_m": 0.5343,
+    "dx": -0.006,
+    "curl": 0.19,
+    "clearance_mm": [
+      31.1,
+      32.09,
+      32.02,
+      31.8,
+      31.86,
+      31.87,
+      31.85
+    ],
+    "min_pelvis_m": 0.7437,
+    "camera_updates": [
+      31,
+      31
+    ],
+    "peak_flex_rad": [
+      0.195,
+      0.191
+    ],
+    "lift_mm": [
+      104.2,
+      103.8
+    ],
+    "bilateral_ms": [
+      2100,
+      2100
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "release_check_failed": [
+      false,
+      false
+    ],
+    "success": true
+  },
+  {
+    "forward_m": 0.5342,
+    "dx": 0.006,
+    "curl": 0.19,
+    "clearance_mm": [
+      31.1,
+      32.09,
+      32.02,
+      31.8,
+      31.86,
+      31.87,
+      31.85
+    ],
+    "min_pelvis_m": 0.7437,
+    "camera_updates": [
+      31,
+      31
+    ],
+    "peak_flex_rad": [
+      0.194,
+      0.192
+    ],
+    "lift_mm": [
+      103.7,
+      104.0
+    ],
+    "bilateral_ms": [
+      2098,
+      2102
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "release_check_failed": [
+      false,
+      false
+    ],
+    "success": true
+  },
+  {
+    "forward_m": 0.5354,
+    "dx": 0.0,
+    "curl": 0.0,
+    "clearance_mm": [
+      31.1,
+      32.09,
+      32.02,
+      31.8,
+      31.86,
+      31.87,
+      31.85
+    ],
+    "min_pelvis_m": 0.7437,
+    "camera_updates": [
+      31,
+      31
+    ],
+    "peak_flex_rad": [
+      0.0,
+      0.0
+    ],
+    "lift_mm": [
+      0.0,
+      0.0
+    ],
+    "bilateral_ms": [
+      0,
+      0
+    ],
+    "placed": [
+      false,
+      false
+    ],
+    "release_check_failed": [
+      true,
+      true
+    ],
+    "success": false
+  }
+]
