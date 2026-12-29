@@ -112,9 +112,8 @@ versus 1 of 12 from one image. A separate reward-based gait search produced
 six upright six-second walks. The release audit and command runner operate
 locally. All 11 benchmark and 25 simulation tests passed with rendering enabled.
 
-The language parser supports three distances on a single slider. General
-pretrained VLA fine-tuning, unconstrained manipulation and real-world
-deployment remain outside the verified results.
+The language parser supports three distances on a single slider. Full-model training,
+unconstrained manipulation and real-world deployment remain outside the verified results.
 
 ## Experiment dashboard
 
@@ -123,3 +122,7 @@ Generate a local read-only report over completed arm, balance, and registry arti
 ## MLflow and Argo Workflows
 
 The [mandatory MLOps lab](simlab/mlops/README.md) connects the CPU benchmark to a real MLflow tracking server, native model registry and Argo Kubernetes DAG. Read the guide before running the free local cluster.
+
+## Pretrained transfer
+
+[Lesson 7](simlab/TRANSFER.md) adapts one SmolVLA action channel for the shoulder. The CPU experiment improved from 3 to 9 accurate pushes out of 12. The adapter remains experimental.

@@ -13,4 +13,8 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: python -m ruff check lifelong_vla scripts tests
       - run: python -m unittest discover -s tests -v
+      - name: Check pretrained action update on CPU
+        run: |
+          pip install safetensors Pillow -r simlab/physics.txt
+          python -m unittest discover -s simlab/tests -p test_transfer.py -v
       - run: python -m lifelong_vla.train --config configs/debug.yaml

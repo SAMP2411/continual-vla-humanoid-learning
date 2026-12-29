@@ -1,7 +1,7 @@
 name: MLflow and Argo integration
 on:
   push:
-    paths: ['simlab/mlops.py', 'simlab/track_balance.py', 'simlab/track_humanoid.py', 'simlab/imitate.py', 'simlab/standing.*', 'simlab/push.py', 'simlab/balance.*', 'simlab/physics.txt', 'simlab/lab.py', 'simlab/ops.py', 'simlab/dashboard.py', 'simlab/mlops/**', '.github/workflows/mlops-argo.yml']
+    paths: ['simlab/**', '.github/workflows/mlops-argo.yml']
   workflow_dispatch:
 permissions:
   contents: read

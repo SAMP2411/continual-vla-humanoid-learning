@@ -1,0 +1,8 @@
+lerobot[smolvla]==0.4.4
+transformers==4.57.6
+torch==2.8.0
+torchvision==0.23.0
+mujoco==3.17.0
+Pillow>=11
+safetensors>=0.5,<1
+PyYAML>=6,<7
