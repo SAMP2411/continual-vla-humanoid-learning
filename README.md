@@ -1,10 +1,10 @@
 ## Unitree G1 medical supply simulation
 
-[Watch the replay](https://simlab-robotics.samarthp2411.chatgpt.site/?v=supplies#latest) · [Run the experiment](simlab/G1.md) · [Trial data](simlab/medical_results.json) · [SmolVLA and Kaggle](simlab/TRANSFER.md)
+[Watch the replay](https://simlab-robotics.samarthp2411.chatgpt.site/?v=supplies#latest) Â· [Run the experiment](simlab/G1.md) Â· [Trial data](simlab/medical_results.json) Â· [SmolVLA and Kaggle](simlab/TRANSFER.md)
 
 The G1 takes seven balance-assisted steps, grasps two sealed supply cartons
 with simulated Inspire DFQ hands and releases them into a green box with a
-15 × 15 × 5 cm interior. Five assisted trials passed. The unassisted trial
+15 Ã— 15 Ã— 5 cm interior. Five assisted trials passed. The unassisted trial
 failed. The feedback loop reads simulator state. Camera-only control,
 independent balance and hardware evaluation remain open.
 
