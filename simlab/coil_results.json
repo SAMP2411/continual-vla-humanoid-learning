@@ -1,0 +1,186 @@
+[
+  {
+    "min_pelvis_m": 0.7437,
+    "seed": 12,
+    "offset_mm": [
+      -5.48,
+      5.36
+    ],
+    "peak_N": [
+      [
+        5.415,
+        4.604
+      ],
+      [
+        0.516,
+        0.558
+      ]
+    ],
+    "rim_updates": [
+      21,
+      20
+    ],
+    "curl": 1.0,
+    "pose_error_mm": [
+      5.78,
+      1.31
+    ],
+    "lift_mm": [
+      99.4,
+      105.6
+    ],
+    "two_pad_ms": [
+      2078,
+      2040
+    ],
+    "sag_mm": 55.59,
+    "clearance_mm": [
+      5.74,
+      10.49
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "walk_m": 0.5383,
+    "success": true
+  },
+  {
+    "min_pelvis_m": 0.7437,
+    "seed": 31,
+    "offset_mm": [
+      8.87,
+      -5.19
+    ],
+    "peak_N": [
+      [
+        5.8,
+        4.542
+      ],
+      [
+        0.516,
+        0.558
+      ]
+    ],
+    "rim_updates": [
+      21,
+      20
+    ],
+    "curl": 1.0,
+    "pose_error_mm": [
+      3.22,
+      1.31
+    ],
+    "lift_mm": [
+      100.4,
+      105.6
+    ],
+    "two_pad_ms": [
+      2080,
+      2040
+    ],
+    "sag_mm": 55.59,
+    "clearance_mm": [
+      5.62,
+      11.75
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "walk_m": 0.5383,
+    "success": true
+  },
+  {
+    "min_pelvis_m": 0.7437,
+    "seed": 77,
+    "offset_mm": [
+      6.29,
+      0.61
+    ],
+    "peak_N": [
+      [
+        5.514,
+        4.639
+      ],
+      [
+        0.516,
+        0.555
+      ]
+    ],
+    "rim_updates": [
+      21,
+      20
+    ],
+    "curl": 1.0,
+    "pose_error_mm": [
+      1.2,
+      1.32
+    ],
+    "lift_mm": [
+      99.7,
+      105.7
+    ],
+    "two_pad_ms": [
+      2078,
+      2040
+    ],
+    "sag_mm": 55.61,
+    "clearance_mm": [
+      3.58,
+      12.48
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "walk_m": 0.5383,
+    "success": true
+  },
+  {
+    "min_pelvis_m": 0.7437,
+    "seed": 12,
+    "offset_mm": [
+      -5.48,
+      5.36
+    ],
+    "peak_N": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "rim_updates": [
+      21,
+      20
+    ],
+    "curl": 0.0,
+    "pose_error_mm": [
+      5.78,
+      1.29
+    ],
+    "lift_mm": [
+      0.0,
+      0.0
+    ],
+    "two_pad_ms": [
+      0,
+      0
+    ],
+    "sag_mm": 0.0,
+    "clearance_mm": [
+      -163.65,
+      -178.44
+    ],
+    "placed": [
+      false,
+      false
+    ],
+    "walk_m": 0.5383,
+    "success": false
+  }
+]

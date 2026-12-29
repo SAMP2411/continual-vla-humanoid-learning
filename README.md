@@ -1,3 +1,37 @@
+## G1 | Coiled catheter, randomized syringe and touch feedback
+
+[Watch SimLab](https://simlab-robotics.samarthp2411.chatgpt.site/?v=coil#latest) | [Trial records](simlab/coil_results.json) | [Implementation](simlab/g1_coil.py)
+
+Six placements passed in three seeded MuJoCo simulations. The open-finger
+control produced no lifts. Each trial uses the same preformed catheter and
+a syringe translated uniformly within +/-11 mm across and +/-6 mm along
+its tray. Orientation, tray identity, contact coefficients and lighting
+are fixed. This is a narrow simulation benchmark.
+
+Run from the root with the dependencies and assets in [G1.md](simlab/G1.md).
+
+```powershell
+$py = 'simlab/runs/ops-env/Scripts/python.exe'
+& $py simlab/g1_coil.py --check
+& $py simlab/g1_coil.py --video
+# Optional CPU path-traced still in an environment with mitsuba==3.10.0
+& $py simlab/coil_still.py --width 960 --samples 128
+```
+
+The nominal 40 cm tube has 396 mm of flexible centreline, a connector,
+6 mm diameter and 32 spring-damped joints. It rests in a double coil.
+Both fingertips use named collision pads with sliding, torsional and
+rolling friction. Touch sensors log normal forces in newtons. A 10 N
+simulation regression threshold flags large impacts after the run.
+This threshold is not a hardware safety limit.
+
+Two RGB-D cameras localize each pickup once and refresh the green rim at
+5 Hz during approach and transport. A 9 mm innovation gate rejects large
+changes. Joint and pad contact checks control the grasp. Continuous
+tracking of occluded objects, full-hand collision meshes, calibrated
+friction, force regulation, rotated syringes and Isaac Sim validation
+remain open. The path-traced still is separate from the MuJoCo video.
+
 ## G1 | Single-hand medical supply sorting
 
 [Watch the 23 s replay](https://simlab-robotics.samarthp2411.chatgpt.site/?v=pinch#latest) | [Reproduce](simlab/G1.md) | [Trial records](simlab/pinch_results.json)
