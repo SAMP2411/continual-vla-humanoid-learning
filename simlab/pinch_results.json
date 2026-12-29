@@ -1,0 +1,114 @@
+[
+  {
+    "min_pelvis_m": 0.7437,
+    "dx_mm": 0.0,
+    "curl": 1.0,
+    "pose_error_mm": [
+      1.05,
+      3.78
+    ],
+    "lift_mm": [
+      99.4,
+      107.3
+    ],
+    "two_pad_ms": [
+      2078,
+      1858
+    ],
+    "sag_mm": 30.15,
+    "clearance_mm": [
+      17.58,
+      11.02
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "walk_m": 0.5386,
+    "success": true
+  },
+  {
+    "min_pelvis_m": 0.7437,
+    "dx_mm": -6.0,
+    "curl": 1.0,
+    "pose_error_mm": [
+      0.63,
+      3.81
+    ],
+    "lift_mm": [
+      99.6,
+      106.3
+    ],
+    "two_pad_ms": [
+      2078,
+      1934
+    ],
+    "sag_mm": 29.26,
+    "clearance_mm": [
+      17.6,
+      9.84
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "walk_m": 0.5385,
+    "success": true
+  },
+  {
+    "min_pelvis_m": 0.7437,
+    "dx_mm": 6.0,
+    "curl": 1.0,
+    "pose_error_mm": [
+      1.22,
+      3.6
+    ],
+    "lift_mm": [
+      99.4,
+      106.6
+    ],
+    "two_pad_ms": [
+      2078,
+      2002
+    ],
+    "sag_mm": 29.0,
+    "clearance_mm": [
+      17.54,
+      9.72
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "walk_m": 0.5386,
+    "success": true
+  },
+  {
+    "min_pelvis_m": 0.7437,
+    "dx_mm": 0.0,
+    "curl": 0.0,
+    "pose_error_mm": [
+      1.05,
+      3.77
+    ],
+    "lift_mm": [
+      0.0,
+      0.0
+    ],
+    "two_pad_ms": [
+      0,
+      0
+    ],
+    "sag_mm": 0.0,
+    "clearance_mm": [
+      -169.01,
+      -175.46
+    ],
+    "placed": [
+      false,
+      false
+    ],
+    "walk_m": 0.5386,
+    "success": false
+  }
+]

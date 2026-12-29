@@ -1,4 +1,16 @@
-## Unitree G1 | Camera-guided medical supply sorting
+## G1 | Single-hand medical supply sorting
+
+[Watch the 23 s replay](https://simlab-robotics.samarthp2411.chatgpt.site/?v=pinch#latest) | [Reproduce](simlab/G1.md) | [Trial records](simlab/pinch_results.json)
+
+After seven unassisted steps, the right Inspire thumb and index finger
+picked up an unmarked capped syringe model and flexible catheter segment.
+Six of six placements passed in a green box with a 15 x 15 x 5 cm interior.
+With open fingers neither object lifted. Both regression tests passed locally.
+The MuJoCo experiment uses known tray assignments, simulated RGB-D,
+simplified fingertip pads and scripted timing. Remaining work includes
+unknown layouts, longer tubing, calibrated materials and physical validation.
+
+## Earlier two-hand experiment
 
 [Watch the simulation](https://simlab-robotics.samarthp2411.chatgpt.site/?v=stride#latest) | [Reproduce](simlab/G1.md) | [Trial records](simlab/stride_results.json) | [SmolVLA](simlab/TRANSFER.md)
 
@@ -7,9 +19,7 @@ forces. Its Inspire DFQ fingers lifted a capped syringe model and a rigid
 catheter pack into a 15 x 15 x 5 cm green box. All three layouts passed
 (nominal and opposite 6 mm shifts). Disabling finger curl yielded zero
 placements. This scripted simulation uses calibrated RGB-D views, colored
-tags, simulator proprioception and simplified finger contacts. Remaining
-work includes unmarked objects, one-handed precision grips, flexible tubing
-and hardware validation. All 30 existing tests passed locally across the base, OpenGL and VLA runs.
+tags, simulator proprioception and simplified finger contacts.  All 30 existing tests passed locally across the base, OpenGL and VLA runs.
 
 # Compact Continual Vision-Language Policy Benchmark
 
