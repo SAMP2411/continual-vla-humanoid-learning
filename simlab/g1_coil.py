@@ -234,13 +234,15 @@ def observe(m, d, r):
 def run(
     dx=12,
     curl=1.0,
+    hook=None,
+    policy=None,
 ):
     m = scene()
     with mj.Renderer(m, 480, 640) as r:
-        return episode(m, r, dx, curl)
+        return episode(m, r, dx, curl, hook, policy)
 
 
-def episode(m, r, dx, curl):
+def episode(m, r, dx, curl, hook, policy):
     hands = mj.MjData(m)
     fingers = [m.actuator(n).id for n in DIGITS]
     start = 11.0
@@ -366,7 +368,23 @@ def episode(m, r, dx, curl):
                 target[22:29] = rest[22:29] + mix * (hands.qpos[q[22:29]] - rest[22:29])
                 if a:
                     target[22] -= 0.21 * 4 * mix * (1 - mix)
-                target[fingers] = mix * (OPEN + curl * close * (CLOSED[a] - OPEN))
+                selected = a
+                if policy is not None:
+                    if tick == 0:
+                        choice = 2
+                    if tick in (800, 1200, 1600, 2000, 2200):
+                        action = policy(a, tick, r, d)
+                        if tick == 2200:
+                            if action != 2:
+                                raise RuntimeError("No release command")
+                        else:
+                            choice = action
+                    selected = choice
+                target[fingers] = mix * (
+                    OPEN if selected == 2 else OPEN + curl * close * (CLOSED[selected] - OPEN)
+                )
+                if hook is not None and tick % 100 == 0 and tick < 3000:
+                    hook(a, tick, r, d, q, fingers, target, mix, close)
                 for digit in ("middle", "ring", "pinky"):
                     for joint in ("proximal", "intermediate"):
                         target[m.actuator("R_" + digit + "_" + joint).id] = 1.45 * mix
