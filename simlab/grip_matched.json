@@ -1,0 +1,74 @@
+{
+  "source": "Transcribed summary of Kaggle notebook73ae87c5c0 outputs",
+  "quality": 91,
+  "episodes": [
+    {
+      "seed": 2027,
+      "split": "diagnostic",
+      "lift_mm": [
+        99.4,
+        105.5
+      ],
+      "clearance_mm": [
+        7.73,
+        12.4
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "success": true
+    },
+    {
+      "seed": 2028,
+      "split": "diagnostic",
+      "lift_mm": [
+        99.3,
+        105.5
+      ],
+      "clearance_mm": [
+        7.2,
+        12.57
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "success": true
+    },
+    {
+      "seed": 3031,
+      "split": "fresh",
+      "lift_mm": [
+        100.2,
+        105.5
+      ],
+      "clearance_mm": [
+        5.98,
+        11.7
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "success": true
+    },
+    {
+      "seed": 3032,
+      "split": "fresh",
+      "lift_mm": [
+        100.4,
+        105.5
+      ],
+      "clearance_mm": [
+        5.95,
+        11.75
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "success": true
+    }
+  ]
+}

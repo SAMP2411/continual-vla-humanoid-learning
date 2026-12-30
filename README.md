@@ -2,9 +2,13 @@
 
 [Notebook](simlab/Coil-Kaggle.ipynb) | [Data](simlab/coil_data.zip) | [Closed-loop results](simlab/grip_evaluation.json)
 
-**10/10 recorded decisions, 0/2 live episodes.** In both new MuJoCo scenes
-the policy kept requesting the syringe pinch at release. The controller
-stopped before the catheter stage. Keep the scripted baseline for now.
+**10/10 recorded decisions. Raw live RGB failed both episodes.**
+With the same weights and JPEG quality 91 matching the demonstrations,
+both diagnostic replays passed and two fresh trials also passed.
+[Matched results](simlab/grip_matched.json) summarize the notebook logs.
+The two fresh seeds are the independent check. This sensitivity to image
+encoding warrants more testing before deployment. The raw failure was
+a missing release command before reaching the catheter.
 
 Seven successful demonstrations produced 420 RGB frames with instructions,
 finger state, commands and touch readings. Only the syringe starting position

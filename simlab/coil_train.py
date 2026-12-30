@@ -1,6 +1,7 @@
 """Run via torchrun --standalone --nproc_per_node=2 simlab/coil_train.py."""
 
 import copy
+import io
 import json
 import os
 import zipfile
@@ -109,7 +110,7 @@ def train():
     dist.destroy_process_group()
 
 
-def evaluate():
+def evaluate(raw=False):
     device = torch.device("cuda", 0)
     proc = AutoProcessor.from_pretrained(MODEL, revision=REV)
     base = (
@@ -132,12 +133,17 @@ def evaluate():
     from g1_coil import run
 
     report = dict(**json.loads(Path("validation.json").read_text()), episodes=[])
-    for seed in [2027, 2028]:
+    for seed in [2027, 2028] if raw else [2027, 2028, 3031, 3032]:
         actions = []
 
         def predict(a, tick, r, d):
             r.update_scene(d, camera="left")
             img = Image.fromarray(r.render()).resize((320, 240))
+            if not raw:
+                buffer = io.BytesIO()
+                img.save(buffer, format="JPEG", quality=91)
+                buffer.seek(0)
+                img = Image.open(buffer).convert("RGB")
             with torch.no_grad():
                 label = int(net(*encode([img], [TASKS[a]])).argmax(1))
             actions.append(label)
@@ -148,7 +154,7 @@ def evaluate():
         except RuntimeError as err:
             stats = dict(success=False, error=str(err))
         report["episodes"].append(dict(seed=seed, actions=actions, stats=stats))
-        Path("evaluation.json").write_text(json.dumps(report, indent=2))
+        Path("raw.json" if raw else "evaluation.json").write_text(json.dumps(report, indent=2))
         print(report, flush=True)
 
 
@@ -156,6 +162,6 @@ if __name__ == "__main__":
     import sys
 
     if "--eval" in sys.argv:
-        evaluate()
+        evaluate("--raw" in sys.argv)
     else:
         train()
