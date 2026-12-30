@@ -1,0 +1,166 @@
+{
+  "source": "Kaggle notebook5bdb362e68 v4, transcribed VALID, MASK_CHANGE_MRAD and saved history audit",
+  "training_revision": "549d19013a70d802939685b624227281a69cb033",
+  "tracking_revision": "bc127a21c94ef793abb367c1caccfa691bc72206",
+  "devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "layers_per_device": [
+    55,
+    55
+  ],
+  "validation_mae_mrad": {
+    "arm": 1.382767310023164,
+    "fingers": 0.10496144143501807
+  },
+  "change_mrad": {
+    "vision": 1.2003731945096399,
+    "language": 57.52162720576124,
+    "touch": 0.8543329282089485
+  },
+  "original": [
+    {
+      "seed": 6500,
+      "commands": 220,
+      "dx_mm": null,
+      "roll_rad": null,
+      "rolling_ms": null,
+      "relift_mm": null,
+      "success": true,
+      "placed": [
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6501,
+      "commands": 330,
+      "dx_mm": 2.5,
+      "roll_rad": 0,
+      "rolling_ms": 0,
+      "relift_mm": 96.02,
+      "success": true,
+      "placed": [
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6502,
+      "commands": 165,
+      "dx_mm": -51.45,
+      "roll_rad": 0,
+      "rolling_ms": 0,
+      "relift_mm": 0,
+      "success": false,
+      "error": "Pinch or alignment lost"
+    },
+    {
+      "seed": 6503,
+      "commands": 330,
+      "dx_mm": 4.44,
+      "roll_rad": 0.273,
+      "rolling_ms": 30,
+      "relift_mm": 97.15,
+      "success": true,
+      "placed": [
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6504,
+      "commands": 330,
+      "dx_mm": -4.46,
+      "roll_rad": 0,
+      "rolling_ms": 0,
+      "relift_mm": 96.22,
+      "success": true,
+      "placed": [
+        true,
+        true
+      ]
+    }
+  ],
+  "tracking": [
+    {
+      "seed": 6501,
+      "commands": 330,
+      "dx_mm": 2.5,
+      "roll_rad": 0.124,
+      "rolling_ms": 50,
+      "relift_mm": 98.65,
+      "success": true,
+      "camera_updates": 2,
+      "placed": [
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6502,
+      "commands": 165,
+      "dx_mm": -51.45,
+      "roll_rad": -5.233,
+      "rolling_ms": 140,
+      "relift_mm": 0,
+      "success": false,
+      "camera_updates": 2,
+      "error": "Pinch or alignment lost"
+    },
+    {
+      "seed": 6503,
+      "commands": 330,
+      "dx_mm": 4.44,
+      "roll_rad": 0.204,
+      "rolling_ms": 90,
+      "relift_mm": 99.56,
+      "success": true,
+      "camera_updates": 2,
+      "placed": [
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6504,
+      "commands": 330,
+      "dx_mm": -4.46,
+      "roll_rad": -0.24,
+      "rolling_ms": 60,
+      "relift_mm": 96.47,
+      "success": true,
+      "camera_updates": 2,
+      "placed": [
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6510,
+      "commands": 165,
+      "dx_mm": -25.66,
+      "roll_rad": -2.624,
+      "rolling_ms": 140,
+      "relift_mm": 0,
+      "success": false,
+      "camera_updates": 2,
+      "error": "Pinch or alignment lost"
+    },
+    {
+      "seed": 6511,
+      "commands": 330,
+      "dx_mm": 7.54,
+      "roll_rad": 0.672,
+      "rolling_ms": 90,
+      "relift_mm": 92.93,
+      "success": true,
+      "camera_updates": 2,
+      "placed": [
+        true,
+        true
+      ]
+    }
+  ]
+}

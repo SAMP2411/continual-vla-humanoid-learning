@@ -1,3 +1,72 @@
+## G1 | Direct arm and finger targets during grasp and lift
+
+[Dual-T4 notebook](simlab/Direct-Kaggle.ipynb) · [Data](simlab/direct.zip) · [Training and evaluation](simlab/direct.py) · [Measurements](simlab/direct_summary.json)
+
+### How to reproduce
+
+Run the two cells in order on Kaggle with internet and two T4s. The first
+downloads pinned sources and trains the existing SigLIP adapters on discrete
+grip labels. The continuous controller then uses those frozen features.
+Keep joint.pt and direct.pt together. The second cell reruns the same weights
+with rail contact detection and updated visual tracking. See direct_results.json
+and tracking_results.json in Kaggle output for the full trajectories.
+
+To regenerate synchronized data with the G1 and Inspire assets installed, run
+`python simlab/direct_data.py 6400 6401 6402 6403 6404 6405 6406 6407 6408 6409`.
+Each folder under simlab/runs/direct contains rows.npy and left-camera JPEGs.
+Each row holds the item index, physics tick, two forces, 13 measured joint angles
+and 13 teacher targets. Frame names contain the item index and tick. The archive
+preserves the ten seed directories at its root. Only successful episodes are used.
+
+### What the policy controls
+
+The script walks to the table and approaches a source identified by stereo
+vision. At closure the model measures the starting joint angles. For the next
+1.10 s it replaces all seven right arm and six thumb/index targets every 10 ms.
+It predicts offsets from the measured starting pose, using a 5 Hz image stream,
+one of two fixed prompts, live 100 Hz fingertip forces and starting arm angles.
+The script controls the remaining joints, gravity compensation, task order,
+retry timing, transport and release. A pressure check triggers one re-approach.
+
+We recorded 3,000 rows and 160 images. Each of the 110 phase-specific ridge
+regressions uses 16 examples from eight layouts. That gives 1,760 training
+steps and 440 validation steps across two untouched layouts. Each GPU fit
+55 alternating time steps. Mean absolute error was 1.383 mrad for the arm
+and 0.105 mrad for the fingers. Replacing vision, language or touch individually
+with its training mean changed predicted angles by 1.200, 57.522 and 0.854 mrad
+respectively. This sensitivity check does not measure success without an input.
+
+### Rolling test
+
+After a friction-induced drop, the simulator adds linear and angular velocity
+to the syringe at a fixed time without changing its pose. The camera estimates
+the new position. Rolling requires a post-impulse sample with surface contact,
+lateral speed above 5 mm/s and barrel surface speed within 50% of lateral speed
+using a 10 mm radius. Durations are counts at 10 ms intervals. Net horizontal
+displacement can include slip and flight. The coiled catheter is the second
+pick in each routine and receives no rolling disturbance.
+
+The original detector only recognized the floor. The first sweep completed
+4/5 routines including the undisturbed one, with a missed grasp on seed 6502.
+The second sweep includes the raised rails, two more camera checks during
+re-approach, four repeated layouts and two new ones. The changes share one
+comparison, so differences cannot be attributed to either change alone.
+
+| Seed | Signed travel (mm) | Rolling contact (ms) | Retry lift (mm) | Full routine |
+|---|---:|---:|---:|---|
+| 6501 | +2.50 | 50 | 98.65 | Pass |
+| 6502 | -51.45 | 140 | 0 | Pinch lost |
+| 6503 | +4.44 | 90 | 99.56 | Pass |
+| 6504 | -4.46 | 60 | 96.47 | Pass |
+| 6510 | -25.66 | 140 | 0 | Pinch lost |
+| 6511 | +7.54 | 90 | 92.93 | Pass |
+
+Four of six rolling trials ended with both items settled in the green box.
+The extra observations did not change pass/fail on the repeated layouts.
+Both longer rolls went in the same direction. Test both directions across a
+larger distance grid before inferring a recovery threshold. Next collect
+large-displacement re-approach examples and measure position error at pinch.
+
 ## G1 | Regrasp after a physical drop
 
 [Run both experiments](simlab/Drop-Kaggle.ipynb) · [Results](simlab/drop_summary.json) · [Joint training](simlab/joint.py) · [Disturbance and scoring](simlab/drop.py)
