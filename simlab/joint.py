@@ -148,8 +148,10 @@ def evaluate(proc):
         return int(net(x, t, f).argmax(1))
 
     results = []
-    for seed, fault in [(5100, 0), (5101, 1), (5142, None), (5143, 0), (5144, 1)]:
-        trial = Trial(fault)
+    guard = "--guard" in sys.argv
+    cases = [(5100, 0), (5101, 1), (5142, None), (5143, 0), (5144, 1)]
+    for seed, fault in cases:
+        trial = Trial(fault, guard)
         agent = Hybrid(predict, load("tactile.npz"))
         try:
             stats = run(seed, trial=trial, policy=agent.decide, servo=agent.control)[2]
@@ -159,7 +161,9 @@ def evaluate(proc):
         row = dict(seed=seed, **report, actions=agent.events, stats=stats)
         print("DROP", json.dumps(row), flush=True)
         results.append(dict(row, trace=trial.logs))
-        Path("drop_results.json").write_text(json.dumps(results, indent=2))
+        Path("guard_results.json" if guard else "drop_results.json").write_text(
+            json.dumps(results, indent=2)
+        )
 
 
 if __name__ == "__main__":

@@ -401,7 +401,9 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
                     if tick in (800, 1200, 1600, 2000, 2200):
                         action = policy(a, tick, r, d)
                         if tick == 2200:
-                            if action != 2:
+                            if action != 2 and not (
+                                trial and trial.permit_release(a, d, dest, updates[a])
+                            ):
                                 raise RuntimeError("No release command")
                         else:
                             choice = action

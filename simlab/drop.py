@@ -4,7 +4,9 @@ from g1_coil import NAMES, OPEN, contacts
 
 
 class Trial:
-    def __init__(self, fault):
+    def __init__(self, fault, guard=False):
+        self.guard = guard
+        self.overrides = []
         self.fault = fault
         self.retries = set()
         self.low = [0, 0]
@@ -47,8 +49,21 @@ class Trial:
         self.low[a] = 0
         return True
 
+    def permit_release(self, a, d, dest, updates):
+        if not self.guard or updates <= 10:
+            return False
+        pads = ("thumb", "index")
+        center = (d.geom("thumb").xpos + d.geom("index").xpos) / 2
+        distance = float(sum((center[:2] - dest[:2]) ** 2) ** 0.5)
+        forces = [float(d.sensor(p).data[0]) for p in pads]
+        if distance < 0.010 and min(forces) > 0.001 and max(forces) < 10:
+            self.overrides.append([a, round(distance * 1000, 3), forces])
+            return True
+        return False
+
     def summary(self, stats):
         out = dict(
+            overrides=self.overrides,
             fault=self.fault,
             catheter_mm=(1000 * self.shift).round(3).tolist(),
             retries=sorted(self.retries),
