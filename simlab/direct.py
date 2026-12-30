@@ -131,7 +131,14 @@ def evaluate():
     encode = backbone()
     weights = torch.load("direct.pt", map_location="cuda", weights_only=True)
     reports = []
-    for seed, speed in [(6500, 0.0), (6501, 0.38), (6502, -0.38), (6503, 0.65), (6504, -0.65)]:
+    for seed, speed in [
+        (6501, 0.38),
+        (6502, -0.38),
+        (6503, 0.65),
+        (6504, -0.65),
+        (6510, -0.12),
+        (6511, 0.22),
+    ]:
         trial = Roll(speed)
         history = []
         cache = {}
@@ -175,7 +182,7 @@ def evaluate():
         )
         print("DIRECT", json.dumps(report), flush=True)
         reports.append(dict(report, track=trial.track, history=history))
-        Path("direct_results.json").write_text(json.dumps(reports, indent=2))
+        Path("tracking_results.json").write_text(json.dumps(reports, indent=2))
 
 
 if __name__ == "__main__":

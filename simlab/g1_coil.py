@@ -87,6 +87,7 @@ def scene():
                 w,
                 "geom",
                 type="box",
+                name=f"rail{k}_{s}",
                 pos=vec([SRC, y + s * (0.031 if not k else 0.022), 0.743 if k else 0.740]),
                 size=vec([0.055, 0.004, 0.007 if k else 0.004]),
                 rgba=".21 .34 .47 1",
@@ -353,6 +354,16 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
                     dest[0] += (-0.05, 0.009)[a]
                     if src is None:
                         raise RuntimeError("No cylinder in tray")
+                if (
+                    getattr(trial, "track_roll", False)
+                    and a == 0
+                    and a in trial.retries
+                    and tick in (550, 600)
+                ):
+                    updated = observe(m, d, r)[a]
+                    if updated is not None and np.linalg.norm(updated[:2] - src[:2]) < 0.035:
+                        trial.refinements.append((updated[:2] - src[:2]).tolist())
+                        src = updated
                 if tick and tick % 100 == 0 and tick <= 2250:
                     rim = observe(m, d, r)[2]
                     if rim is not None:

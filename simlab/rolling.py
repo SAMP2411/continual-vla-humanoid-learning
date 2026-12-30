@@ -10,6 +10,8 @@ class Roll(Trial):
         super().__init__(0 if speed else None)
         self.speed = speed
         self.track = []
+        self.track_roll = True
+        self.refinements = []
 
     def step(self, m, d, a, tick, target, fingers):
         super().step(m, d, a, tick, target, fingers)
@@ -27,7 +29,7 @@ class Roll(Trial):
                 *body.xpos.copy(),
                 d.qvel[addr + 4],
                 d.qvel[addr],
-                "tray0" in contacts(m, d, "syringe"),
+                bool({"rail0_-1", "rail0_1", "tray0"} & contacts(m, d, "syringe")),
             ]
         )
 
@@ -48,6 +50,7 @@ class Roll(Trial):
         )
         return dict(
             dx_mm=round(float(dx), 2),
+            camera_updates=len(self.refinements),
             roll_rad=round(float(np.sum(p[floor, 4]) * 0.01), 3),
             rolling_ms=int(aligned.sum() * 10),
         )
