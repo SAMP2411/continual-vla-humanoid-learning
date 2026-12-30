@@ -1,3 +1,21 @@
+## G1 | Regrasp after 25–100 mm of travel
+
+**217/240 fresh recoveries (90.4%)** in MuJoCo. Run the three cells in [Reach-Kaggle](simlab/Reach-Kaggle.ipynb) in order with internet and two T4s. See [aggregate results](simlab/reach_summary.json), [physics](simlab/long_roll.py) and [training](simlab/reach_train.py). Private Kaggle version 5 retains the run outputs. GitHub includes the teacher data and reproduction code.
+
+| Net travel | Fresh successes | Rate |
+|---|---:|---:|
+| 25 to <50 mm | 28/28 | 100% |
+| 50 to <75 mm | 87/90 | 96.7% |
+| 75 to 100 mm | 102/122 | 83.6% |
+
+Each trial branches from a common simulated syringe drop. Randomize momentum, damping and fingertip friction. Before scoring, require at least 50 ms of rolling and travel in range after one second. Travel can include sliding. Each set has 120 trials per direction. Fresh travel spanned 25.02–97.99 mm. The longest successful recovery was 97.49 mm.
+
+Each T4 trained one network for 500 epochs on 58 demonstrations, reserving 10 for validation. CPU simulation tested the averaged predictions. On 240 development seeds direct targets passed 95 times. Adding wrist inverse kinematics and pressure-dependent finger control together raised that to 226, preserving all 95 successes. Freezing the controller before testing 240 new seeds gives 720 runs across 480 distinct cases.
+
+Two simulated depth views locate the syringe once. Joint and fingertip feedback drive a phased reach and lift at 100 Hz. Success requires final lift above 75 mm, at least 200 ms accumulated two-finger contact above that height, sampled peak below 10 N and final base height above 680 mm. Of 23 fresh failures, 21 reached the force limit and 16 missed the contact duration. These counts overlap.
+
+Next, reduce peak force at long reaches and retest on new seeds. This task-specific controller isolates recovery. Walking, catheter handling, box delivery and end-to-end VLA training are outside this score.
+
 ## G1 | Direct arm and finger targets during grasp and lift
 
 [Dual-T4 notebook](simlab/Direct-Kaggle.ipynb) · [Data](simlab/direct.zip) · [Training and evaluation](simlab/direct.py) · [Measurements](simlab/direct_summary.json)

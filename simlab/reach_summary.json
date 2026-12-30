@@ -1,0 +1,70 @@
+{
+  "source": "Kaggle v5 notebook aggregates, MuJoCo syringe recovery",
+  "bins_mm": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "order": "negative x then positive x, increasing distance within each direction",
+  "paired": {
+    "seed_start": 20000,
+    "n": [
+      17,
+      64,
+      39,
+      13,
+      46,
+      61
+    ],
+    "direct": [
+      0,
+      4,
+      31,
+      1,
+      32,
+      27
+    ],
+    "hybrid": [
+      17,
+      63,
+      35,
+      13,
+      46,
+      52
+    ],
+    "rescued": 131,
+    "regressed": 0,
+    "range_mm": [
+      25.4862,
+      99.3261
+    ],
+    "longest_success_mm": 98.1808
+  },
+  "fresh": {
+    "seed_start": 40000,
+    "n": [
+      16,
+      54,
+      50,
+      12,
+      36,
+      72
+    ],
+    "hybrid": [
+      16,
+      52,
+      37,
+      12,
+      35,
+      65
+    ],
+    "range_mm": [
+      25.02,
+      97.9867
+    ],
+    "longest_success_mm": 97.4939,
+    "peak_at_least_10N": 21,
+    "held_under_200ms": 16
+  }
+}
