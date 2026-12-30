@@ -236,13 +236,14 @@ def run(
     curl=1.0,
     hook=None,
     policy=None,
+    servo=None,
 ):
     m = scene()
     with mj.Renderer(m, 480, 640) as r:
-        return episode(m, r, dx, curl, hook, policy)
+        return episode(m, r, dx, curl, hook, policy, servo)
 
 
-def episode(m, r, dx, curl, hook, policy):
+def episode(m, r, dx, curl, hook, policy, servo):
     hands = mj.MjData(m)
     fingers = [m.actuator(n).id for n in DIGITS]
     start = 11.0
@@ -389,6 +390,8 @@ def episode(m, r, dx, curl, hook, policy):
                     for joint in ("proximal", "intermediate"):
                         target[m.actuator("R_" + digit + "_" + joint).id] = 1.45 * mix
 
+                if servo is not None:
+                    servo(m, d, a, tick, target)
         d.ctrl[:] = target
         d.ctrl[:29] += d.qfrc_bias[v[:29]] / m.actuator_gainprm[:29, 0]
         # Small-angle pitch and roll feedback distributed across supporting ankles.
