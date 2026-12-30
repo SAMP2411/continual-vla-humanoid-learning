@@ -110,7 +110,7 @@ def train():
     dist.destroy_process_group()
 
 
-def evaluate(raw=False):
+def evaluate(raw=False, fused=False):
     device = torch.device("cuda", 0)
     proc = AutoProcessor.from_pretrained(MODEL, revision=REV)
     base = (
@@ -149,6 +149,11 @@ def evaluate(raw=False):
             actions.append(label)
             return label
 
+        if fused:
+            from fusion import benchmark
+
+            return benchmark(predict)
+
         try:
             stats = run(seed, policy=predict)[2]
         except RuntimeError as err:
@@ -162,6 +167,6 @@ if __name__ == "__main__":
     import sys
 
     if "--eval" in sys.argv:
-        evaluate("--raw" in sys.argv)
+        evaluate("--raw" in sys.argv, "--fusion" in sys.argv)
     else:
         train()

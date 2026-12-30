@@ -237,13 +237,14 @@ def run(
     hook=None,
     policy=None,
     servo=None,
+    recovery=None,
 ):
     m = scene()
     with mj.Renderer(m, 480, 640) as r:
-        return episode(m, r, dx, curl, hook, policy, servo)
+        return episode(m, r, dx, curl, hook, policy, servo, recovery)
 
 
-def episode(m, r, dx, curl, hook, policy, servo):
+def episode(m, r, dx, curl, hook, policy, servo, recovery):
     hands = mj.MjData(m)
     fingers = [m.actuator(n).id for n in DIGITS]
     start = 11.0
@@ -277,7 +278,19 @@ def episode(m, r, dx, curl, hook, policy, servo):
     offset = rng.uniform([-0.011, -0.006], [0.011, 0.006])
     forces = np.zeros((2, 2))
     updates = [0, 0]
-    for i in range(13000):
+    # Repeat only the closure trajectory. Physics time and object states keep advancing.
+    delay = 0
+    for physical in range(13400):
+        i = physical - delay
+        if i >= 13000:
+            break
+        if recovery is not None and i in (6575, 9575):
+            item = (i - 6575) // 3000
+            if recovery(item, d):
+                delay += 200
+                i -= 200
+                if policy is not None:
+                    choice = policy(item, 875, r, d)
         t = i * 0.002
         if i % 5 == 0:
             h = min(i // 5, len(c) - 1)
