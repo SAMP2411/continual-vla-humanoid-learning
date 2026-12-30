@@ -238,13 +238,14 @@ def run(
     policy=None,
     servo=None,
     recovery=None,
+    trial=None,
 ):
     m = scene()
     with mj.Renderer(m, 480, 640) as r:
-        return episode(m, r, dx, curl, hook, policy, servo, recovery)
+        return episode(m, r, dx, curl, hook, policy, servo, recovery, trial)
 
 
-def episode(m, r, dx, curl, hook, policy, servo, recovery):
+def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
     hands = mj.MjData(m)
     fingers = [m.actuator(n).id for n in DIGITS]
     start = 11.0
@@ -280,7 +281,7 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery):
     updates = [0, 0]
     # Repeat only the closure trajectory. Physics time and object states keep advancing.
     delay = 0
-    for physical in range(13400):
+    for physical in range(15400):
         i = physical - delay
         if i >= 13000:
             break
@@ -291,6 +292,15 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery):
                 i -= 200
                 if policy is not None:
                     choice = policy(item, 875, r, d)
+        if trial is not None and i in (6925, 9925):
+            item = (i - 6925) // 3000
+            if trial.retry(item, d):
+                delay += 925
+                i -= 925
+                fresh = observe(m, d, r)[item]
+                trial.fresh = fresh is not None
+                if fresh is not None:
+                    src = fresh
         t = i * 0.002
         if i % 5 == 0:
             h = min(i // 5, len(c) - 1)
@@ -312,6 +322,8 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery):
                 d.qpos[:] = ref.qpos
                 addr = m.jnt_qposadr[m.body("syringe").jntadr[0]]
                 d.qpos[addr : addr + 2] += offset
+                if trial is not None:
+                    trial.randomize(m, d, rng)
                 mj.mj_forward(m, d)
                 last = d.qpos[q].copy()
             target = ref.qpos[q].copy()
@@ -405,6 +417,8 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery):
 
                 if servo is not None:
                     servo(m, d, a, tick, target)
+                if trial is not None:
+                    trial.step(m, d, a, tick, target, fingers)
         d.ctrl[:] = target
         d.ctrl[:29] += d.qfrc_bias[v[:29]] / m.actuator_gainprm[:29, 0]
         # Small-angle pitch and roll feedback distributed across supporting ankles.
