@@ -60,13 +60,16 @@ def network(w):
     return predict
 
 
-def evaluate(rank):
+def evaluate(rank, pinch=None):
     from long_roll import control, locate, roll, start
 
     nets = [network(dict(np.load(f"reach{i}.npz"))) for i in range(2)]
 
     def predict(x):
-        return (nets[0](x) + nets[1](x)) * 0.5
+        proposal = (nets[0](x) + nets[1](x)) * 0.5
+        if pinch is not None:
+            proposal[7:] = np.array([1.0, x[6], x[6] * np.tanh(x[7:].sum() / 4)]) @ pinch
+        return proposal
 
     env = start()
     m, d = env[:2]
@@ -95,7 +98,7 @@ def evaluate(rank):
         )
         if p is not None:
             row["pose_error_mm"] = float(np.linalg.norm(d.body("syringe").xpos - p) * 1000)
-            s = control(env, p, predict)
+            s = control(env, p, predict, stabilize=pinch is not None)
             row.update(
                 **s,
                 success=bool(
@@ -104,7 +107,9 @@ def evaluate(rank):
             )
         rows.append(row)
         if len(rows) % 20 == 0:
-            Path(f"trials{rank}.json").write_text(json.dumps(rows, indent=2))
+            Path(f"trials{rank}.json" if pinch is None else f"stable{rank}.json").write_text(
+                json.dumps(rows, indent=2)
+            )
             print("PROGRESS", rank, len(rows), sum(r["success"] for r in rows), seed, flush=True)
         if len(rows) == 120:
             break

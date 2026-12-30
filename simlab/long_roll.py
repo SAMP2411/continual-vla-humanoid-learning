@@ -116,7 +116,7 @@ def locate(m, d):
     )
 
 
-def control(env, goal, policy=None, record=None):
+def control(env, goal, policy=None, record=None, stabilize=False):
     m, d, advance, state, hold, cols = env
     arm = m.actuator_trnid[cols[:7], 0]
     q = m.jnt_qposadr[arm]
@@ -149,7 +149,13 @@ def control(env, goal, policy=None, record=None):
             if record is not None:
                 record.append(np.r_[features, target[cols]])
         else:
-            target[cols] = policy(features)
+            command = policy(features)
+            if stabilize:
+                # A bounded learned arm proposal followed by a Cartesian tracking correction.
+                hand.qpos[q] += np.clip(command[:7] - hand.qpos[q], -0.012, 0.012)
+                ik(m, hand, "right_wrist_yaw_link", pos - ROT @ PAD, ROT, arm, 2)
+                command[:7] = hand.qpos[q]
+            target[cols] = command
         advance(target)
         if j == 99:
             miss = float(
