@@ -1,3 +1,52 @@
+## G1 | Camera, language and touch in one control loop
+
+[Dual-T4 notebook](simlab/Fusion-Kaggle.ipynb) · [Control logic](simlab/fusion.py) · [Test summary](simlab/fusion_results.json)
+
+Run the notebook in a fresh Kaggle session with internet and two T4s. The cell
+fetches the exact source and demonstration revision, trains both stages with
+PyTorch DDP and evaluates them together in MuJoCo. Keep grip.pt, tactile.npz
+and fusion.json from the output. Evaluation uses one GPU for vision inference.
+Kaggle's preinstalled Gradio and Diffusers reported dependency conflicts with
+the pinned Transformers stack. Neither is used in this experiment.
+
+### How the signals interact
+
+1. At five decision points per item, a left-camera frame (320 × 240, JPEG quality 91)
+   and the prompt `place syringe` or `place catheter` enter pretrained SigLIP.
+   We fine-tune its vision pooling layer and a grip classifier for ten epochs.
+   It scored 10/10 on one held-out sequence.
+2. The predicted grasp selects both a finger pose and the item context for
+   the 100 Hz tactile network. That network trained separately for 60 epochs
+   on 208 short demonstrations. It corrects 13 arm and finger targets using
+   joint errors, velocities and simulated thumb/index pressure.
+3. At the end of closure, both sensors must exceed 0.001 N. A miss requests
+   a fresh camera prediction and repeats 400 ms of closure once. MuJoCo
+   advances continuously. Nothing teleports or resets. A second miss aborts.
+
+This is a hierarchical policy. The script supplies the prompt, item order,
+walking, reach, transport and release timing. The learned model must authorize
+release. This experiment does not establish free-form language understanding
+or end-to-end learned locomotion.
+
+### Closed-loop evaluation
+
+Syringe XY is sampled within ±11 and ±6 mm. Catheter placement starts fixed.
+A fault holds the thumb and index open for the first closure only. The paired
+control aborts on missing pressure. It measures detection, not spontaneous
+recovery. A successful routine requires both objects settled inside the green
+box plus balance, walking, contact, force, vision and tubing checks.
+
+| Seed | Interruption | Retry disabled | Retry enabled | Learned updates with retry enabled |
+|---|---|---|---|---|
+| 4201 | None | Untested | Both placed | 300 |
+| 4202 | None | Untested | Both placed | 300 |
+| 4203 | Syringe | Stopped | Both placed | 340 |
+| 4204 | Catheter | Stopped | Both placed | 340 |
+
+Each completion covered 0.5383 m. Both fault pairs measured zero force on both
+pads at first closure. These four layouts are a pilot. Next test post-lift slips,
+random catheter poses and swapped instructions before claiming generalization.
+
 ## G1 | Continuous arm and fingertip feedback
 
 [Run on Kaggle](simlab/Servo-Kaggle.ipynb) | [Training data](simlab/servo.npz) | [Teacher trials](simlab/servo_trials.json) | [Measured results](simlab/servo_results.json)
