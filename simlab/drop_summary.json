@@ -1,0 +1,177 @@
+{
+  "source": "Kaggle notebook5bdb362e68 cells 4 and 5, transcribed DROP summaries",
+  "training_revision": "0348ca56ad1b88630ff7eda964dfb4c745811918",
+  "guard_revision": "8d98c468fd0c872082c475ec95a3fd805f6ee2d4",
+  "devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "trainable": 449539,
+  "train_decisions": 60,
+  "validation_decisions": 10,
+  "selected_epoch": 16,
+  "validation_correct": 10,
+  "validation_loss": 0.0036865980364382267,
+  "paired_runs": [
+    {
+      "seed": 5100,
+      "syringe_mm": [
+        5.84,
+        2.12
+      ],
+      "catheter_mm": [
+        1.283,
+        0.693
+      ],
+      "fault": "syringe",
+      "fall_mm": 47.56,
+      "relift_mm": 98.88,
+      "fresh": true,
+      "baseline": {
+        "success": true,
+        "error": null
+      },
+      "guarded": {
+        "success": true,
+        "walk_m": 0.5383,
+        "placed": [
+          true,
+          true
+        ],
+        "clearance_mm": [
+          8.02,
+          9.71
+        ],
+        "catheter_override_distance_mm": null
+      }
+    },
+    {
+      "seed": 5101,
+      "syringe_mm": [
+        -5.16,
+        5.73
+      ],
+      "catheter_mm": [
+        0.197,
+        1.255
+      ],
+      "fault": "catheter",
+      "fall_mm": 48.05,
+      "relift_mm": 101.43,
+      "fresh": false,
+      "baseline": {
+        "success": true,
+        "error": null
+      },
+      "guarded": {
+        "success": true,
+        "walk_m": 0.5383,
+        "placed": [
+          true,
+          true
+        ],
+        "clearance_mm": [
+          1.91,
+          10.39
+        ],
+        "catheter_override_distance_mm": null
+      }
+    },
+    {
+      "seed": 5142,
+      "syringe_mm": [
+        4.33,
+        -2
+      ],
+      "catheter_mm": [
+        -0.062,
+        -1.892
+      ],
+      "fault": null,
+      "fall_mm": null,
+      "relift_mm": null,
+      "fresh": null,
+      "baseline": {
+        "success": false,
+        "error": "No release command"
+      },
+      "guarded": {
+        "success": true,
+        "walk_m": 0.5383,
+        "placed": [
+          true,
+          true
+        ],
+        "clearance_mm": [
+          9.73,
+          9.05
+        ],
+        "catheter_override_distance_mm": 0.35
+      }
+    },
+    {
+      "seed": 5143,
+      "syringe_mm": [
+        10.58,
+        -0.62
+      ],
+      "catheter_mm": [
+        -1.722,
+        -0.645
+      ],
+      "fault": "syringe",
+      "fall_mm": 47.8,
+      "relift_mm": 100.01,
+      "fresh": true,
+      "baseline": {
+        "success": false,
+        "error": "No release command"
+      },
+      "guarded": {
+        "success": true,
+        "walk_m": 0.5383,
+        "placed": [
+          true,
+          true
+        ],
+        "clearance_mm": [
+          8.3,
+          5.3
+        ],
+        "catheter_override_distance_mm": 0.344
+      }
+    },
+    {
+      "seed": 5144,
+      "syringe_mm": [
+        -6.05,
+        0.41
+      ],
+      "catheter_mm": [
+        -0.183,
+        0.261
+      ],
+      "fault": "catheter",
+      "fall_mm": 49.2,
+      "relift_mm": 100.81,
+      "fresh": false,
+      "baseline": {
+        "success": true,
+        "error": null
+      },
+      "guarded": {
+        "success": true,
+        "walk_m": 0.5383,
+        "placed": [
+          true,
+          true
+        ],
+        "clearance_mm": [
+          7.2,
+          12.3
+        ],
+        "catheter_override_distance_mm": null
+      }
+    }
+  ]
+}

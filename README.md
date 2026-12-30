@@ -1,3 +1,61 @@
+## G1 | Regrasp after a physical drop
+
+[Run both experiments](simlab/Drop-Kaggle.ipynb) · [Results](simlab/drop_summary.json) · [Joint training](simlab/joint.py) · [Disturbance and scoring](simlab/drop.py)
+
+### What learned
+
+Two Kaggle Tesla T4s trained a SigLIP-based grip policy with PyTorch DDP.
+The action loss updates rank-8 query and value adapters in the last two blocks of
+both encoders and a classifier that also reads the two fingertip forces.
+Both workers reported nonzero gradients in both encoders. 449,539 parameters
+were trainable. The input is a left-camera JPEG, one of two fixed prompts and
+two touch readings. The output is syringe grip, catheter grip or open.
+Training used 60 decisions. Epoch 16 scored 10/10 on the single sequence used
+for checkpoint selection. That is validation performance, not an independent test.
+
+End-to-end fine-tuning here covers the grip decision only. A separate tactile
+network supplies 100 Hz joint corrections. Walking, task order, approach,
+transport, retry timing and the optional release guard are scripted.
+
+### How to reproduce
+
+Run both cells in order on a fresh internet-enabled Kaggle T4 x2 session.
+The notebook pins code and data by commit. It writes joint.pt, selection.json,
+tactile.npz, drop_results.json and guard_results.json. The second cell uses
+the same trained weights. The full traces record trajectory tick, object height
+in mm, two-pad object contact and minimum fingertip force in N.
+
+Both starting XY positions vary. The syringe spans ±11 and ±6 mm and the
+coiled catheter spans ±2 mm per axis. During the first lift we reduce pad
+friction for 340 ms. For catheter trials we also open the fingers over 80 ms.
+MuJoCo computes the fall. No object state is reset. Five low-pressure samples
+at the lift checkpoint trigger one retry per item. If the camera cannot
+localize the item again, the previous visual estimate is reused. Both catheter
+drops needed that fallback. Both syringe drops used fresh positions.
+
+A recovery needs a measured fall greater than 20 mm with contact loss,
+a new two-pad lift greater than 75 mm and a successful full routine with both
+objects settled in the 15 × 15 × 5 cm green box. The two development seeds
+5100 and 5101 also served for local controller debugging.
+
+### Same weights and layouts, two release rules
+
+| Seed | Disturbance | Fall / re-lift (mm) | Model release only | With guard |
+|---|---|---|---|---|
+| 5100 | Syringe slip | 47.56 / 98.88 | Pass | Pass |
+| 5101 | Catheter drop | 48.05 / 101.43 | Pass | Pass |
+| 5142 | None | — | No catheter release | Pass with override |
+| 5143 | Syringe slip | 47.80 / 100.01 | No catheter release | Pass with override |
+| 5144 | Catheter drop | 49.20 / 100.81 | Pass | Pass |
+
+The model authorized all required releases in 3/5 tasks. After inspecting the
+failures, we added an optional scripted fallback at the release decision.
+It requires over ten rim updates, XY error under 10 mm relative to the estimated
+destination and both fingertip readings between 0.001 and 10 N. The two
+overrides measured 0.350 and 0.344 mm XY error. All five guarded runs passed.
+This paired regression test reuses the same layouts. Next evaluate new seeds,
+larger lateral displacement, drops during transport and unseen instructions.
+
 ## G1 | Camera, language and touch in one control loop
 
 [Dual-T4 notebook](simlab/Fusion-Kaggle.ipynb) · [Control logic](simlab/fusion.py) · [Test summary](simlab/fusion_results.json)
