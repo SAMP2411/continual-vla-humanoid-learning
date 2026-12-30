@@ -101,16 +101,37 @@ def train():
         with torch.no_grad():
             acc = (policy(vv, tt).argmax(1) == yy).float().mean().item()
         print(rank, epoch, float(loss.detach()), acc, flush=True)
+    if rank == 0:
+        torch.save(policy.module.state_dict(), "grip.pt")
+        Path("validation.json").write_text(json.dumps(dict(validation=files[-1], accuracy=acc)))
+        print("Checkpoint written", flush=True)
     dist.barrier()
     dist.destroy_process_group()
-    if rank:
-        return
-    net = policy.module.eval()
-    torch.save(net.state_dict(), "grip.pt")
+
+
+def evaluate():
+    device = torch.device("cuda", 0)
+    proc = AutoProcessor.from_pretrained(MODEL, revision=REV)
+    base = (
+        SiglipModel.from_pretrained(MODEL, revision=REV, torch_dtype=torch.float16)
+        .to(device)
+        .eval()
+        .requires_grad_(False)
+    )
+    net = Policy(base).to(device).eval()
+
+    @torch.no_grad()
+    def encode(images, tasks):
+        b = proc(images=images, text=tasks, padding="max_length", return_tensors="pt")
+        return (
+            base.vision_model(b.pixel_values.to(device, torch.float16)).last_hidden_state,
+            base.text_model(input_ids=b.input_ids.to(device)).pooler_output,
+        )
+
     net.load_state_dict(torch.load("grip.pt", weights_only=True))
     from g1_coil import run
 
-    report = dict(validation=files[-1], accuracy=acc, episodes=[])
+    report = dict(**json.loads(Path("validation.json").read_text()), episodes=[])
     for seed in [2027, 2028]:
         actions = []
 
@@ -132,4 +153,9 @@ def train():
 
 
 if __name__ == "__main__":
-    train()
+    import sys
+
+    if "--eval" in sys.argv:
+        evaluate()
+    else:
+        train()
