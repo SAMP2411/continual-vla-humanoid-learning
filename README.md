@@ -1,3 +1,35 @@
+## G1 | Dual-T4 grip policy experiment
+
+[Notebook](simlab/Coil-Kaggle.ipynb) | [Data](simlab/coil_data.zip) | [Closed-loop results](simlab/grip_evaluation.json)
+
+**10/10 recorded decisions, 0/2 live episodes.** In both new MuJoCo scenes
+the policy kept requesting the syringe pinch at release. The controller
+stopped before the catheter stage. Keep the scripted baseline for now.
+
+Seven successful demonstrations produced 420 RGB frames with instructions,
+finger state, commands and touch readings. Only the syringe starting position
+varied. Seed 103 exhausted local memory and was excluded. The classifier
+uses five images per item and their task text per episode, predicting
+the grip class 400 ms ahead. It trained on 60 decisions from seeds 12,
+19, 31, 41, 59 and 77. Seed 91 supplied ten validation decisions.
+The two phrases identify the item directly. The experiment does not
+establish language generalization or visual reliance.
+
+Two free Kaggle Tesla T4 workers synchronized gradients for ten epochs.
+The 877,960,498-parameter SigLIP backbone supplied frozen image and text
+features. A copy of its pretrained attention pooling layer and a new
+three-class action head were optimized. The policy chooses a pinch or
+authorizes release at scheduled checkpoints. Balance, approach, motion
+timing, finger trajectories and safety checks remain scripted.
+
+Reproduce with the notebook on T4 x2 with internet enabled. It pins the
+training revision, saves grip.pt and reloads it in a separate process
+for evaluation with OSMesa. The checkpoint is stored locally outside Git.
+SHA-256 `37d32da0d03c7bf500b4ce89d3bb62df19d92b7653147c45b6b7b48b98f7b2bf`.
+
+Next collect more release transitions with varied lighting and camera
+poses and compare against a language-only baseline on fresh seeds.
+
 ## G1 | Coiled catheter, randomized syringe and touch feedback
 
 [Watch SimLab](https://simlab-robotics.samarthp2411.chatgpt.site/?v=coil#latest) | [Trial records](simlab/coil_results.json) | [Implementation](simlab/g1_coil.py)
