@@ -26,7 +26,7 @@ CLOSED = np.array(
 )
 
 
-def scene():
+def scene(wide=False):
     root = build(xml_only=True)
     w = root.find("worldbody")
     torso = w.find(".//body[@name='torso_link']")
@@ -76,6 +76,10 @@ def scene():
     w.find("geom[@name='tray2']").attrib.update(condim="6", friction="1 .005 .002", priority="1")
     # Reinforce the tray from beneath, keeping its interior dimensions.
     w.find("geom[@name='tray2']").attrib.update(size=".081 .081 .010", pos=vec([X, 0, 0.726]))
+    if wide:
+        w.find("geom[@name='tray0']").set("size", vec([0.142, 0.089, 0.003]))
+        for side in (-1, 1):
+            w.find(f"geom[@name='end0{side}']").set("pos", vec([SRC + side * 0.139, -0.19, 0.742]))
     white = ".88 .92 .96 1"
     for k, n in enumerate(NAMES):
         w.remove(w.find(f"body[@name='{('gauze', 'dressing')[k]}']"))
@@ -89,7 +93,7 @@ def scene():
                 type="box",
                 name=f"rail{k}_{s}",
                 pos=vec([SRC, y + s * (0.031 if not k else 0.022), 0.743 if k else 0.740]),
-                size=vec([0.055, 0.004, 0.007 if k else 0.004]),
+                size=vec([0.13 if wide and not k else 0.055, 0.004, 0.007 if k else 0.004]),
                 rgba=".21 .34 .47 1",
             )
 
