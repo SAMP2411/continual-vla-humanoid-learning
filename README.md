@@ -1,3 +1,44 @@
+## G1 | Continuous arm and fingertip feedback
+
+[Run on Kaggle](simlab/Servo-Kaggle.ipynb) | [Training data](simlab/servo.npz) | [Teacher trials](simlab/servo_trials.json) | [Measured results](simlab/servo_results.json)
+
+The scripted controller supplies a nominal motion. Every 10 ms during grasp and lift,
+a network reads the item ID, 13 joint errors, 13 joint velocities and two simulated
+touch forces. It adds corrections capped at 0.006 rad to seven right arm and six
+thumb/index targets. MuJoCo takes five steps before the next prediction. Walking,
+approach, timing, transport and release remain scripted. This is a small feedback
+controller trained by imitation, separate from the vision-language experiment below.
+
+### Reproduce
+
+1. With the G1 and Inspire assets installed, run `python simlab/servo_capture.py`
+   then `python simlab/servo_data.py 260`. These branch from two post-approach
+   states in seed 12. Each 1.5 s trial varies XY by up to 1.2 and 1 mm and
+   fingertip friction from 1.15 to 1.65. All 130 syringe and 130 coiled catheter
+   trials passed. They share two reference motions. They are short demonstrations.
+2. Run the linked notebook with internet and two free T4s. It downloads the pinned
+   dataset and code. To use regenerated data, replace the downloaded servo.npz
+   with simlab/runs/servo/servo.npz before torchrun. We trained 60 epochs with
+   distributed PyTorch. Splitting by trial keeps adjacent frames together.
+   208 training trials supplied 31,200 samples and 52 validation trials supplied 7,800.
+3. The second cell runs closed-loop physics with tactile.npz and writes servo_eval.json.
+   Seeds 1000–1019 test both configurations. Passing requires over 75 mm lift,
+   over 200 ms accumulated two-finger contact above 0.811 m and final base height
+   over 0.68 m. Seeds 3031 and 3032 test the whole routine with touch enabled.
+
+### Results
+
+Held-out mean absolute correction error was 0.0107 mrad with touch, 0.3264 mrad
+with both forces zeroed and 0.6480 mrad with no correction. This measures how
+closely the policy copied a rule-based teacher that itself uses force.
+
+Both configurations passed 20/20 lifts. Mean lift was 100.091 mm with touch
+and 100.078 mm masked. Contact averaged 542.6 ms in both. The tactile controller
+also completed 2/2 full routines, walking 0.5383 m and placing both objects in
+the green box each time with 300 learned updates per routine. Only the short
+trials were paired. Next, test larger offsets, slipping objects and a scripted
+baseline before claiming touch improves success. Simulation only.
+
 ## G1 | Dual-T4 grip policy experiment
 
 [Notebook](simlab/Coil-Kaggle.ipynb) | [Data](simlab/coil_data.zip) | [Closed-loop results](simlab/grip_evaluation.json)
