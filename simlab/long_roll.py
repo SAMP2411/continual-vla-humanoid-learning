@@ -19,18 +19,9 @@ def start():
     mj.mj_setState(m, d, ref["state"][0], STATE)
     mj.mj_forward(m, d)
     cols = columns(m)
-    v = m.jnt_dofadr[m.actuator_trnid[:29, 0]]
+    advance = stepper(m, d)
     pads = [m.geom(k).id for k in ("thumb", "index")]
     original = m.geom_friction[pads].copy()
-
-    def advance(target):
-        for _ in range(5):
-            d.ctrl[:] = target
-            d.ctrl[:29] += d.qfrc_bias[v] / m.actuator_gainprm[:29, 0]
-            fb = 0.5 * (1000 * d.qpos[[5, 4]] + 80 * d.qvel[[4, 3]]) / 1900
-            d.ctrl[4:6] += fb
-            d.ctrl[10:12] += fb
-            mj.mj_step(m, d)
 
     syringe = d.body("syringe")
     trace = []
@@ -55,6 +46,10 @@ def roll(env, speed, damping=0.08):
     m, d, advance, state, hold, cols = env
     mj.mj_setState(m, d, state, STATE)
     mj.mj_forward(m, d)
+    return disturb(m, d, advance, hold, speed, damping)
+
+
+def disturb(m, d, advance, hold, speed, damping):
     body = d.body("syringe")
     addr = m.jnt_dofadr[m.body("syringe").jntadr[0]]
     m.dof_damping[addr] = damping
@@ -116,11 +111,11 @@ def locate(m, d):
     )
 
 
-def control(env, goal, policy=None, record=None, stabilize=False):
+def control(env, goal, policy=None, record=None, stabilize=False, delivery=None, scratch=None):
     m, d, advance, state, hold, cols = env
     arm = m.actuator_trnid[cols[:7], 0]
     q = m.jnt_qposadr[arm]
-    hand = mj.MjData(m)
+    hand = mj.MjData(m) if scratch is None else scratch
     hand.qpos[:] = d.qpos
     origin = d.body("right_wrist_yaw_link").xpos + ROT @ PAD
     start = d.body("syringe").xpos.copy()
@@ -138,7 +133,9 @@ def control(env, goal, policy=None, record=None, stabilize=False):
         close = blend((j - 80) / 20)
         force = np.array([d.sensor(s).data[0] for s in ["thumb", "index"]])
         hand.qpos[:7] = d.qpos[:7]
-        hand.qpos[m.jnt_qposadr[m.actuator_trnid[12, 0]]] = hold[12]
+        if delivery is not None:
+            target[12] = hold[12] + delivery.turn(goal) * mix
+        hand.qpos[m.jnt_qposadr[m.actuator_trnid[12, 0]]] = target[12]
         features = np.r_[pos - d.qpos[:3], d.qpos[4:7], close, np.minimum(force, 10)]
         if policy is None:
             ik(m, hand, "right_wrist_yaw_link", pos - ROT @ PAD, ROT, arm, 3)
@@ -156,7 +153,10 @@ def control(env, goal, policy=None, record=None, stabilize=False):
                 ik(m, hand, "right_wrist_yaw_link", pos - ROT @ PAD, ROT, arm, 2)
                 command[:7] = hand.qpos[q]
             target[cols] = command
-        advance(target)
+        if delivery is None:
+            advance(target)
+        else:
+            delivery.step(env, target, close)
         if j == 99:
             miss = float(
                 np.linalg.norm(
@@ -168,12 +168,15 @@ def control(env, goal, policy=None, record=None, stabilize=False):
         ):
             contact += 10
         peak = max(peak, float(force.max()))
-    return dict(
+    result = dict(
         lift=round(float(d.body("syringe").xpos[2] - start[2]) * 1000, 1),
         held=contact,
         peak=round(peak, 2),
         error=round(miss * 1000, 2),
     )
+    if delivery is not None:
+        result.update(delivery.finish(env, goal, hand, target))
+    return result
 
 
 def collect(n=80):
@@ -197,6 +200,23 @@ def collect(n=80):
     np.savez_compressed(
         Path(__file__).with_name("roll_teacher.npz"), examples=np.array(trials, dtype=np.float32)
     )
+
+
+def stepper(m, d):
+    v = m.jnt_dofadr[m.actuator_trnid[:29, 0]]
+
+    def advance(target, monitor=None):
+        for _ in range(5):
+            d.ctrl[:] = target
+            d.ctrl[:29] += d.qfrc_bias[v] / m.actuator_gainprm[:29, 0]
+            fb = 0.5 * (1000 * d.qpos[[5, 4]] + 80 * d.qvel[[4, 3]]) / 1900
+            d.ctrl[4:6] += fb
+            d.ctrl[10:12] += fb
+            mj.mj_step(m, d)
+            if monitor is not None:
+                monitor(d)
+
+    return advance
 
 
 if __name__ == "__main__":

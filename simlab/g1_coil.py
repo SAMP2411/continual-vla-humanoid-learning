@@ -245,7 +245,7 @@ def run(
     recovery=None,
     trial=None,
 ):
-    m = scene()
+    m = scene(wide=getattr(servo, "wide", False))
     with mj.Renderer(m, 480, 640) as r:
         return episode(m, r, dx, curl, hook, policy, servo, recovery, trial)
 
@@ -433,7 +433,10 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
                         target[m.actuator("R_" + digit + "_" + joint).id] = 1.45 * mix
 
                 if servo is not None:
-                    servo(m, d, a, tick, target)
+                    if getattr(servo, "wide", False):
+                        servo.recover(m, d, a, tick, target, hands, frames, forces)
+                    else:
+                        servo(m, d, a, tick, target)
                 if trial is not None:
                     trial.step(m, d, a, tick, target, fingers)
         d.ctrl[:] = target
@@ -466,42 +469,7 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
                 if a and 2.85 <= u < 4.2:
                     bend = max(bend, max(z - d.body(f"flex{s}_15").xpos[2] for s in (-1, 1)))
 
-    margin = []
-    placed = []
-    for n in NAMES:
-        body = d.body(n)
-        clearance = []
-        speed = []
-        for g in range(m.ngeom):
-            b = m.geom_bodyid[g]
-            if m.body_rootid[b] != body.id:
-                continue
-            speed.append(max(np.linalg.norm(d.cvel[b, 3:]), 0.01 * np.linalg.norm(d.cvel[b, :3])))
-            rot = abs(d.geom_xmat[g].reshape(3, 3))
-            ext = rot @ (
-                m.geom_size[g]
-                if m.geom_type[g] == mj.mjtGeom.mjGEOM_BOX
-                else [m.geom_size[g, 0]] * 2
-                + [
-                    m.geom_size[g, 1]
-                    + (m.geom_size[g, 0] if m.geom_type[g] == mj.mjtGeom.mjGEOM_CAPSULE else 0)
-                ]
-            )
-            xyz = d.geom_xpos[g] - [X, 0, 0.736]
-            if d.geom_xpos[g, 2] < 0.736:
-                clearance.append(-1)
-            clearance.extend(0.075 - abs(xyz[:2]) - ext[:2])
-            clearance.append(0.05 - xyz[2] - ext[2])
-        margin.append(round(float(min(clearance) * 1000), 2))
-        touch = contacts(m, d, n)
-        placed.append(
-            bool(
-                "tray2" in touch
-                and not touch.intersection({"index", "thumb"})
-                and min(clearance) > 0
-                and max(speed) < 0.005
-            )
-        )
+    margin, placed = placement(m, d)
 
     stats = dict(
         min_pelvis_m=round(float(min_z), 4),
@@ -679,6 +647,47 @@ def render(m, frames, preview=False):
             proc.stdin.close()
             if proc.wait():
                 raise RuntimeError("video failed")
+
+
+def placement(m, d):
+    margin = []
+    placed = []
+    for n in NAMES:
+        body = d.body(n)
+        clearance = []
+        speed = []
+        for g in range(m.ngeom):
+            b = m.geom_bodyid[g]
+            if m.body_rootid[b] != body.id:
+                continue
+            speed.append(max(np.linalg.norm(d.cvel[b, 3:]), 0.01 * np.linalg.norm(d.cvel[b, :3])))
+            rot = abs(d.geom_xmat[g].reshape(3, 3))
+            ext = rot @ (
+                m.geom_size[g]
+                if m.geom_type[g] == mj.mjtGeom.mjGEOM_BOX
+                else [m.geom_size[g, 0]] * 2
+                + [
+                    m.geom_size[g, 1]
+                    + (m.geom_size[g, 0] if m.geom_type[g] == mj.mjtGeom.mjGEOM_CAPSULE else 0)
+                ]
+            )
+            xyz = d.geom_xpos[g] - [X, 0, 0.736]
+            if d.geom_xpos[g, 2] < 0.736:
+                clearance.append(-1)
+            clearance.extend(0.075 - abs(xyz[:2]) - ext[:2])
+            clearance.append(0.05 - xyz[2] - ext[2])
+        margin.append(round(float(min(clearance) * 1000), 2))
+        touch = contacts(m, d, n)
+        placed.append(
+            bool(
+                "tray2" in touch
+                and not touch.intersection({"index", "thumb"})
+                and min(clearance) > 0
+                and max(speed) < 0.005
+            )
+        )
+
+    return margin, placed
 
 
 if __name__ == "__main__":

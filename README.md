@@ -1,3 +1,31 @@
+## G1 | Walking, syringe recovery and two-item delivery
+
+[Recorded trials](simlab/sort_results.json) · [Full routine](simlab/sort_retry.py) · [Matched comparison](simlab/roll_place.py)
+
+In one MuJoCo episode the G1 walks 0.538 m, lifts a syringe, loses grip when pad friction drops, then reacquires it from a depth scan after an imposed rolling disturbance. The retry returns to the original carry path without resetting physics. The G1 releases the syringe and picks up and places the flexible catheter in the same 150 × 150 × 50 mm green box. The slip is injected and checked at scheduled times. Recovery uses inverse kinematics and tactile feedback. No VLA weights were trained or evaluated here.
+
+| Full task, seed 12, approach raised 2 mm | Peak force | Both settled | Overall |
+|---|---:|---|---|
+| +74.54 mm | 6.35 N | Yes | Pass |
+| +85.27 mm | 6.71 N | Yes | Pass |
+| −96.21 mm | 9.31 N | Yes | Pass |
+| +115.43 mm stress test | 10.77 N | Yes | Fail |
+
+These are development checks on one layout. The reverse case previously reached 19.65 N. The stress case exceeds both the travel range and the force limit. Full success requires 25–100 mm travel, at least 50 ms rolling, a two-pad regrasp and lift, walking and balance checks, under 10 N and both items released and settled inside. Only the syringe is disturbed.
+
+Separately, 32 matched 75–100 mm syringe trials per controller started from a common post-drop state. Adding waist rotation for distant reaches and pressure-dependent opening together reduced mean peak force from 10.22 to 8.18 N and worst peak from 27.71 to 19.37 N. Passes rose from 24 to 25. Seven still exceeded the limit. These runs exclude walking, catheter pickup and the later 2 mm offset. Force was checked every 2 ms through placement. Next, test the raised approach across more layouts and detect unscheduled slips.
+
+Run from simlab with the G1 and Inspire assets installed and rendering available. The final optional argument to sort_retry is height adjustment in mm (default 2). Use 0 for comparison.
+
+```sh
+python roll_place.py 70000 32 0
+python roll_place.py 70000 32 .04
+python sort_retry.py 12 .59
+python sort_retry.py 12 .61
+python sort_retry.py 12 -.64
+python sort_retry.py 12 .85
+```
+
 ## G1 | Regrasp after 25–100 mm of travel
 
 **217/240 fresh recoveries (90.4%)** in MuJoCo. Run the three cells in [Reach-Kaggle](simlab/Reach-Kaggle.ipynb) in order with internet and two T4s. See [aggregate results](simlab/reach_summary.json), [physics](simlab/long_roll.py) and [training](simlab/reach_train.py). Private Kaggle version 5 retains the run outputs. GitHub includes the teacher data and reproduction code.

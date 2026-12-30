@@ -1,0 +1,1440 @@
+{
+  "baseline": [
+    {
+      "seed": 70000,
+      "dx": 81.41983309471756,
+      "success": true,
+      "lift": 101.2,
+      "held": 360,
+      "peak": 6.38,
+      "error": 2.26,
+      "recovery_peak": 6.999247503054139,
+      "full_peak": 6.999247503054139,
+      "released": true,
+      "placed": true,
+      "margin": 16.59,
+      "standing": true
+    },
+    {
+      "seed": 70003,
+      "dx": -78.6324479221332,
+      "success": true,
+      "lift": 101.0,
+      "held": 360,
+      "peak": 6.25,
+      "error": 2.53,
+      "recovery_peak": 6.843958095322457,
+      "full_peak": 6.843958095322457,
+      "released": true,
+      "placed": true,
+      "margin": 15.86,
+      "standing": true
+    },
+    {
+      "seed": 70004,
+      "dx": 88.49285895427839,
+      "success": true,
+      "lift": 102.5,
+      "held": 360,
+      "peak": 5.58,
+      "error": 3.35,
+      "recovery_peak": 6.233917849791731,
+      "full_peak": 6.233917849791731,
+      "released": true,
+      "placed": true,
+      "margin": 15.86,
+      "standing": true
+    },
+    {
+      "seed": 70010,
+      "dx": 80.3839134952593,
+      "success": true,
+      "lift": 101.0,
+      "held": 360,
+      "peak": 6.34,
+      "error": 1.21,
+      "recovery_peak": 6.862355859100738,
+      "full_peak": 6.862355859100738,
+      "released": true,
+      "placed": true,
+      "margin": 17.86,
+      "standing": true
+    },
+    {
+      "seed": 70022,
+      "dx": 80.41955728951872,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 6.19,
+      "error": 1.31,
+      "recovery_peak": 6.580118826145368,
+      "full_peak": 6.580118826145368,
+      "released": true,
+      "placed": true,
+      "margin": 17.13,
+      "standing": true
+    },
+    {
+      "seed": 70026,
+      "dx": 84.11846597365513,
+      "success": false,
+      "lift": -1.6,
+      "held": 0,
+      "peak": 14.08,
+      "error": 19.62,
+      "recovery_peak": 22.918004904795545,
+      "full_peak": 22.918004904795545,
+      "released": false,
+      "placed": false,
+      "margin": -156.45,
+      "standing": true
+    },
+    {
+      "seed": 70027,
+      "dx": -87.80260618566643,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 6.13,
+      "error": 3.11,
+      "recovery_peak": 6.730078307474689,
+      "full_peak": 6.730078307474689,
+      "released": true,
+      "placed": true,
+      "margin": 15.45,
+      "standing": true
+    },
+    {
+      "seed": 70035,
+      "dx": -83.109371213063,
+      "success": true,
+      "lift": 100.5,
+      "held": 360,
+      "peak": 6.14,
+      "error": 0.57,
+      "recovery_peak": 6.519567295987169,
+      "full_peak": 6.519567295987169,
+      "released": true,
+      "placed": true,
+      "margin": 17.81,
+      "standing": true
+    },
+    {
+      "seed": 70037,
+      "dx": -80.02419081803347,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 6.25,
+      "error": 2.51,
+      "recovery_peak": 6.808060717452418,
+      "full_peak": 6.808060717452418,
+      "released": true,
+      "placed": true,
+      "margin": 15.57,
+      "standing": true
+    },
+    {
+      "seed": 70038,
+      "dx": 95.18828345935815,
+      "success": false,
+      "lift": -0.0,
+      "held": 0,
+      "peak": 19.99,
+      "error": 12.82,
+      "recovery_peak": 27.70906386208222,
+      "full_peak": 27.70906386208222,
+      "released": false,
+      "placed": false,
+      "margin": -163.43,
+      "standing": true
+    },
+    {
+      "seed": 70040,
+      "dx": 89.84295225742423,
+      "success": true,
+      "lift": 104.1,
+      "held": 360,
+      "peak": 6.15,
+      "error": 2.11,
+      "recovery_peak": 6.4619309056318395,
+      "full_peak": 6.4619309056318395,
+      "released": true,
+      "placed": true,
+      "margin": 17.65,
+      "standing": true
+    },
+    {
+      "seed": 70042,
+      "dx": 90.34537550909593,
+      "success": false,
+      "lift": 0.0,
+      "held": 0,
+      "peak": 13.02,
+      "error": 15.91,
+      "recovery_peak": 20.677151227514386,
+      "full_peak": 20.677151227514386,
+      "released": false,
+      "placed": false,
+      "margin": -161.37,
+      "standing": true
+    },
+    {
+      "seed": 70046,
+      "dx": 75.72561445886988,
+      "success": true,
+      "lift": 100.8,
+      "held": 360,
+      "peak": 6.66,
+      "error": 2.33,
+      "recovery_peak": 7.198765700352033,
+      "full_peak": 7.198765700352033,
+      "released": true,
+      "placed": true,
+      "margin": 17.32,
+      "standing": true
+    },
+    {
+      "seed": 70050,
+      "dx": 75.27839215449283,
+      "success": true,
+      "lift": 100.5,
+      "held": 360,
+      "peak": 6.89,
+      "error": 2.75,
+      "recovery_peak": 7.928510488900934,
+      "full_peak": 7.928510488900934,
+      "released": true,
+      "placed": true,
+      "margin": 18.23,
+      "standing": true
+    },
+    {
+      "seed": 70052,
+      "dx": 78.70916048366189,
+      "success": true,
+      "lift": 100.7,
+      "held": 360,
+      "peak": 6.61,
+      "error": 0.91,
+      "recovery_peak": 7.3201162635422685,
+      "full_peak": 7.3201162635422685,
+      "released": true,
+      "placed": true,
+      "margin": 19.3,
+      "standing": true
+    },
+    {
+      "seed": 70055,
+      "dx": -85.85840388262089,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 6.14,
+      "error": 3.07,
+      "recovery_peak": 6.73622478418389,
+      "full_peak": 6.73622478418389,
+      "released": true,
+      "placed": true,
+      "margin": 15.44,
+      "standing": true
+    },
+    {
+      "seed": 70056,
+      "dx": 91.86257900928906,
+      "success": false,
+      "lift": 0.1,
+      "held": 0,
+      "peak": 16.47,
+      "error": 19.72,
+      "recovery_peak": 23.12679546666028,
+      "full_peak": 23.12679546666028,
+      "released": false,
+      "placed": false,
+      "margin": -160.72,
+      "standing": true
+    },
+    {
+      "seed": 70060,
+      "dx": 75.41148400914471,
+      "success": true,
+      "lift": 100.0,
+      "held": 360,
+      "peak": 8.77,
+      "error": 1.18,
+      "recovery_peak": 9.739577279444001,
+      "full_peak": 9.739577279444001,
+      "released": true,
+      "placed": true,
+      "margin": 18.44,
+      "standing": true
+    },
+    {
+      "seed": 70068,
+      "dx": 84.88790467958563,
+      "success": false,
+      "lift": 98.1,
+      "held": 350,
+      "peak": 9.67,
+      "error": 3.76,
+      "recovery_peak": 10.811671387340658,
+      "full_peak": 10.811671387340658,
+      "released": true,
+      "placed": true,
+      "margin": 18.84,
+      "standing": true
+    },
+    {
+      "seed": 70071,
+      "dx": -83.34690489255215,
+      "success": true,
+      "lift": 101.0,
+      "held": 360,
+      "peak": 6.24,
+      "error": 1.78,
+      "recovery_peak": 6.835195135598198,
+      "full_peak": 6.835195135598198,
+      "released": true,
+      "placed": true,
+      "margin": 16.18,
+      "standing": true
+    },
+    {
+      "seed": 70072,
+      "dx": 92.12870645065385,
+      "success": false,
+      "lift": -1.6,
+      "held": 0,
+      "peak": 18.69,
+      "error": 21.78,
+      "recovery_peak": 26.6565660688575,
+      "full_peak": 26.6565660688575,
+      "released": false,
+      "placed": false,
+      "margin": -156.56,
+      "standing": true
+    },
+    {
+      "seed": 70076,
+      "dx": 76.06589632167355,
+      "success": true,
+      "lift": 100.3,
+      "held": 360,
+      "peak": 7.08,
+      "error": 3.27,
+      "recovery_peak": 8.09361655815342,
+      "full_peak": 8.09361655815342,
+      "released": true,
+      "placed": true,
+      "margin": 17.73,
+      "standing": true
+    },
+    {
+      "seed": 70078,
+      "dx": 75.8731431823358,
+      "success": true,
+      "lift": 100.5,
+      "held": 360,
+      "peak": 6.34,
+      "error": 0.75,
+      "recovery_peak": 7.158120768650022,
+      "full_peak": 7.158120768650022,
+      "released": true,
+      "placed": true,
+      "margin": 18.47,
+      "standing": true
+    },
+    {
+      "seed": 70084,
+      "dx": 75.20915667558737,
+      "success": true,
+      "lift": 100.8,
+      "held": 360,
+      "peak": 6.46,
+      "error": 0.7,
+      "recovery_peak": 6.979410843462078,
+      "full_peak": 6.979410843462078,
+      "released": true,
+      "placed": true,
+      "margin": 18.67,
+      "standing": true
+    },
+    {
+      "seed": 70085,
+      "dx": -77.03315320333253,
+      "success": true,
+      "lift": 100.3,
+      "held": 360,
+      "peak": 6.16,
+      "error": 2.72,
+      "recovery_peak": 7.482701050434493,
+      "full_peak": 7.482701050434493,
+      "released": true,
+      "placed": true,
+      "margin": 19.4,
+      "standing": true
+    },
+    {
+      "seed": 70086,
+      "dx": 85.39575330421034,
+      "success": false,
+      "lift": 0.0,
+      "held": 0,
+      "peak": 8.59,
+      "error": 13.25,
+      "recovery_peak": 11.260785398551025,
+      "full_peak": 11.260785398551025,
+      "released": false,
+      "placed": false,
+      "margin": -162.04,
+      "standing": true
+    },
+    {
+      "seed": 70088,
+      "dx": 82.55519950967538,
+      "success": true,
+      "lift": 101.0,
+      "held": 360,
+      "peak": 6.16,
+      "error": 1.4,
+      "recovery_peak": 7.050489029729759,
+      "full_peak": 7.050489029729759,
+      "released": true,
+      "placed": true,
+      "margin": 17.34,
+      "standing": true
+    },
+    {
+      "seed": 70092,
+      "dx": 78.81294758568302,
+      "success": true,
+      "lift": 100.8,
+      "held": 360,
+      "peak": 6.37,
+      "error": 1.05,
+      "recovery_peak": 6.881577840471082,
+      "full_peak": 6.881577840471082,
+      "released": true,
+      "placed": true,
+      "margin": 18.51,
+      "standing": true
+    },
+    {
+      "seed": 70094,
+      "dx": 98.74730844485113,
+      "success": false,
+      "lift": 96.1,
+      "held": 340,
+      "peak": 11.66,
+      "error": 3.59,
+      "recovery_peak": 12.35929016664831,
+      "full_peak": 12.35929016664831,
+      "released": true,
+      "placed": true,
+      "margin": 17.44,
+      "standing": true
+    },
+    {
+      "seed": 70100,
+      "dx": 87.0685929963892,
+      "success": true,
+      "lift": 102.0,
+      "held": 360,
+      "peak": 7.61,
+      "error": 2.2,
+      "recovery_peak": 8.473640527287651,
+      "full_peak": 8.473640527287651,
+      "released": true,
+      "placed": true,
+      "margin": 16.93,
+      "standing": true
+    },
+    {
+      "seed": 70102,
+      "dx": 82.36499277957476,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 6.25,
+      "error": 1.45,
+      "recovery_peak": 6.761645214131157,
+      "full_peak": 6.761645214131157,
+      "released": true,
+      "placed": true,
+      "margin": 17.49,
+      "standing": true
+    },
+    {
+      "seed": 70104,
+      "dx": 83.58383073615123,
+      "success": true,
+      "lift": 101.3,
+      "held": 360,
+      "peak": 6.32,
+      "error": 1.48,
+      "recovery_peak": 6.84299771765447,
+      "full_peak": 6.84299771765447,
+      "released": true,
+      "placed": true,
+      "margin": 17.33,
+      "standing": true
+    }
+  ],
+  "relief": [
+    {
+      "seed": 70000,
+      "dx": 81.41983309471756,
+      "success": true,
+      "lift": 101.2,
+      "held": 360,
+      "peak": 5.79,
+      "error": 2.33,
+      "recovery_peak": 7.086665331032218,
+      "full_peak": 7.086665331032218,
+      "released": true,
+      "placed": true,
+      "margin": 16.46,
+      "standing": true
+    },
+    {
+      "seed": 70003,
+      "dx": -78.6324479221332,
+      "success": true,
+      "lift": 101.0,
+      "held": 360,
+      "peak": 5.32,
+      "error": 2.54,
+      "recovery_peak": 5.755107480320583,
+      "full_peak": 5.755107480320583,
+      "released": true,
+      "placed": true,
+      "margin": 15.84,
+      "standing": true
+    },
+    {
+      "seed": 70004,
+      "dx": 88.49285895427839,
+      "success": true,
+      "lift": 101.3,
+      "held": 360,
+      "peak": 6.96,
+      "error": 3.36,
+      "recovery_peak": 6.977038993437368,
+      "full_peak": 6.977038993437368,
+      "released": true,
+      "placed": true,
+      "margin": 16.07,
+      "standing": true
+    },
+    {
+      "seed": 70010,
+      "dx": 80.3839134952593,
+      "success": true,
+      "lift": 101.0,
+      "held": 360,
+      "peak": 5.49,
+      "error": 1.23,
+      "recovery_peak": 5.800153965546475,
+      "full_peak": 5.800153965546475,
+      "released": true,
+      "placed": true,
+      "margin": 17.64,
+      "standing": true
+    },
+    {
+      "seed": 70022,
+      "dx": 80.41955728951872,
+      "success": true,
+      "lift": 101.0,
+      "held": 360,
+      "peak": 5.5,
+      "error": 1.36,
+      "recovery_peak": 5.715721295453528,
+      "full_peak": 5.715721295453528,
+      "released": true,
+      "placed": true,
+      "margin": 17.16,
+      "standing": true
+    },
+    {
+      "seed": 70026,
+      "dx": 84.11846597365513,
+      "success": false,
+      "lift": -1.6,
+      "held": 0,
+      "peak": 14.45,
+      "error": 19.8,
+      "recovery_peak": 17.71829068701077,
+      "full_peak": 17.71829068701077,
+      "released": false,
+      "placed": false,
+      "margin": -156.67,
+      "standing": true
+    },
+    {
+      "seed": 70027,
+      "dx": -87.80260618566643,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 5.38,
+      "error": 3.12,
+      "recovery_peak": 5.692678051471696,
+      "full_peak": 5.692678051471696,
+      "released": true,
+      "placed": true,
+      "margin": 15.62,
+      "standing": true
+    },
+    {
+      "seed": 70035,
+      "dx": -83.109371213063,
+      "success": true,
+      "lift": 100.5,
+      "held": 360,
+      "peak": 5.5,
+      "error": 0.54,
+      "recovery_peak": 5.815448813249423,
+      "full_peak": 5.815448813249423,
+      "released": true,
+      "placed": true,
+      "margin": 17.81,
+      "standing": true
+    },
+    {
+      "seed": 70037,
+      "dx": -80.02419081803347,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 5.52,
+      "error": 2.52,
+      "recovery_peak": 5.793125553569652,
+      "full_peak": 5.793125553569652,
+      "released": true,
+      "placed": true,
+      "margin": 15.57,
+      "standing": true
+    },
+    {
+      "seed": 70038,
+      "dx": 95.18828345935815,
+      "success": false,
+      "lift": -0.5,
+      "held": 0,
+      "peak": 11.47,
+      "error": 22.35,
+      "recovery_peak": 16.563784721848727,
+      "full_peak": 16.563784721848727,
+      "released": false,
+      "placed": false,
+      "margin": -157.55,
+      "standing": true
+    },
+    {
+      "seed": 70040,
+      "dx": 89.84295225742423,
+      "success": true,
+      "lift": 100.8,
+      "held": 360,
+      "peak": 5.44,
+      "error": 1.42,
+      "recovery_peak": 6.424654134259511,
+      "full_peak": 6.424654134259511,
+      "released": true,
+      "placed": true,
+      "margin": 18.06,
+      "standing": true
+    },
+    {
+      "seed": 70042,
+      "dx": 90.34537550909593,
+      "success": false,
+      "lift": 0.0,
+      "held": 0,
+      "peak": 13.66,
+      "error": 17.64,
+      "recovery_peak": 15.219084589896932,
+      "full_peak": 15.219084589896932,
+      "released": false,
+      "placed": false,
+      "margin": -157.29,
+      "standing": true
+    },
+    {
+      "seed": 70046,
+      "dx": 75.72561445886988,
+      "success": true,
+      "lift": 100.9,
+      "held": 360,
+      "peak": 5.66,
+      "error": 2.32,
+      "recovery_peak": 5.945309406932944,
+      "full_peak": 5.945309406932944,
+      "released": true,
+      "placed": true,
+      "margin": 17.46,
+      "standing": true
+    },
+    {
+      "seed": 70050,
+      "dx": 75.27839215449283,
+      "success": true,
+      "lift": 100.6,
+      "held": 360,
+      "peak": 5.85,
+      "error": 2.63,
+      "recovery_peak": 6.160224954779301,
+      "full_peak": 6.160224954779301,
+      "released": true,
+      "placed": true,
+      "margin": 18.26,
+      "standing": true
+    },
+    {
+      "seed": 70052,
+      "dx": 78.70916048366189,
+      "success": true,
+      "lift": 100.9,
+      "held": 360,
+      "peak": 5.76,
+      "error": 0.8,
+      "recovery_peak": 6.219962919387226,
+      "full_peak": 6.219962919387226,
+      "released": true,
+      "placed": true,
+      "margin": 19.36,
+      "standing": true
+    },
+    {
+      "seed": 70055,
+      "dx": -85.85840388262089,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 5.36,
+      "error": 3.08,
+      "recovery_peak": 5.687093073017982,
+      "full_peak": 5.687093073017982,
+      "released": true,
+      "placed": true,
+      "margin": 15.61,
+      "standing": true
+    },
+    {
+      "seed": 70056,
+      "dx": 91.86257900928906,
+      "success": false,
+      "lift": 0.1,
+      "held": 0,
+      "peak": 13.39,
+      "error": 21.31,
+      "recovery_peak": 19.373520391378808,
+      "full_peak": 19.373520391378808,
+      "released": false,
+      "placed": false,
+      "margin": -157.24,
+      "standing": true
+    },
+    {
+      "seed": 70060,
+      "dx": 75.41148400914471,
+      "success": true,
+      "lift": 100.1,
+      "held": 360,
+      "peak": 6.46,
+      "error": 1.12,
+      "recovery_peak": 6.877697333142114,
+      "full_peak": 6.877697333142114,
+      "released": true,
+      "placed": true,
+      "margin": 18.5,
+      "standing": true
+    },
+    {
+      "seed": 70068,
+      "dx": 84.88790467958563,
+      "success": true,
+      "lift": 98.5,
+      "held": 350,
+      "peak": 7.4,
+      "error": 3.35,
+      "recovery_peak": 8.391319024171342,
+      "full_peak": 8.391319024171342,
+      "released": true,
+      "placed": true,
+      "margin": 18.69,
+      "standing": true
+    },
+    {
+      "seed": 70071,
+      "dx": -83.34690489255215,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 5.39,
+      "error": 1.79,
+      "recovery_peak": 5.733044370671481,
+      "full_peak": 5.733044370671481,
+      "released": true,
+      "placed": true,
+      "margin": 16.19,
+      "standing": true
+    },
+    {
+      "seed": 70072,
+      "dx": 92.12870645065385,
+      "success": false,
+      "lift": -1.6,
+      "held": 0,
+      "peak": 14.15,
+      "error": 23.41,
+      "recovery_peak": 15.811956353614155,
+      "full_peak": 15.811956353614155,
+      "released": false,
+      "placed": false,
+      "margin": -156.63,
+      "standing": true
+    },
+    {
+      "seed": 70076,
+      "dx": 76.06589632167355,
+      "success": true,
+      "lift": 100.3,
+      "held": 360,
+      "peak": 6.11,
+      "error": 3.4,
+      "recovery_peak": 6.558994294975522,
+      "full_peak": 6.558994294975522,
+      "released": true,
+      "placed": true,
+      "margin": 17.5,
+      "standing": true
+    },
+    {
+      "seed": 70078,
+      "dx": 75.8731431823358,
+      "success": true,
+      "lift": 100.7,
+      "held": 360,
+      "peak": 5.58,
+      "error": 0.66,
+      "recovery_peak": 6.0084951688187065,
+      "full_peak": 6.0084951688187065,
+      "released": true,
+      "placed": true,
+      "margin": 18.51,
+      "standing": true
+    },
+    {
+      "seed": 70084,
+      "dx": 75.20915667558737,
+      "success": true,
+      "lift": 100.9,
+      "held": 360,
+      "peak": 5.52,
+      "error": 0.67,
+      "recovery_peak": 5.841610847766424,
+      "full_peak": 5.841610847766424,
+      "released": true,
+      "placed": true,
+      "margin": 18.7,
+      "standing": true
+    },
+    {
+      "seed": 70085,
+      "dx": -77.03315320333253,
+      "success": true,
+      "lift": 100.4,
+      "held": 360,
+      "peak": 5.53,
+      "error": 2.7,
+      "recovery_peak": 6.598618039332115,
+      "full_peak": 6.598618039332115,
+      "released": true,
+      "placed": true,
+      "margin": 19.38,
+      "standing": true
+    },
+    {
+      "seed": 70086,
+      "dx": 85.39575330421034,
+      "success": false,
+      "lift": 0.0,
+      "held": 0,
+      "peak": 9.68,
+      "error": 14.39,
+      "recovery_peak": 11.937971451765216,
+      "full_peak": 11.937971451765216,
+      "released": false,
+      "placed": false,
+      "margin": -160.58,
+      "standing": true
+    },
+    {
+      "seed": 70088,
+      "dx": 82.55519950967538,
+      "success": true,
+      "lift": 100.9,
+      "held": 360,
+      "peak": 5.42,
+      "error": 1.48,
+      "recovery_peak": 5.957799971334762,
+      "full_peak": 5.957799971334762,
+      "released": true,
+      "placed": true,
+      "margin": 17.38,
+      "standing": true
+    },
+    {
+      "seed": 70092,
+      "dx": 78.81294758568302,
+      "success": true,
+      "lift": 100.9,
+      "held": 360,
+      "peak": 5.62,
+      "error": 1.04,
+      "recovery_peak": 5.845935930732576,
+      "full_peak": 5.845935930732576,
+      "released": true,
+      "placed": true,
+      "margin": 18.57,
+      "standing": true
+    },
+    {
+      "seed": 70094,
+      "dx": 98.74730844485113,
+      "success": false,
+      "lift": 96.0,
+      "held": 350,
+      "peak": 9.93,
+      "error": 5.79,
+      "recovery_peak": 11.148757524032904,
+      "full_peak": 11.148757524032904,
+      "released": true,
+      "placed": true,
+      "margin": 18.19,
+      "standing": true
+    },
+    {
+      "seed": 70100,
+      "dx": 87.0685929963892,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 5.39,
+      "error": 2.25,
+      "recovery_peak": 5.783528928310384,
+      "full_peak": 5.783528928310384,
+      "released": true,
+      "placed": true,
+      "margin": 17.28,
+      "standing": true
+    },
+    {
+      "seed": 70102,
+      "dx": 82.36499277957476,
+      "success": true,
+      "lift": 101.1,
+      "held": 360,
+      "peak": 5.45,
+      "error": 1.53,
+      "recovery_peak": 5.664060576251023,
+      "full_peak": 5.664060576251023,
+      "released": true,
+      "placed": true,
+      "margin": 17.29,
+      "standing": true
+    },
+    {
+      "seed": 70104,
+      "dx": 83.58383073615123,
+      "success": true,
+      "lift": 101.0,
+      "held": 360,
+      "peak": 5.37,
+      "error": 1.56,
+      "recovery_peak": 5.647480993047414,
+      "full_peak": 5.647480993047414,
+      "released": true,
+      "placed": true,
+      "margin": 17.11,
+      "standing": true
+    }
+  ],
+  "complete": [
+    {
+      "min_pelvis_m": 0.7437,
+      "seed": 12,
+      "offset_mm": [
+        -5.48,
+        5.36
+      ],
+      "peak_N": [
+        [
+          8.334,
+          5.373
+        ],
+        [
+          0.513,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        21,
+        20
+      ],
+      "curl": 1.0,
+      "pose_error_mm": [
+        5.07,
+        1.49
+      ],
+      "lift_mm": [
+        102.0,
+        106.1
+      ],
+      "two_pad_ms": [
+        1790,
+        2036
+      ],
+      "sag_mm": 55.68,
+      "clearance_mm": [
+        2.78,
+        11.58
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5383,
+      "success": true,
+      "retry": {
+        "lift": 100.0,
+        "held": 360,
+        "peak": 5.54,
+        "error": 0.9,
+        "retry_peak": 8.3342526406755,
+        "retry_min_z": 0.7444060338727886,
+        "drop_mm": 41.542876157180444,
+        "travel_mm": 74.53804038279738,
+        "rolling_ms": 970
+      },
+      "speed": 0.59,
+      "height_mm": 0
+    },
+    {
+      "min_pelvis_m": 0.7437,
+      "seed": 12,
+      "offset_mm": [
+        -5.48,
+        5.36
+      ],
+      "peak_N": [
+        [
+          5.589,
+          4.968
+        ],
+        [
+          0.513,
+          0.54
+        ]
+      ],
+      "rim_updates": [
+        21,
+        20
+      ],
+      "curl": 1.0,
+      "pose_error_mm": [
+        5.07,
+        1.38
+      ],
+      "lift_mm": [
+        102.0,
+        106.0
+      ],
+      "two_pad_ms": [
+        1790,
+        2036
+      ],
+      "sag_mm": 55.67,
+      "clearance_mm": [
+        7.91,
+        11.95
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5383,
+      "success": false,
+      "retry": {
+        "lift": 101.7,
+        "held": 360,
+        "peak": 5.23,
+        "error": 4.33,
+        "retry_peak": 5.588806679638182,
+        "retry_min_z": 0.7443951222391654,
+        "drop_mm": 41.542876157180444,
+        "travel_mm": 108.56131538791203,
+        "rolling_ms": 790
+      },
+      "speed": 0.64,
+      "height_mm": 0
+    },
+    {
+      "min_pelvis_m": 0.7437,
+      "seed": 12,
+      "offset_mm": [
+        -5.48,
+        5.36
+      ],
+      "peak_N": [
+        [
+          19.654,
+          4.778
+        ],
+        [
+          0.513,
+          0.543
+        ]
+      ],
+      "rim_updates": [
+        21,
+        20
+      ],
+      "curl": 1.0,
+      "pose_error_mm": [
+        5.07,
+        1.46
+      ],
+      "lift_mm": [
+        96.6,
+        106.0
+      ],
+      "two_pad_ms": [
+        1776,
+        2036
+      ],
+      "sag_mm": 55.7,
+      "clearance_mm": [
+        4.85,
+        11.85
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5383,
+      "success": false,
+      "retry": {
+        "lift": 96.3,
+        "held": 340,
+        "peak": 14.58,
+        "error": 4.9,
+        "retry_peak": 19.654172249002343,
+        "retry_min_z": 0.743935091630807,
+        "drop_mm": 41.542876157180444,
+        "travel_mm": -96.20985596661919,
+        "rolling_ms": 990
+      },
+      "speed": -0.64,
+      "height_mm": 0
+    },
+    {
+      "min_pelvis_m": 0.7437,
+      "seed": 12,
+      "offset_mm": [
+        -5.48,
+        5.36
+      ],
+      "peak_N": [
+        [
+          7.434,
+          17.38
+        ],
+        [
+          0.513,
+          0.537
+        ]
+      ],
+      "rim_updates": [
+        21,
+        20
+      ],
+      "curl": 1.0,
+      "pose_error_mm": [
+        5.07,
+        1.35
+      ],
+      "lift_mm": [
+        98.8,
+        106.0
+      ],
+      "two_pad_ms": [
+        1792,
+        2034
+      ],
+      "sag_mm": 55.69,
+      "clearance_mm": [
+        6.26,
+        8.34
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5383,
+      "success": false,
+      "retry": {
+        "lift": 100.3,
+        "held": 360,
+        "peak": 7.43,
+        "error": 11.19,
+        "retry_peak": 17.380273098347867,
+        "retry_min_z": 0.7443759468980005,
+        "drop_mm": 41.542876157180444,
+        "travel_mm": 115.43277697331855,
+        "rolling_ms": 990
+      },
+      "speed": 0.85,
+      "height_mm": 0
+    },
+    {
+      "min_pelvis_m": 0.7437,
+      "seed": 12,
+      "offset_mm": [
+        -5.48,
+        5.36
+      ],
+      "peak_N": [
+        [
+          6.349,
+          5.243
+        ],
+        [
+          0.514,
+          0.546
+        ]
+      ],
+      "rim_updates": [
+        21,
+        20
+      ],
+      "curl": 1.0,
+      "pose_error_mm": [
+        5.07,
+        1.3
+      ],
+      "lift_mm": [
+        98.5,
+        105.9
+      ],
+      "two_pad_ms": [
+        1788,
+        2040
+      ],
+      "sag_mm": 55.64,
+      "clearance_mm": [
+        4.1,
+        12.03
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5383,
+      "success": true,
+      "retry": {
+        "lift": 99.4,
+        "held": 360,
+        "peak": 5.47,
+        "error": 2.71,
+        "retry_peak": 6.349073304129717,
+        "retry_min_z": 0.7444060338727886,
+        "drop_mm": 41.542876157180444,
+        "travel_mm": 74.53804038279738,
+        "rolling_ms": 970
+      },
+      "speed": 0.59,
+      "height_mm": 2
+    },
+    {
+      "min_pelvis_m": 0.7437,
+      "seed": 12,
+      "offset_mm": [
+        -5.48,
+        5.36
+      ],
+      "peak_N": [
+        [
+          6.711,
+          5.019
+        ],
+        [
+          0.512,
+          0.54
+        ]
+      ],
+      "rim_updates": [
+        21,
+        20
+      ],
+      "curl": 1.0,
+      "pose_error_mm": [
+        5.07,
+        1.38
+      ],
+      "lift_mm": [
+        98.7,
+        106.0
+      ],
+      "two_pad_ms": [
+        1790,
+        2036
+      ],
+      "sag_mm": 55.68,
+      "clearance_mm": [
+        5.25,
+        11.54
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5383,
+      "success": true,
+      "retry": {
+        "lift": 100.4,
+        "held": 360,
+        "peak": 6.36,
+        "error": 3.41,
+        "retry_peak": 6.710551533904599,
+        "retry_min_z": 0.7444049005061314,
+        "drop_mm": 41.542876157180444,
+        "travel_mm": 85.27265651333127,
+        "rolling_ms": 460
+      },
+      "speed": 0.61,
+      "height_mm": 2
+    },
+    {
+      "min_pelvis_m": 0.7437,
+      "seed": 12,
+      "offset_mm": [
+        -5.48,
+        5.36
+      ],
+      "peak_N": [
+        [
+          9.308,
+          4.746
+        ],
+        [
+          0.513,
+          0.543
+        ]
+      ],
+      "rim_updates": [
+        21,
+        20
+      ],
+      "curl": 1.0,
+      "pose_error_mm": [
+        5.07,
+        1.61
+      ],
+      "lift_mm": [
+        97.9,
+        106.1
+      ],
+      "two_pad_ms": [
+        1786,
+        2036
+      ],
+      "sag_mm": 55.74,
+      "clearance_mm": [
+        4.37,
+        12.15
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5383,
+      "success": true,
+      "retry": {
+        "lift": 99.1,
+        "held": 350,
+        "peak": 8.75,
+        "error": 3.42,
+        "retry_peak": 9.307521193867977,
+        "retry_min_z": 0.7442134429893867,
+        "drop_mm": 41.542876157180444,
+        "travel_mm": -96.20985596661919,
+        "rolling_ms": 990
+      },
+      "speed": -0.64,
+      "height_mm": 2
+    },
+    {
+      "min_pelvis_m": 0.7437,
+      "seed": 12,
+      "offset_mm": [
+        -5.48,
+        5.36
+      ],
+      "peak_N": [
+        [
+          6.82,
+          10.767
+        ],
+        [
+          0.514,
+          0.537
+        ]
+      ],
+      "rim_updates": [
+        21,
+        20
+      ],
+      "curl": 1.0,
+      "pose_error_mm": [
+        5.07,
+        1.36
+      ],
+      "lift_mm": [
+        97.2,
+        106.0
+      ],
+      "two_pad_ms": [
+        1784,
+        2034
+      ],
+      "sag_mm": 55.7,
+      "clearance_mm": [
+        8.52,
+        12.69
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5383,
+      "success": false,
+      "retry": {
+        "lift": 101.0,
+        "held": 360,
+        "peak": 7.69,
+        "error": 11.25,
+        "retry_peak": 10.76662678128303,
+        "retry_min_z": 0.7443759468980005,
+        "drop_mm": 41.542876157180444,
+        "travel_mm": 115.43277697331855,
+        "rolling_ms": 990
+      },
+      "speed": 0.85,
+      "height_mm": 2
+    }
+  ]
+}
