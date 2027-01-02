@@ -59,13 +59,13 @@ class Both(Slip):
         self.retries[a] = self.result
 
 
-def trial(m, r, seed, gait, agent=None, catheter_xy=None):
+def trial(m, r, seed, gait, agent=None, catheter_xy=None, replay=None):
     item = int(seed % 5 in (3, 4))
     fault = Fault(seed, item=item)
     fault.original = m.geom_friction[[m.geom(n).id for n in ("thumb", "index")]]
     agent = agent or Both(r)
     try:
-        row = episode(
+        _, frames, row = episode(
             m,
             r,
             seed,
@@ -78,7 +78,9 @@ def trial(m, r, seed, gait, agent=None, catheter_xy=None):
             gait=gait,
             fault=fault,
             catheter_xy=catheter_xy,
-        )[2]
+        )
+        if replay is not None:
+            replay.extend(frames)
     except RuntimeError as err:
         if str(err) not in (
             "No catheter in depth scan",

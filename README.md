@@ -1,3 +1,43 @@
+## G1 | Learning recovery from successful and failed attempts
+
+Start [SimLab](START_SIMLAB.cmd) and choose [Learned recovery](http://127.0.0.1:8781/learned.html). See the [seed 6003 video](simlab/desktop/learned.mp4), [all paired runs](simlab/desktop/paired.json) and [settling diagnostic](simlab/desktop/settling.json).
+
+**Keep the baseline.** On 20 matched, held-out MuJoCo layouts the compact learned controller passed 16/20 versus 17/20 for the baseline. There were no new passes. This small test does not establish a general performance difference.
+
+| Full task | Baseline | Learned |
+|---|---:|---:|
+| Undisturbed | 4/4 | 4/4 |
+| Syringe slip | 6/8 | 6/8 |
+| Catheter slip | 7/8 | 6/8 |
+
+Both controllers detected all 16 injected drops. Both failed seeds 6002 (catheter placement), 6009 (11.106 N peak) and 6012 (pinch or alignment). Only seed 6018 regressed. A diagnostic replay confirmed release, tray contact and positive clearance for both controllers. The maximum segment motion score at the deadline was 7.47 mm/s for the learned controller and 3.02 mm/s for the baseline. The threshold is 5 mm/s. The score uses the larger of linear speed and angular speed scaled by 0.01 m. Scoring stayed fixed. The previous 200 trials used different layouts and a fixed catheter start.
+
+### Training and deployment
+
+Seeds 5000-5039 vary syringe and catheter starting positions, disturbance timing and syringe impulse. Catheter offsets are uniform within +/-5 mm in x and +/-4 mm in y. Some training attempts probe +/-9 mm aim errors. [Training data](simlab/recovery_data.zip) contains 32 retries with a left camera image, depth-derived offset, one of two prompts and 165 samples of two touch readings and nominal finger closure. Missing scans cannot supply a retry trace. Each positive requires regrasp, placement of that item and peak pressure below 10 N. The data include 10 successful syringe and 12 successful catheter deliveries, plus six syringe and four catheter failures.
+
+[Recovery-T4.ipynb](simlab/Recovery-T4.ipynb) expects the previous Masked-T4 output joint.pt attached as Kaggle input, Internet on and GPU T4 x2. The recorded run resumed version 6 and updated SigLIP vision and text adapters, the action classifier and a proposal layer for eight epochs. Both GPU ranks reported nonzero gradients. Training cross-entropy fell from 2.17288 to 0.53837 with different tactile time points sampled across epochs. This is training loss. The teacher checkpoint recovery.pt is stored in the Kaggle notebook output.
+
+The deployed [student](simlab/student.json) fits 17 coefficients to an equal blend of teacher scores and item outcomes. It uses RGB contrast, measured depth offset, two fixed task phrases, candidate shift and live touch. The score ranks bounded wrist offsets and modulates a scripted grip correction every 10 ms. It ran for 3,135 steps across 19 retries. Walking, slip detection, inverse kinematics and delivery remain scripted. The full SigLIP teacher has not been evaluated directly in the physics loop.
+
+### Reproduce from simlab
+
+With the G1/Inspire assets and dependencies installed, use fresh output files for a new run. Existing JSONL paths resume by seed. The packaged notebook downloads its pinned training archive. To train on a different archive, update its revision and digest.
+
+~~~sh
+python recovery_lab.py collect 5000 40 runs/rec5000.jsonl
+python recovery_pack.py
+python recovery_lab.py baseline 6000 20 runs/paired6000.jsonl
+python recovery_lab.py student.json 6000 20 runs/learned6000.jsonl
+python recovery_report.py
+python recovery_replay.py
+python -m unittest discover -s tests -v
+~~~
+
+Local checks with SIMLAB_RENDER=1 ran 60 tests, 57 passed and three optional transfer tests skipped. FFmpeg decoded the 782-frame replay. The laptop dashboard uses runs/dashboard when present. Copy updated desktop report assets there after regenerating.
+
+Next, investigate the consistent negative x corrections, collect additional failed catheter releases and test a settling-aware release policy on fresh seeds at the same deadline.
+
 ## G1 | Syringe and catheter recovery
 
 Start [SimLab](START_SIMLAB.cmd) and open the [laptop report](http://127.0.0.1:8781/dual.html). [Replay](simlab/desktop/catheter.mp4) the catheter slip at 19.5 seconds or inspect [all 200 trials](simlab/desktop/dual.json).

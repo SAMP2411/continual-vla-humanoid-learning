@@ -46,14 +46,14 @@ class Capture(Both):
         return update
 
 
-def evaluate(folder=None, model=None):
+def evaluate(folder=None, model=None, replay=None):
     if folder:
         folder.mkdir(parents=True, exist_ok=True)
 
     def simulate(m, r, seed, gait):
         xy = np.random.default_rng(seed + 73000).uniform([-0.005, -0.004], [0.005, 0.004])
         agent = Capture(r, seed, folder, model)
-        row = trial(m, r, seed, gait, agent, xy)
+        row = trial(m, r, seed, gait, agent, xy, replay=replay)
         row["catheter_mm"] = (xy * 1000).round(4).tolist()
         for info in agent.traces:
             i = PROMPTS.index(info["prompt"])

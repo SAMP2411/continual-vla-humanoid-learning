@@ -1,13 +1,13 @@
 (() => {
   const links = [
     ['overview','Overview','layout-dashboard'],['latest','Humanoid lab','camera'],
-    ['dual','Two-item recovery','scan-eye'],['recovery','Grip recovery','hand'],['runs','Experiments','flask-conical'],
+    ['learned','Learned recovery','brain-circuit'],['dual','Two-item recovery','scan-eye'],['recovery','Grip recovery','hand'],['runs','Experiments','flask-conical'],
     ['replay','Simulation replay','box'],['balance','Balance lab','person-standing'],
     ['workflow','Argo workflow','workflow'],['models','Model registry','boxes'],
     ['artifacts','Artifacts','folder-open'],['guide','Lab guide','book-open'],
     ['imitation','Imitation replay','play'],['push','Push recovery','activity']
   ];
-  const paths = { dual:'/dual.html', recovery:'/', imitation:'/files/imitation.html', push:'/files/push.html' };
+  const paths = { learned:'/learned.html', dual:'/dual.html', recovery:'/', imitation:'/files/imitation.html', push:'/files/push.html' };
   const labels = { overview:'Workspace', workflow:'MLOps', guide:'Learn', imitation:'Replays' };
   function render(active) {
     document.getElementById('nav').innerHTML = links.map(([key,title,icon]) =>
@@ -34,8 +34,8 @@
   document.getElementById('shade').onclick=()=>open(false);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
   render(active);
-  // A source checkout may only contain the two recovery reports.
-  if (active==='dual'||active==='recovery') {
+  // A source checkout may only contain the recovery reports.
+  if (active==='learned'||active==='dual'||active==='recovery') {
     fetch('/index.html',{method:'HEAD'}).then(response=>{
       if(response.ok)return;
       document.querySelectorAll('#rail .group,#rail a[href^="/index.html"],#rail a[href^="/files/"]').forEach(a=>a.remove());

@@ -496,7 +496,8 @@ def episode(
                 if a and 2.85 <= u < 4.2:
                     bend = max(bend, max(z - d.body(f"flex{s}_15").xpos[2] for s in (-1, 1)))
 
-    margin, placed = placement(m, d)
+    placement_checks = []
+    margin, placed = placement(m, d, placement_checks)
 
     stats = dict(
         min_pelvis_m=round(float(min_z), 4),
@@ -510,6 +511,7 @@ def episode(
         two_pad_ms=[i * 2 for i in held],
         sag_mm=round(float(bend * 1000), 2),
         clearance_mm=margin,
+        placement_checks=placement_checks,
         placed=placed,
         walk_m=round(float(d.qpos[0] - frames[0][0]), 4),
         success=bool(
@@ -676,7 +678,7 @@ def render(m, frames, preview=False):
                 raise RuntimeError("video failed")
 
 
-def placement(m, d):
+def placement(m, d, checks=None):
     margin = []
     placed = []
     for n in NAMES:
@@ -705,6 +707,14 @@ def placement(m, d):
             clearance.append(0.05 - xyz[2] - ext[2])
         margin.append(round(float(min(clearance) * 1000), 2))
         touch = contacts(m, d, n)
+        if checks is not None:
+            checks.append(
+                dict(
+                    tray="tray2" in touch,
+                    released=not touch.intersection({"index", "thumb"}),
+                    motion_mm_s=round(1000 * float(max(speed)), 4),
+                )
+            )
         placed.append(
             bool(
                 "tray2" in touch

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learned recovery | SimLab Robotics</title>
+<link rel="stylesheet" href="/menu.css">
+<script defer src="/assets/lucide.min.js"></script><script defer src="/menu.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#142744;font:16px/1.55 system-ui}
+main{padding:32px 16px 70px;max-width:900px;margin:auto}h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:21px;margin:0 0 10px}small,a{color:#2155be;font-weight:650}section,article{background:white;border:1px solid #dfe6f2;border-radius:16px;padding:18px;margin:14px 0}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+article{margin:0}strong{display:block;color:#07695e;font-size:30px}
+article span{display:block;font-size:14px}table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #dee5ee;text-align:left}th{position:sticky;top:0;background:#e8effa}td.fail{color:#983416;background:#fff2e9}p{margin:8px 0 16px}
+</style>
+<main><small>SIMLAB ROBOTICS &nbsp; / &nbsp; UNITREE G1 &nbsp; / &nbsp; PAIRED TEST</small>
+<h1>Does learning improve recovery?</h1>
+<p>Two controllers face the same 20 layouts in MuJoCo. Each must walk to the workstation and transfer both items into the green box while staying under the 10 N fingertip limit.</p>
+<div id="cards"></div><p id="change">Loading local measurements...</p>
+<section><h2>Watch a learned retry &middot; seed 6003</h2>
+<video style="width:100%;border-radius:10px" controls muted playsinline preload="metadata" src="/learned.mp4"></video>
+<p>At 19.58 seconds, the grip alarm triggers. The controller rescans the catheter and selects a reach 0.25 mm toward negative x. It reads touch 165 times during the retry. This is a replay of a new run using the exported weights.</p></section>
+<section><h2>How the controller learns</h2>
+<p>Two Kaggle T4 GPUs updated SigLIP adapters on 32 recovery attempts. The data contained 22 successful deliveries and 10 failures. Training loss fell from 2.17 to 0.54 over eight epochs. A stable lift only earns a positive label when that item reaches the box within the force limit.</p>
+<p>The laptop uses a small model trained on the larger model's scores and the recorded outcomes. It uses camera contrast, depth, one of two task phrases and fingertip pressure. It adjusts the reach by at most 0.75 mm and updates grip every 10 ms during the retry. Inverse kinematics, walking and the slip detector remain scripted.</p>
+<p>Both the syringe and catheter start at randomized positions. The test introduces a disturbance in 16 layouts and leaves four undisturbed. These 20 layouts were excluded from training. This small experiment cannot establish general reliability.</p></section>
+<section><h2>Why seed 6018 failed</h2>
+<p>Both controllers released the catheter inside the box. In a <a href="/settling.json">diagnostic replay</a>, the fastest segment still had a motion score of 7.47 mm/s with the learned controller. The baseline measured 3.02 mm/s. The same 5 mm/s limit applied to both runs.</p>
+<p>The learned model changed 19 retries over 3,135 control steps. All reach adjustments pointed toward negative x. The baseline remains the default while we investigate that bias and the release motion.</p></section>
+<section><h2>Compare every layout</h2><p>Offsets show the initial catheter displacement. A dash means no complete force record. Early stops count as failures.</p>
+<label><input id="diff" type="checkbox"> Only changed outcomes</label> &nbsp; <a href="/paired.json" download>Download paired trials</a>
+<div style="overflow:auto;max-height:490px"><table><thead><tr><th>Seed</th><th>Test</th><th>Offset mm</th><th>Baseline</th><th>Learned</th><th>Peak N before / after</th></tr></thead><tbody id="data"></tbody></table></div></section>
+<a href="/dual.html">Earlier 200 trials and catheter replay &rarr;</a></main>
+<script>
+const el=id=>document.getElementById(id);
+fetch('/paired.json').then(r=>r.json()).then(pairs=>{
+ const total=(g,key)=>g.filter(p=>p[key].success).length;
+ for(const kind of ['All tasks','syringe','catheter','control']){
+  const g=pairs.filter(p=>kind==='All tasks'||p.student.item===kind);
+  const a=document.createElement('article');
+  a.innerHTML=kind+'<strong>'+total(g,'student')+' / '+g.length+'</strong><span>Baseline '+total(g,'baseline')+' / '+g.length+'</span>';
+  el('cards').append(a);
+ }
+ const changed=pairs.filter(p=>p.student.success!==p.baseline.success);
+ const wins=total(changed,'student');
+ el('change').textContent=wins+' newly passed, '+(changed.length-wins)+' newly failed and '+(pairs.length-changed.length)+' unchanged.';
+ const peak=r=>r.peak_N?Math.max(...r.peak_N.flat()).toFixed(2):'-';
+ const verdict=r=>r.success?'Pass':r.error||'Fail';
+ function show(){
+  el('data').replaceChildren();
+  for(const {student:s,baseline:b} of el('diff').checked?changed:pairs){
+   const tr=el('data').insertRow();
+   for(const v of [s.seed,s.item,s.catheter_mm.map(x=>x.toFixed(1)).join(', '),verdict(b),verdict(s),peak(b)+' / '+peak(s)])tr.insertCell().textContent=v;
+   if(!b.success)tr.cells[3].className='fail';
+   if(!s.success)tr.cells[4].className='fail';
+  }
+  if(!el('data').rows.length)el('data').insertRow().insertCell().textContent='No changed outcomes';
+ }
+ el('diff').onchange=show;show();
+}).catch(()=>el('change').textContent='Trial records unavailable');
+</script></html>

@@ -1,0 +1,199 @@
+{
+  "baseline": {
+    "min_pelvis_m": 0.7437,
+    "seed": 6018,
+    "offset_mm": [
+      -1.4,
+      -5.03
+    ],
+    "peak_N": [
+      [
+        5.7,
+        4.625
+      ],
+      [
+        0.65,
+        0.628
+      ]
+    ],
+    "rim_updates": [
+      14,
+      14
+    ],
+    "curl": 1,
+    "pose_error_mm": [
+      3.76,
+      0.95
+    ],
+    "lift_mm": [
+      100.0,
+      104.6
+    ],
+    "two_pad_ms": [
+      2080,
+      1886
+    ],
+    "sag_mm": 49.12,
+    "clearance_mm": [
+      5.48,
+      5.24
+    ],
+    "placement_checks": [
+      {
+        "tray": true,
+        "released": true,
+        "motion_mm_s": 0.3159
+      },
+      {
+        "tray": true,
+        "released": true,
+        "motion_mm_s": 3.0165
+      }
+    ],
+    "placed": [
+      true,
+      true
+    ],
+    "walk_m": 0.5383,
+    "success": true,
+    "item": "catheter",
+    "tick": 1235,
+    "slip": true,
+    "drop": 37.02,
+    "speed": null,
+    "duration": 220,
+    "delay": 30,
+    "alarms": [
+      null,
+      19.5
+    ],
+    "pinched_at_alarm": [
+      null,
+      false
+    ],
+    "retries": [
+      null,
+      {
+        "lift": 94.0,
+        "held": 380,
+        "peak": 0.62,
+        "error": 0.93,
+        "retry_peak": 0.6495933667168736,
+        "retry_min_z": 0.7443364902133687
+      }
+    ],
+    "catheter_mm": [
+      -3.8143,
+      -2.2666
+    ],
+    "traces": [
+      {
+        "stem": "6018_1",
+        "prompt": "place catheter",
+        "x_mm": -13.3444,
+        "shift_mm": 0,
+        "recovered": true,
+        "steps": 165
+      }
+    ]
+  },
+  "student": {
+    "min_pelvis_m": 0.7437,
+    "seed": 6018,
+    "offset_mm": [
+      -1.4,
+      -5.03
+    ],
+    "peak_N": [
+      [
+        5.7,
+        4.625
+      ],
+      [
+        0.65,
+        0.639
+      ]
+    ],
+    "rim_updates": [
+      14,
+      14
+    ],
+    "curl": 1,
+    "pose_error_mm": [
+      3.76,
+      0.95
+    ],
+    "lift_mm": [
+      100.0,
+      104.5
+    ],
+    "two_pad_ms": [
+      2080,
+      1888
+    ],
+    "sag_mm": 49.08,
+    "clearance_mm": [
+      5.42,
+      2.99
+    ],
+    "placement_checks": [
+      {
+        "tray": true,
+        "released": true,
+        "motion_mm_s": 0.1136
+      },
+      {
+        "tray": true,
+        "released": true,
+        "motion_mm_s": 7.4736
+      }
+    ],
+    "placed": [
+      true,
+      false
+    ],
+    "walk_m": 0.5383,
+    "success": false,
+    "item": "catheter",
+    "tick": 1235,
+    "slip": true,
+    "drop": 37.02,
+    "speed": null,
+    "duration": 220,
+    "delay": 30,
+    "alarms": [
+      null,
+      19.5
+    ],
+    "pinched_at_alarm": [
+      null,
+      false
+    ],
+    "retries": [
+      null,
+      {
+        "lift": 93.9,
+        "held": 380,
+        "peak": 0.63,
+        "error": 0.94,
+        "retry_peak": 0.6499982650689984,
+        "retry_min_z": 0.7443364902133687
+      }
+    ],
+    "catheter_mm": [
+      -3.8143,
+      -2.2666
+    ],
+    "traces": [
+      {
+        "stem": "6018_1",
+        "prompt": "place catheter",
+        "x_mm": -13.3444,
+        "shift_mm": -0.1499999999999999,
+        "max_grip_change": 0.002311881820395434,
+        "recovered": true,
+        "steps": 165
+      }
+    ]
+  }
+}
