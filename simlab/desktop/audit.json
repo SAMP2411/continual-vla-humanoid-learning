@@ -1,0 +1,2124 @@
+{
+  "summary": {
+    "initial": {
+      "tasks": 200,
+      "passed": 156,
+      "slipped": 160,
+      "alarms": 160,
+      "recovered": 116,
+      "controls": 40,
+      "false_alarms": 0,
+      "control_passes": 40,
+      "median_delay_ms": 40.0,
+      "range_ms": [
+        30,
+        40
+      ],
+      "aborted": 33,
+      "over_force": 9
+    },
+    "before": {
+      "tasks": 41,
+      "passed": 23,
+      "slipped": 41,
+      "alarms": 41,
+      "recovered": 23,
+      "controls": 0,
+      "false_alarms": 0,
+      "control_passes": 0,
+      "median_delay_ms": 40,
+      "range_ms": [
+        40,
+        40
+      ],
+      "aborted": 18,
+      "over_force": 0
+    },
+    "after": {
+      "tasks": 41,
+      "passed": 28,
+      "slipped": 41,
+      "alarms": 41,
+      "recovered": 28,
+      "controls": 0,
+      "false_alarms": 0,
+      "control_passes": 0,
+      "median_delay_ms": 40,
+      "range_ms": [
+        40,
+        40
+      ],
+      "aborted": 11,
+      "over_force": 1
+    },
+    "regained": [
+      1017,
+      1036,
+      1038,
+      1064,
+      1069,
+      1072,
+      1114,
+      1139,
+      1157
+    ],
+    "lost": [
+      1012,
+      1021,
+      1146,
+      1153
+    ]
+  },
+  "late": [
+    {
+      "seed": 1001,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.45289251976492134,
+      "slip": true,
+      "drop_mm": 56.9,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 1.8,
+        "held": 0,
+        "peak": 7.06,
+        "error": 4.3,
+        "retry_peak": 7.35857463956192,
+        "retry_min_z": 0.7444703002468699
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1004,
+      "offset_mm": [
+        -10.98,
+        -4.44
+      ],
+      "peak_N": [
+        [
+          5.942,
+          5.728
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.42,
+        1.47
+      ],
+      "lift_mm": [
+        111.0,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1954
+      ],
+      "sag_mm": 64.46,
+      "clearance_mm": [
+        4.66,
+        13.41
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": 0.5090874000784965,
+      "slip": true,
+      "drop_mm": 46.65,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 100.6,
+        "held": 360,
+        "peak": 5.82,
+        "error": 5.63,
+        "retry_peak": 5.817894749200225,
+        "retry_min_z": 0.7444645985623078
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1009,
+      "offset_mm": [
+        -9.76,
+        -2.08
+      ],
+      "peak_N": [
+        [
+          5.99,
+          5.689
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        2.75,
+        1.47
+      ],
+      "lift_mm": [
+        111.9,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1954
+      ],
+      "sag_mm": 64.45,
+      "clearance_mm": [
+        3.97,
+        13.78
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": -0.3891339300357408,
+      "slip": true,
+      "drop_mm": 49.46,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 101.3,
+        "held": 360,
+        "peak": 5.59,
+        "error": 5.73,
+        "retry_peak": 5.989659444523239,
+        "retry_min_z": 0.7444520848365582
+      }
+    },
+    {
+      "seed": 1012,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": 0.3788129824478408,
+      "slip": true,
+      "drop_mm": 54.3,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 98.3,
+        "held": 350,
+        "peak": 5.72,
+        "error": 6.4,
+        "retry_peak": 6.347640532929075,
+        "retry_min_z": 0.7444212488174983
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1017,
+      "offset_mm": [
+        9.2,
+        3.86
+      ],
+      "peak_N": [
+        [
+          5.719,
+          4.841
+        ],
+        [
+          0.518,
+          0.538
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.83,
+        1.34
+      ],
+      "lift_mm": [
+        106.2,
+        108.1
+      ],
+      "two_pad_ms": [
+        1802,
+        1966
+      ],
+      "sag_mm": 64.15,
+      "clearance_mm": [
+        4.94,
+        12.65
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.3444665677718619,
+      "slip": true,
+      "drop_mm": 55.61,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 100.1,
+        "held": 360,
+        "peak": 4.36,
+        "error": 4.89,
+        "retry_peak": 5.193401222579553,
+        "retry_min_z": 0.7444701286902938
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1018,
+      "offset_mm": [
+        2.07,
+        -0.54
+      ],
+      "peak_N": [
+        [
+          5.655,
+          5.719
+        ],
+        [
+          0.518,
+          0.538
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        1.19,
+        1.34
+      ],
+      "lift_mm": [
+        111.7,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1968
+      ],
+      "sag_mm": 64.42,
+      "clearance_mm": [
+        4.57,
+        13.54
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": -0.5276446016291856,
+      "slip": true,
+      "drop_mm": 51.33,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 101.0,
+        "held": 360,
+        "peak": 5.63,
+        "error": 5.65,
+        "retry_peak": 5.655398635728134,
+        "retry_min_z": 0.744466311137385
+      }
+    },
+    {
+      "seed": 1021,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": 0.4078821264694783,
+      "slip": true,
+      "drop_mm": 51.4,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 98.3,
+        "held": 360,
+        "peak": 5.04,
+        "error": 7.1,
+        "retry_peak": 5.373150458432222,
+        "retry_min_z": 0.7444444182663952
+      }
+    },
+    {
+      "seed": 1029,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": 0.42543546023390333,
+      "slip": true,
+      "drop_mm": 52.78,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 96.2,
+        "held": 350,
+        "peak": 5.96,
+        "error": 8.6,
+        "retry_peak": 6.942225820786645,
+        "retry_min_z": 0.7443752484913708
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1036,
+      "offset_mm": [
+        -4.53,
+        3.61
+      ],
+      "peak_N": [
+        [
+          5.787,
+          4.906
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.21,
+        1.47
+      ],
+      "lift_mm": [
+        106.3,
+        108.0
+      ],
+      "two_pad_ms": [
+        1824,
+        1954
+      ],
+      "sag_mm": 64.45,
+      "clearance_mm": [
+        5.81,
+        13.48
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.3387616996066781,
+      "slip": true,
+      "drop_mm": 55.69,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 100.3,
+        "held": 360,
+        "peak": 4.68,
+        "error": 4.83,
+        "retry_peak": 5.651569019998541,
+        "retry_min_z": 0.7444496656950381
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1038,
+      "offset_mm": [
+        -3.81,
+        -4.82
+      ],
+      "peak_N": [
+        [
+          7.813,
+          5.673
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.6,
+        1.48
+      ],
+      "lift_mm": [
+        109.6,
+        108.0
+      ],
+      "two_pad_ms": [
+        1880,
+        1950
+      ],
+      "sag_mm": 64.63,
+      "clearance_mm": [
+        3.83,
+        12.81
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.24867064920824392,
+      "slip": true,
+      "drop_mm": 49.61,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 99.9,
+        "held": 360,
+        "peak": 7.51,
+        "error": 2.85,
+        "retry_peak": 7.8128999450217735,
+        "retry_min_z": 0.7443958953690465
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1042,
+      "offset_mm": [
+        -3.14,
+        -1.53
+      ],
+      "peak_N": [
+        [
+          6.032,
+          5.731
+        ],
+        [
+          0.518,
+          0.538
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        2.17,
+        1.34
+      ],
+      "lift_mm": [
+        111.7,
+        108.1
+      ],
+      "two_pad_ms": [
+        1892,
+        1964
+      ],
+      "sag_mm": 64.14,
+      "clearance_mm": [
+        5.62,
+        13.78
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": -0.42191932768519386,
+      "slip": true,
+      "drop_mm": 50.12,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 101.0,
+        "held": 360,
+        "peak": 5.67,
+        "error": 6.02,
+        "retry_peak": 6.03179891961144,
+        "retry_min_z": 0.7444616936747317
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1043,
+      "offset_mm": [
+        -7.32,
+        -4.78
+      ],
+      "peak_N": [
+        [
+          5.928,
+          5.712
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.74,
+        1.47
+      ],
+      "lift_mm": [
+        111.3,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1924
+      ],
+      "sag_mm": 65.29,
+      "clearance_mm": [
+        8.18,
+        14.05
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": -0.41661190752140453,
+      "slip": true,
+      "drop_mm": 46.63,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 100.9,
+        "held": 360,
+        "peak": 5.93,
+        "error": 5.89,
+        "retry_peak": 5.928248084107952,
+        "retry_min_z": 0.7443919460721516
+      }
+    },
+    {
+      "seed": 1044,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.5899984458623457,
+      "slip": true,
+      "drop_mm": 56.56,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 98.8,
+        "held": 350,
+        "peak": 5.77,
+        "error": 5.87,
+        "retry_peak": 6.044158470330861,
+        "retry_min_z": 0.7443978496736364
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1052,
+      "offset_mm": [
+        -4.8,
+        -0.22
+      ],
+      "peak_N": [
+        [
+          5.856,
+          5.726
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        1.16,
+        1.46
+      ],
+      "lift_mm": [
+        111.4,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1924
+      ],
+      "sag_mm": 65.28,
+      "clearance_mm": [
+        3.0,
+        13.89
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": -0.508364735324421,
+      "slip": true,
+      "drop_mm": 53.88,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 101.1,
+        "held": 360,
+        "peak": 5.45,
+        "error": 5.77,
+        "retry_peak": 5.856243648712211,
+        "retry_min_z": 0.7444578013416572
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1064,
+      "offset_mm": [
+        -5.32,
+        -0.82
+      ],
+      "peak_N": [
+        [
+          5.986,
+          5.724
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        1.34,
+        1.47
+      ],
+      "lift_mm": [
+        111.4,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1954
+      ],
+      "sag_mm": 64.46,
+      "clearance_mm": [
+        3.23,
+        13.77
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.4581173429294658,
+      "slip": true,
+      "drop_mm": 57.17,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 101.1,
+        "held": 360,
+        "peak": 5.87,
+        "error": 5.91,
+        "retry_peak": 5.985549065923511,
+        "retry_min_z": 0.7444592611212912
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1069,
+      "offset_mm": [
+        10.89,
+        5.07
+      ],
+      "peak_N": [
+        [
+          5.806,
+          5.704
+        ],
+        [
+          0.519,
+          0.541
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        4.9,
+        1.46
+      ],
+      "lift_mm": [
+        109.7,
+        108.1
+      ],
+      "two_pad_ms": [
+        1880,
+        1958
+      ],
+      "sag_mm": 64.44,
+      "clearance_mm": [
+        4.87,
+        13.21
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": 0.513366435091649,
+      "slip": true,
+      "drop_mm": 55.23,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 101.3,
+        "held": 360,
+        "peak": 5.29,
+        "error": 4.01,
+        "retry_peak": 5.552793174927245,
+        "retry_min_z": 0.7444543809758312
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1072,
+      "offset_mm": [
+        0.41,
+        2.21
+      ],
+      "peak_N": [
+        [
+          6.029,
+          4.802
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        2.38,
+        1.47
+      ],
+      "lift_mm": [
+        106.2,
+        108.0
+      ],
+      "two_pad_ms": [
+        1800,
+        1940
+      ],
+      "sag_mm": 65.32,
+      "clearance_mm": [
+        3.29,
+        13.48
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.2956984706649445,
+      "slip": true,
+      "drop_mm": 54.69,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 100.0,
+        "held": 360,
+        "peak": 5.43,
+        "error": 5.01,
+        "retry_peak": 6.029244338688455,
+        "retry_min_z": 0.744443033814584
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1074,
+      "offset_mm": [
+        11.0,
+        -1.73
+      ],
+      "peak_N": [
+        [
+          6.963,
+          5.727
+        ],
+        [
+          0.518,
+          0.538
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        2.17,
+        1.35
+      ],
+      "lift_mm": [
+        111.3,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1966
+      ],
+      "sag_mm": 64.16,
+      "clearance_mm": [
+        3.91,
+        13.74
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": 0.503302556526245,
+      "slip": true,
+      "drop_mm": 49.05,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 101.1,
+        "held": 360,
+        "peak": 6.33,
+        "error": 5.83,
+        "retry_peak": 6.665488350909637,
+        "retry_min_z": 0.7444656928501
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1077,
+      "offset_mm": [
+        9.31,
+        -5.34
+      ],
+      "peak_N": [
+        [
+          7.025,
+          5.679
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.43,
+        1.49
+      ],
+      "lift_mm": [
+        109.6,
+        108.0
+      ],
+      "two_pad_ms": [
+        1880,
+        1940
+      ],
+      "sag_mm": 65.38,
+      "clearance_mm": [
+        6.35,
+        13.46
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": 0.4803697818644165,
+      "slip": true,
+      "drop_mm": 50.11,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 99.8,
+        "held": 360,
+        "peak": 6.34,
+        "error": 3.16,
+        "retry_peak": 7.024803262837115,
+        "retry_min_z": 0.7444755938482389
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1092,
+      "offset_mm": [
+        -10.56,
+        -1.37
+      ],
+      "peak_N": [
+        [
+          6.019,
+          5.713
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        2.1,
+        1.46
+      ],
+      "lift_mm": [
+        111.5,
+        108.1
+      ],
+      "two_pad_ms": [
+        1882,
+        1982
+      ],
+      "sag_mm": 63.69,
+      "clearance_mm": [
+        3.44,
+        13.78
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": -0.2860162976378786,
+      "slip": true,
+      "drop_mm": 54.11,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 101.2,
+        "held": 360,
+        "peak": 5.93,
+        "error": 5.78,
+        "retry_peak": 6.018936296870864,
+        "retry_min_z": 0.7444469113577669
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1093,
+      "offset_mm": [
+        5.44,
+        0.48
+      ],
+      "peak_N": [
+        [
+          13.638,
+          5.007
+        ],
+        [
+          0.52,
+          0.541
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        1.54,
+        1.52
+      ],
+      "lift_mm": [
+        105.6,
+        108.1
+      ],
+      "two_pad_ms": [
+        1776,
+        1950
+      ],
+      "sag_mm": 64.72,
+      "clearance_mm": [
+        1.41,
+        12.04
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": false,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.5118508625623779,
+      "slip": true,
+      "drop_mm": 54.06,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 98.0,
+        "held": 350,
+        "peak": 9.93,
+        "error": 7.78,
+        "retry_peak": 13.638222644379033,
+        "retry_min_z": 0.7439268339228206
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1102,
+      "offset_mm": [
+        0.96,
+        -5.37
+      ],
+      "peak_N": [
+        [
+          6.711,
+          5.729
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.43,
+        1.48
+      ],
+      "lift_mm": [
+        111.0,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1932
+      ],
+      "sag_mm": 65.07,
+      "clearance_mm": [
+        4.32,
+        13.81
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": -0.4487320782474019,
+      "slip": true,
+      "drop_mm": 44.61,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 100.7,
+        "held": 360,
+        "peak": 5.37,
+        "error": 5.47,
+        "retry_peak": 6.711089709023422,
+        "retry_min_z": 0.7443774727805512
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1107,
+      "offset_mm": [
+        5.13,
+        0.09
+      ],
+      "peak_N": [
+        [
+          6.152,
+          5.722
+        ],
+        [
+          0.518,
+          0.538
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        1.35,
+        1.34
+      ],
+      "lift_mm": [
+        111.5,
+        108.1
+      ],
+      "two_pad_ms": [
+        1882,
+        1964
+      ],
+      "sag_mm": 64.15,
+      "clearance_mm": [
+        3.58,
+        13.79
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": -0.4057230832249443,
+      "slip": true,
+      "drop_mm": 53.23,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 101.1,
+        "held": 360,
+        "peak": 6.07,
+        "error": 5.7,
+        "retry_peak": 6.152424555762293,
+        "retry_min_z": 0.7444627991525948
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1109,
+      "offset_mm": [
+        -1.36,
+        -3.35
+      ],
+      "peak_N": [
+        [
+          5.783,
+          5.732
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.72,
+        1.47
+      ],
+      "lift_mm": [
+        111.1,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1942
+      ],
+      "sag_mm": 64.74,
+      "clearance_mm": [
+        5.88,
+        13.75
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": 0.3874180693190906,
+      "slip": true,
+      "drop_mm": 53.81,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 100.9,
+        "held": 360,
+        "peak": 5.26,
+        "error": 6.02,
+        "retry_peak": 5.782959912900192,
+        "retry_min_z": 0.7444739930412573
+      }
+    },
+    {
+      "seed": 1111,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": -0.5470799442926928,
+      "slip": true,
+      "drop_mm": 46.15,
+      "alarm": 13.57,
+      "retry": {
+        "lift": -0.1,
+        "held": 0,
+        "peak": 5.07,
+        "error": 10.81,
+        "retry_peak": 6.064190171893693,
+        "retry_min_z": 0.7443944732024114
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1112,
+      "offset_mm": [
+        1.93,
+        0.46
+      ],
+      "peak_N": [
+        [
+          8.98,
+          5.364
+        ],
+        [
+          0.518,
+          0.538
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        0.34,
+        1.36
+      ],
+      "lift_mm": [
+        107.5,
+        108.1
+      ],
+      "two_pad_ms": [
+        1872,
+        1966
+      ],
+      "sag_mm": 64.12,
+      "clearance_mm": [
+        1.17,
+        11.98
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": -0.41376228474383403,
+      "slip": true,
+      "drop_mm": 51.93,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 98.8,
+        "held": 350,
+        "peak": 8.26,
+        "error": 4.8,
+        "retry_peak": 8.980471352915458,
+        "retry_min_z": 0.744219316110403
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1114,
+      "offset_mm": [
+        -7.43,
+        3.54
+      ],
+      "peak_N": [
+        [
+          5.501,
+          4.726
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.43,
+        1.47
+      ],
+      "lift_mm": [
+        105.1,
+        108.1
+      ],
+      "two_pad_ms": [
+        1768,
+        1982
+      ],
+      "sag_mm": 63.7,
+      "clearance_mm": [
+        9.39,
+        12.14
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": 0.27152527537507626,
+      "slip": true,
+      "drop_mm": 55.76,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 99.4,
+        "held": 360,
+        "peak": 4.89,
+        "error": 5.45,
+        "retry_peak": 5.122557085295971,
+        "retry_min_z": 0.7444408046385519
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1118,
+      "offset_mm": [
+        -2.67,
+        4.32
+      ],
+      "peak_N": [
+        [
+          5.508,
+          4.995
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        4.15,
+        1.47
+      ],
+      "lift_mm": [
+        106.5,
+        108.0
+      ],
+      "two_pad_ms": [
+        1862,
+        1956
+      ],
+      "sag_mm": 64.83,
+      "clearance_mm": [
+        2.56,
+        13.6
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": -0.48874818055542185,
+      "slip": true,
+      "drop_mm": 53.34,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 100.3,
+        "held": 360,
+        "peak": 4.26,
+        "error": 4.74,
+        "retry_peak": 4.5975296653532585,
+        "retry_min_z": 0.744441966983203
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1139,
+      "offset_mm": [
+        3.56,
+        -3.67
+      ],
+      "peak_N": [
+        [
+          6.622,
+          5.722
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.45,
+        1.47
+      ],
+      "lift_mm": [
+        111.2,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1934
+      ],
+      "sag_mm": 65.19,
+      "clearance_mm": [
+        3.81,
+        13.81
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.6099776487508409,
+      "slip": true,
+      "drop_mm": 55.93,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 101.0,
+        "held": 360,
+        "peak": 6.14,
+        "error": 6.06,
+        "retry_peak": 6.621585812176036,
+        "retry_min_z": 0.7444612404965809
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1144,
+      "offset_mm": [
+        5.48,
+        -1.71
+      ],
+      "peak_N": [
+        [
+          6.234,
+          5.698
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        2.46,
+        1.47
+      ],
+      "lift_mm": [
+        111.4,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1944
+      ],
+      "sag_mm": 65.32,
+      "clearance_mm": [
+        3.59,
+        13.62
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": -0.5119113140090733,
+      "slip": true,
+      "drop_mm": 53.43,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 100.9,
+        "held": 360,
+        "peak": 4.53,
+        "error": 5.53,
+        "retry_peak": 6.234173519970397,
+        "retry_min_z": 0.744466695681306
+      }
+    },
+    {
+      "seed": 1146,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": 0.4047281380423422,
+      "slip": true,
+      "drop_mm": 52.41,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 94.7,
+        "held": 350,
+        "peak": 5.91,
+        "error": 10.16,
+        "retry_peak": 6.23303327912539,
+        "retry_min_z": 0.7444012410772443
+      }
+    },
+    {
+      "seed": 1153,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": 0.3614981249165329,
+      "slip": true,
+      "drop_mm": 52.2,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 98.5,
+        "held": 350,
+        "peak": 4.87,
+        "error": 6.15,
+        "retry_peak": 5.990285618051463,
+        "retry_min_z": 0.7444362122254327
+      }
+    },
+    {
+      "seed": 1154,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": -0.618482569208255,
+      "slip": true,
+      "drop_mm": 44.31,
+      "alarm": 13.57,
+      "retry": {
+        "lift": -0.4,
+        "held": 0,
+        "peak": 14.13,
+        "error": 15.61,
+        "retry_peak": 16.862425782240454,
+        "retry_min_z": 0.7440410889846725
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1157,
+      "offset_mm": [
+        4.84,
+        4.14
+      ],
+      "peak_N": [
+        [
+          5.589,
+          4.864
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.86,
+        1.49
+      ],
+      "lift_mm": [
+        106.3,
+        108.1
+      ],
+      "two_pad_ms": [
+        1844,
+        1950
+      ],
+      "sag_mm": 64.6,
+      "clearance_mm": [
+        3.74,
+        13.59
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.30521987317717264,
+      "slip": true,
+      "drop_mm": 55.68,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 100.1,
+        "held": 360,
+        "peak": 4.63,
+        "error": 4.93,
+        "retry_peak": 5.589372754332794,
+        "retry_min_z": 0.7444686275658613
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1158,
+      "offset_mm": [
+        -9.47,
+        0.27
+      ],
+      "peak_N": [
+        [
+          7.62,
+          5.619
+        ],
+        [
+          0.518,
+          0.538
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        0.53,
+        1.34
+      ],
+      "lift_mm": [
+        108.6,
+        108.1
+      ],
+      "two_pad_ms": [
+        1880,
+        1966
+      ],
+      "sag_mm": 64.08,
+      "clearance_mm": [
+        -0.15,
+        11.46
+      ],
+      "placed": [
+        false,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": false,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.30198642386331814,
+      "slip": true,
+      "drop_mm": 54.04,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 99.7,
+        "held": 350,
+        "peak": 7.36,
+        "error": 6.35,
+        "retry_peak": 7.620351519487979,
+        "retry_min_z": 0.7442650400709636
+      }
+    },
+    {
+      "seed": 1161,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": 0.33982047579038127,
+      "slip": true,
+      "drop_mm": 55.07,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 97.0,
+        "held": 350,
+        "peak": 5.9,
+        "error": 7.67,
+        "retry_peak": 6.978372887659676,
+        "retry_min_z": 0.7443857662522897
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1178,
+      "offset_mm": [
+        -9.34,
+        -3.03
+      ],
+      "peak_N": [
+        [
+          5.96,
+          5.73
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.68,
+        1.47
+      ],
+      "lift_mm": [
+        111.2,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1954
+      ],
+      "sag_mm": 64.43,
+      "clearance_mm": [
+        5.8,
+        13.8
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": 0.5153193002700964,
+      "slip": true,
+      "drop_mm": 49.73,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 101.1,
+        "held": 360,
+        "peak": 5.59,
+        "error": 6.01,
+        "retry_peak": 5.959970374959207,
+        "retry_min_z": 0.74445752630329
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1184,
+      "offset_mm": [
+        3.18,
+        4.11
+      ],
+      "peak_N": [
+        [
+          5.652,
+          4.851
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.93,
+        1.48
+      ],
+      "lift_mm": [
+        106.4,
+        108.0
+      ],
+      "two_pad_ms": [
+        1858,
+        1956
+      ],
+      "sag_mm": 64.86,
+      "clearance_mm": [
+        4.05,
+        13.52
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": -0.29564373642585867,
+      "slip": true,
+      "drop_mm": 52.82,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 100.2,
+        "held": 360,
+        "peak": 4.57,
+        "error": 4.93,
+        "retry_peak": 5.496979594377199,
+        "retry_min_z": 0.7444667200945949
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1186,
+      "offset_mm": [
+        7.95,
+        -2.56
+      ],
+      "peak_N": [
+        [
+          6.607,
+          5.737
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.01,
+        1.47
+      ],
+      "lift_mm": [
+        110.5,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1940
+      ],
+      "sag_mm": 65.35,
+      "clearance_mm": [
+        7.57,
+        13.71
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1265,
+      "speed": 0.4697194000958938,
+      "slip": true,
+      "drop_mm": 46.29,
+      "alarm": 13.57,
+      "retry": {
+        "lift": 100.5,
+        "held": 360,
+        "peak": 5.42,
+        "error": 5.84,
+        "retry_peak": 6.606654749290327,
+        "retry_min_z": 0.7444681116447299
+      }
+    },
+    {
+      "seed": 1196,
+      "success": false,
+      "error": "Pinch or alignment lost",
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1275,
+      "speed": -0.5717050605326046,
+      "slip": true,
+      "drop_mm": 54.29,
+      "alarm": 13.59,
+      "retry": {
+        "lift": 96.8,
+        "held": 350,
+        "peak": 8.41,
+        "error": 8.65,
+        "retry_peak": 8.612722793346236,
+        "retry_min_z": 0.7442011881424107
+      }
+    },
+    {
+      "min_pelvis_m": 0.7375,
+      "seed": 1197,
+      "offset_mm": [
+        1.93,
+        -5.75
+      ],
+      "peak_N": [
+        [
+          6.386,
+          5.72
+        ],
+        [
+          0.52,
+          0.542
+        ]
+      ],
+      "rim_updates": [
+        14,
+        12
+      ],
+      "curl": 1,
+      "pose_error_mm": [
+        3.57,
+        1.48
+      ],
+      "lift_mm": [
+        110.5,
+        108.0
+      ],
+      "two_pad_ms": [
+        1882,
+        1930
+      ],
+      "sag_mm": 65.19,
+      "clearance_mm": [
+        7.22,
+        13.6
+      ],
+      "placed": [
+        true,
+        true
+      ],
+      "walk_m": 0.5578,
+      "success": true,
+      "delay_ms": 40,
+      "duration_ms": 220,
+      "injected_tick": 1270,
+      "speed": 0.4425078998320542,
+      "slip": true,
+      "drop_mm": 54.09,
+      "alarm": 13.58,
+      "retry": {
+        "lift": 100.2,
+        "held": 360,
+        "peak": 5.05,
+        "error": 3.49,
+        "retry_peak": 6.385691304661118,
+        "retry_min_z": 0.7444774534894198
+      }
+    }
+  ]
+}

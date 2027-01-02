@@ -250,7 +250,7 @@ def run(
         return episode(m, r, dx, curl, hook, policy, servo, recovery, trial)
 
 
-def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
+def episode(m, r, dx, curl, hook, policy, servo, recovery, trial, gait=None, fault=None):
     hands = mj.MjData(m)
     fingers = [m.actuator(n).id for n in DIGITS]
     start = 11.0
@@ -309,20 +309,22 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
         t = i * 0.002
         if i % 5 == 0:
             h = min(i // 5, len(c) - 1)
-            for _ in range(5 if i == 0 else 2):
-                for k, idx in enumerate(ank):
-                    ik(
-                        m,
-                        ref,
-                        m.body(idx).name,
-                        feet[h, k],
-                        np.eye(3),
-                        ids[6 * k : 6 * k + 6],
-                        4 if i == 0 else 2,
-                    )
-                mj.mj_kinematics(m, ref)
-                mj.mj_comPos(m, ref)
-                ref.qpos[:2] += 1.32 * (c[h] - ref.subtree_com[1, :2])
+            cached = gait is not None and i in gait
+            if not cached:
+                for _ in range(5 if i == 0 else 2):
+                    for k, idx in enumerate(ank):
+                        ik(
+                            m,
+                            ref,
+                            m.body(idx).name,
+                            feet[h, k],
+                            np.eye(3),
+                            ids[6 * k : 6 * k + 6],
+                            4 if i == 0 else 2,
+                        )
+                    mj.mj_kinematics(m, ref)
+                    mj.mj_comPos(m, ref)
+                    ref.qpos[:2] += 1.32 * (c[h] - ref.subtree_com[1, :2])
             if not i:
                 d.qpos[:] = ref.qpos
                 addr = m.jnt_qposadr[m.body("syringe").jntadr[0]]
@@ -331,13 +333,18 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
                     trial.randomize(m, d, rng)
                 mj.mj_forward(m, d)
                 last = d.qpos[q].copy()
-            target = ref.qpos[q].copy()
-            target[:12] += (-m.actuator_biasprm[:12, 2] / 1900) * ((target - last)[:12] / 0.01)
-            last = ref.qpos[q].copy()
-            force = mass * 9.81 * np.r_[(c[h] - zmp[h]) / 0.69, 1.0]
-            for k, idx in enumerate(ank):
-                mj.mj_jac(m, ref, jac, None, feet[h, k] + [0.032, 0, -0.035], idx)
-                target[:12] -= split[h, k] * (force @ jac[:, v[:12]]) / 1900
+            if cached:
+                target = gait[i].copy()
+            else:
+                target = ref.qpos[q].copy()
+                target[:12] += (-m.actuator_biasprm[:12, 2] / 1900) * ((target - last)[:12] / 0.01)
+                last = ref.qpos[q].copy()
+                force = mass * 9.81 * np.r_[(c[h] - zmp[h]) / 0.69, 1.0]
+                for k, idx in enumerate(ank):
+                    mj.mj_jac(m, ref, jac, None, feet[h, k] + [0.032, 0, -0.035], idx)
+                    target[:12] -= split[h, k] * (force @ jac[:, v[:12]]) / 1900
+                if gait is not None and i:
+                    gait[i] = target.copy()
             if t >= start:
                 time = t - start
                 a = min(int(time / 6), 1)
@@ -368,7 +375,7 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
                     if updated is not None and np.linalg.norm(updated[:2] - src[:2]) < 0.035:
                         trial.refinements.append((updated[:2] - src[:2]).tolist())
                         src = updated
-                if tick and tick % 100 == 0 and tick <= 2250:
+                if tick and tick % (150 if fault else 100) == 0 and tick <= 2250:
                     rim = observe(m, d, r)[2]
                     if rim is not None:
                         rim[0] += (-0.05, 0.009)[a]
@@ -398,7 +405,15 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
                 hands.qpos[:7] = d.qpos[:7]
                 hands.qpos[q[12]] = 0.5 + (1.92 if a else 2.2) * xyz[1]
                 previous = hands.qpos[q[22:29]].copy()
-                ik(m, hands, "right_wrist_yaw_link", xyz - ROT @ PAD, ROT, ids[22:29], 6)
+                ik(
+                    m,
+                    hands,
+                    "right_wrist_yaw_link",
+                    xyz - ROT @ PAD,
+                    ROT,
+                    ids[22:29],
+                    3 if fault else 6,
+                )
 
                 if tick:
                     hands.qpos[q[22:29]] = np.clip(
@@ -432,8 +447,13 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial):
                     for joint in ("proximal", "intermediate"):
                         target[m.actuator("R_" + digit + "_" + joint).id] = 1.45 * mix
 
+                if fault is not None:
+                    fault.apply(m, d, a, tick)
                 if servo is not None:
-                    if getattr(servo, "wide", False):
+                    if hasattr(servo, "sense"):
+                        servo.physics_hook = fault.advance if fault is not None else None
+                        servo.sense(m, d, a, close, target, hands, frames, forces)
+                    elif getattr(servo, "wide", False):
                         servo.recover(m, d, a, tick, target, hands, frames, forces)
                     else:
                         servo(m, d, a, tick, target)

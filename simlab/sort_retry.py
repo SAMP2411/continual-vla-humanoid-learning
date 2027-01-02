@@ -41,6 +41,9 @@ class Slip:
         drop = float((self.before - syringe.xpos[2]) * 1000)
         if drop < 20 or {"thumb", "index"} <= contacts(m, d, "syringe"):
             raise RuntimeError(f"No slip: {drop}")
+        self.regrasp(m, d, target, hands, frames, forces, drop)
+
+    def regrasp(self, m, d, target, hands, frames, forces, drop=None):
         advance = stepper(m, d)
         retry = Resume(0.04)
         steps = 0
@@ -49,6 +52,8 @@ class Slip:
             def record(state):
                 nonlocal steps
                 steps += 1
+                if getattr(self, "physics_hook", None) is not None:
+                    self.physics_hook(m, state)
                 retry.monitor(state)
                 forces[0] = np.maximum(
                     forces[0], [state.sensor(k).data[0] for k in ("thumb", "index")]
@@ -63,7 +68,12 @@ class Slip:
         opened[cols[7:]] = OPEN
         for _ in range(30):
             step(opened)
-        trace = disturb(m, d, step, opened, self.speed, 0.08)
+        if self.speed is None:
+            for _ in range(75):
+                step(opened)
+            trace = None
+        else:
+            trace = disturb(m, d, step, opened, self.speed, 0.08)
         goal = locate(m, d)
         if goal is None:
             raise RuntimeError("No syringe in depth scan")
@@ -72,6 +82,8 @@ class Slip:
         saved = hands.qpos.copy()
         self.result = control(env, goal, delivery=retry, scratch=hands)
         hands.qpos[:] = saved
+        if trace is None:
+            return
         self.result.update(
             drop_mm=drop,
             travel_mm=float(trace[-1, 0] * 1000),

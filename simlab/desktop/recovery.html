@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SimLab Robotics · Grip recovery</title>
+<style>
+@font-face{font-family:Inter;src:url(/assets/inter.woff2)}*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17233c;font:15px/1.5 Inter,system-ui}main,nav{max-width:1160px;margin:auto;padding:20px 4%}header{background:white;border-bottom:1px solid #dde4ee}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav b{font-size:20px}a{color:#2455be;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.05em;line-height:1.12;margin:14px 0}h2{font-size:19px;margin:0 0 10px}p{color:#56637b;margin:6px 0}small{font-size:12px;letter-spacing:.08em;font-weight:650;color:#3865c1}section{margin:20px 0}article,.card{border:1px solid #dfe5ef;background:white;border-radius:16px;padding:20px;min-width:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card b{display:block;font-size:30px;letter-spacing:-.04em;margin:8px 0}.card p{font-size:13px}.split{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}progress{width:100%;height:10px;accent-color:#2d63dc}#tiles{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:20px 0}.tile{aspect-ratio:1;border:0;border-radius:4px;background:#e8edf5;padding:0;cursor:pointer}.pass{background:#058669}.fail{background:#d75a32}.tile:hover,.tile:focus{outline:2px solid #122144}#detail{background:#f3f6fa;padding:14px;border-radius:10px;font-size:14px;min-height:84px}video{width:100%;border-radius:10px;background:#131e30}button,select{font:inherit}select{border:1px solid #d1d9e7;padding:7px;border-radius:8px;background:white}table{white-space:nowrap;border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px;text-align:left;border-bottom:1px solid #edf0f5}.scroll{overflow:auto;max-height:380px}th{position:sticky;top:0;background:white}.good{color:#027859}.bad{color:#b43b16}@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.card{padding:12px}#tiles{gap:2px}}
+</style>
+<header><nav><b>SimLab Robotics</b><a id="archive" href="/index.html#latest">Humanoid lab ↗</a><a href="/trials.json" download="trials.json">Save trial data ↓</a></nav></header>
+<main><section><small>UNITREE G1 &nbsp; / &nbsp; MUJOCO &nbsp; / &nbsp; LOCAL CPU</small><h1>Can the G1 recover a lost grip?</h1>
+<p>Walk to the workstation, pick up a syringe and a flexible catheter, and settle both inside the 15 × 15 × 5 cm green box.</p></section>
+<div class="line"><strong id="status">Reading local trials…</strong><span>160 disturbances · 40 controls</span></div><progress id="bar" max="200" value="0"></progress>
+<section class="grid" id="cards"></section>
+<section class="split"><article><h2>One square per task</h2><p><span class="good">■ Pass</span> &nbsp; <span class="bad">■ Fail</span> &nbsp; □ Pending · Select a trial for details</p><div id="tiles"></div><div id="detail"></div></article>
+<article><video controls muted playsinline preload="metadata" src="/retry.mp4"></video><p>Seed 1002 · Separate replay · Alarm at 13.49 s</p><h2>How detection works</h2><p>Four firm readings arm the detector. Three consecutive low readings on either pad during a closed grasp trigger a retry. The hand clears the tray before a fresh depth scan guides the reach.</p>
+<p>The test rig varies syringe position, friction loss timing and rolling impulse. The detector sees no fault schedule. Only syringe slips are tested. The controller uses inverse kinematics and touch.</p><p id="latency"></p></article></section>
+<article id="audit" hidden style="margin-bottom:20px"><small>PHYSICS CLOCK CHECK</small><h2>Late slips replayed with a fixed friction timer</h2><p id="compare"></p><p>The original timer paused during recovery. In the replay, friction returns after 220 ms of simulated time. These repeats use the same seeds and are separate from the 200 original tasks above.</p><a href="/audit.json" download>Save paired results ↓</a></article>
+<article><div class="line"><h2>Trial log</h2><select aria-label="Filter trials" id="filter"><option>All trials</option><option>Failures</option><option>Verified slips</option><option>Controls</option></select></div>
+<div class="scroll"><table><thead><tr><th>Seed</th><th>Event</th><th>Alarm</th><th>Drop</th><th>Retry lift</th><th>Peak force</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+<section><p>Success requires walking, stable placement, two-finger contact and force below 10 N. An aborted trial counts as a failure. Missing measurements appear as —. Alarm delay starts when friction changes.</p></section>
+</main><script>
+const el=id=>document.getElementById(id),fmt=(x,u='')=>x==null?'—':x+u, peak=r=>r.peak_N?Math.max(...r.peak_N.flat()).toFixed(2):null;
+let data=[],picked;
+function table(){
+el('rows').innerHTML=data.filter(r=>[true,!r.success,r.slip,r.injected_tick==null][el('filter').selectedIndex]).map(r=>'<tr><td>'+r.seed+'</td><td>'+(r.slip?'Slip':r.injected_tick==null?'Control':'Unconfirmed')+'</td><td>'+(r.alarm==null?'None':fmt(r.delay_ms,' ms'))+'</td><td>'+fmt(r.drop_mm,' mm')+'</td><td>'+fmt(r.retry.lift,' mm')+'</td><td>'+fmt(peak(r),' N')+'</td><td class="'+(r.success?'good">Pass':'bad">Fail')+'</td></tr>').join('')}
+el('filter').onchange=table;
+function show(r){if(!r)return;picked=r.seed;el('detail').textContent='Seed '+r.seed+' · '+(r.success?'Passed':r.error||(peak(r)>=10?"Peak force reached 10 N":"Failed scoring checks"))+' · '+(r.alarm?'Alarm at '+r.alarm+' s':'No alarm')+' · Retry contact '+fmt(r.retry.held,' ms')+' · Box clearances '+(r.clearance_mm?r.clearance_mm.join(' / ')+' mm':'—')}
+async function refresh(){
+try{let res=await fetch('/trials.json');if(!res.ok)throw Error();data=await res.json()}catch{el('status').textContent='Local server unavailable';return}
+let slips=data.filter(r=>r.slip),controls=data.filter(r=>r.injected_tick==null),alarms=slips.filter(r=>r.alarm),passed=a=>a.filter(r=>r.success).length;
+el('status').textContent=data.length+' / 200 completed';el('bar').value=data.length;
+el('cards').innerHTML=[['FULL TASK',passed(data),data.length,'Both items and all checks'],['DETECTED',alarms.length,slips.length,'Verified syringe drops'],['RECOVERED',passed(alarms),slips.length,'Detected and completed'],['FALSE ALARMS',controls.filter(r=>r.alarm).length,controls.length,'Undisturbed controls']].map(([label,n,d,desc])=>'<div class="card"><small>'+label+'</small><b>'+n+' / '+d+'</b><p>'+desc+'</p></div>').join('');
+let delays=alarms.map(r=>r.delay_ms).sort((a,b)=>a-b);el('latency').textContent=delays.length?'Alarm delay from friction change: '+delays[0]+(delays[0]===delays.at(-1)?'':'–'+delays.at(-1))+' ms.':'';
+el('tiles').replaceChildren();for(let i=1000;i<1200;i++){let b=document.createElement('button'),r=data.find(x=>x.seed===i);b.className='tile '+(!r?'':r.success?'pass':'fail');b.title='Seed '+i+(!r?' pending':r.success?' passed':' failed');b.disabled=!r;b.onclick=()=>show(r);el('tiles').append(b)}
+show(data.find(r=>r.seed===picked)||data.at(-1));table();if(data.length===200)clearInterval(timer)}
+async function checkAudit(){
+ const res=await fetch('/audit.json');if(!res.ok)return;
+ const {summary:s}=await res.json();
+ el('compare').textContent='Full passes changed from '+s.before.passed+' to '+s.after.passed+' out of '+s.after.tasks+'. '+s.regained.length+' previous failures passed and '+s.lost.length+' previous passes failed.';
+ el('audit').hidden=false
+}
+fetch('/index.html',{method:'HEAD'}).then(r=>{if(!r.ok)el('archive').hidden=true});
+checkAudit();
+const timer=setInterval(refresh,15000);refresh()
+</script></html>

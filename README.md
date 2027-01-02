@@ -1,3 +1,24 @@
+## G1 | Autonomous grip loss detection on a laptop
+
+Run [START_SIMLAB.cmd](START_SIMLAB.cmd) on Windows or run `python simlab/local_lab.py --open`. The dashboard binds to [127.0.0.1](http://127.0.0.1:8781/) only. A fresh checkout contains the [replay](simlab/desktop/retry.mp4), [200 records](simlab/autonomous.json) and [timing audit](simlab/desktop/audit.json). The laptop copy also links to the older SimLab pages in simlab/runs/dashboard. Stop the foreground server with Ctrl+C.
+
+**156/200 full tasks passed (78%).** All 40 undisturbed controls passed without false alarms. All 160 injected syringe drops triggered alarms 30–40 ms after friction changed (median 40 ms). Of these, 116/160 (72.5%) completed the full task. The 33 early stops count as failures. Nine finished episodes exceeded the force limit.
+
+At 100 Hz, four consecutive thumb and index readings above 0.2 N establish a grasp. Three consecutive samples with the weaker reading below 0.05 N trigger a retry while closing pressure is commanded. The detector receives no fault schedule. Above 850 mm finger height the hand opens, rescans depth and retries once before resuming transport. Success requires the original walking, stability, force and two-item box checks plus a retry lift over 75 mm with at least 200 ms of elevated two-pad contact.
+
+The experiment varies syringe position, friction-loss timing during lift and the direction and speed of a post-drop impulse. Catheter placement is required but catheter slips are untested. This is a tactile controller with inverse kinematics in MuJoCo. Planned leg commands are cached across trials while dynamics run from the start. Both arms of the comparison use three wrist IK iterations and rim observations every 300 ms.
+
+**Timing limitation.** The original fault timer paused during retries, prolonging low friction for some late drops. The default now restores friction after 220 ms of simulated time. Rerunning all 41 seeds with injection tick 1265 or later changed passes from 23 to 28 (nine gained, four lost). The dashboard keeps the original scores separate. A fresh full evaluation with the corrected timer remains to be done.
+
+From simlab with MuJoCo, G1 and Inspire assets, use a fresh output name to run a new experiment. Existing JSONL files resume completed seeds. Run sequentially on memory-constrained laptops. For example, `python auto_sort.py 2000 10 runs/new.jsonl` uses the corrected timer. The original protocol and paired audit are reproduced with these commands.
+
+```sh
+python auto_sort.py 1000 100 runs/auto_a.jsonl legacy
+python auto_sort.py 1100 100 runs/auto_b.jsonl legacy
+python auto_sort.py 1000 200 runs/auto_late.jsonl late
+python audit_auto.py
+```
+
 ## G1 | Walking, syringe recovery and two-item delivery
 
 [Recorded trials](simlab/sort_results.json) · [Full routine](simlab/sort_retry.py) · [Matched comparison](simlab/roll_place.py)
