@@ -1,3 +1,37 @@
+## G1 | Syringe and catheter recovery
+
+Start [SimLab](START_SIMLAB.cmd) and open the [laptop report](http://127.0.0.1:8781/dual.html). [Replay](simlab/desktop/catheter.mp4) the catheter slip at 19.5 seconds or inspect [all 200 trials](simlab/desktop/dual.json).
+
+**185/200 full tasks passed (92.5%)** using MuJoCo, inverse kinematics, camera rescans and tactile feedback. Seeds 4000-4199 cover 38/40 undisturbed passes, 69/80 syringe disturbance passes and 78/80 catheter disturbance passes. All 160 verified drops triggered alarms 30-40 ms after disturbance onset. Seven trials stopped for loss of pinch or alignment, six missed catheter placement and three exceeded 10 N. One failed both placement and force. The earlier series used different seeds and disturbances, so the two scores are not a paired comparison.
+
+The test varies syringe position, drop timing and syringe impulse. The flexible catheter starts in a fixed pose. Friction falls for 220 ms. To dislodge the hooked tube the test also partially opens the hand for 150 ms. A drop requires an initial pinch, more than 15 mm descent and loss of two-pad contact at 170 ms. The detector only uses planned closure and touch. After four firm samples, three weak samples on either pad for the syringe or both for the catheter trigger a retry. The catheter retry waits at least 170 ms after detection and turns the waist for a fresh camera view. Success requires a retry lift over 75 mm, 200 ms of elevated two-pad contact, stable walking, both items in the green box and forces below 10 N.
+
+Two controls and 21 syringe tests triggered additional catheter alarms. Both pads still touched the catheter at 19 of those 21 alarms. Next, check pressure loss against camera motion before opening, randomize catheter pose and reduce syringe transport failures.
+
+### Reproduce
+
+From simlab with G1 and Inspire assets installed, use fresh output paths for a new run. Existing JSONL files resume by seed. The report builder validates both shards and replaces desktop/dual.json. The laptop dashboard uses runs/dashboard when present, so copy the new dual.json there after reviewing it.
+
+~~~sh
+python dual_sort.py 4000 100 runs/dual4000.jsonl
+python dual_sort.py 4100 100 runs/dual4100.jsonl
+python dual_report.py
+python -c "from replay_retry import catheter; catheter()"
+python -m unittest discover -s tests -v
+~~~
+
+Local suite ran 54 tests with 49 passes and 5 skips. FFmpeg decoded all 782 video frames.
+
+### Separate Kaggle experiment
+
+[Dual T4 notebook](simlab/Masked-T4.ipynb) trains SigLIP vision and language adapters with a 10% touch masking probability and fits 13 arm and finger outputs. The selected checkpoint classified 10/10 validation examples correctly. Eight layouts trained the continuous readout. On layouts 6408 and 6409 mean absolute errors were 1.375 mrad for the arm and 0.103 mrad for the fingers. These small offline measurements still need independent closed-loop evaluation. The above task scores belong to the feedback controller.
+
+### Isaac Sim preparation
+
+Run python export_isaac.py under simlab to rebuild runs/isaac. MuJoCo reloaded 91 bodies, 88 joints, 59 meshes, 289 geoms, two cameras, six sensors and 53 actuators. On an eligible free Linux GPU image run python rtx_check.py with vulkaninfo installed, then the [NVIDIA compatibility checker](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/requirements.html). The untested isaac_probe.py targets the Isaac Sim 5.1 Python environment and checks import and timeline advancement only. Graphics access, collision fidelity, sensing and task transfer remain unverified.
+
+## Earlier syringe-only disturbance benchmark
+
 ## G1 | Autonomous grip loss detection on a laptop
 
 Run [START_SIMLAB.cmd](START_SIMLAB.cmd) on Windows or run `python simlab/local_lab.py --open`. The dashboard binds to [127.0.0.1](http://127.0.0.1:8781/) only. A fresh checkout contains the [replay](simlab/desktop/retry.mp4), [200 records](simlab/autonomous.json) and [timing audit](simlab/desktop/audit.json). The laptop copy also links to the older SimLab pages in simlab/runs/dashboard. Stop the foreground server with Ctrl+C.

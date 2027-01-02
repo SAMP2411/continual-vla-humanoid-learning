@@ -25,7 +25,40 @@ def record(seed=1002):
         and agent.result["retry_min_z"] > 0.68
     ):
         raise RuntimeError("Demo did not pass")
-    output = Path(__file__).parent / "runs/dashboard/retry.mp4"
+    render(m, frames, "retry.mp4", agent.alarm)
+
+
+def catheter(seed=4003):
+    from dual_sort import Both
+
+    m = scene(wide=True)
+    m.vis.quality.shadowsize = 2048
+    m.vis.quality.offsamples = 4
+    fault = Fault(seed, item=1)
+    fault.original = m.geom_friction[[m.geom(n).id for n in ("thumb", "index")]]
+    with mj.Renderer(m, 480, 640) as r:
+        agent = Both(r)
+        _, frames, result = episode(
+            m, r, seed, 1, None, None, agent, None, None, gait={}, fault=fault
+        )
+    retry = agent.retries[1]
+    if not (
+        result["success"]
+        and fault.slipped
+        and fault.duration_ms == 220
+        and retry
+        and retry["held"] >= 200
+        and retry["lift"] > 75
+        and retry["retry_min_z"] > 0.68
+        and retry["retry_peak"] < 10
+    ):
+        raise RuntimeError("Catheter replay failed")
+    print(fault.drop, retry, flush=True)
+    render(m, frames, "catheter.mp4", agent.alarms[1])
+
+
+def render(m, frames, filename, alarm):
+    output = Path(__file__).parent / "runs/dashboard" / filename
     output.parent.mkdir(exist_ok=True, parents=True)
     d = mj.MjData(m)
     cam = mj.MjvCamera()
@@ -76,7 +109,7 @@ def record(seed=1002):
             encoder.stdin.write(r.render().tobytes())
     if encoder.returncode:
         raise RuntimeError("Video encoding failed")
-    print(output, len(frames), agent.alarm)
+    print(output, len(frames), alarm)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import mujoco as mj
 import numpy as np
-from g1_coil import contacts, episode, scene
+from g1_coil import OPEN, contacts, episode, scene
 from sort_retry import Slip
 
 
@@ -18,13 +18,13 @@ class Loss:
         self.good = self.bad = 0
         self.armed = False
 
-    def update(self, closed, forces):
+    def update(self, closed, forces, require_both=False):
         if not closed:
             self.__init__()
             return False
         self.good = self.good + 1 if min(forces) > 0.2 else 0
         self.armed |= self.good >= 4
-        self.bad = self.bad + 1 if min(forces) < 0.05 else 0
+        self.bad = self.bad + 1 if (max if require_both else min)(forces) < 0.05 else 0
         return self.armed and self.bad >= 3
 
 
@@ -48,7 +48,8 @@ class Autonomous(Slip):
 class Fault:
     """Simulation-only intervention. No references to the detector."""
 
-    def __init__(self, seed, legacy=False):
+    def __init__(self, seed, legacy=False, item=0):
+        self.item = item
         self.legacy = legacy
         self.deadline = None
         self.duration_ms = None
@@ -58,24 +59,26 @@ class Fault:
         self.drop = None
         self.slipped = False
 
-    def apply(self, m, d, a, tick):
-        if a or self.when is None:
+    def apply(self, m, d, a, tick, target=None, fingers=None):
+        if a != self.item or self.when is None:
             return
         pads = [m.geom(n).id for n in ("thumb", "index")]
-        body = d.body("syringe")
+        name = ("syringe", "catheter")[a]
+        body = d.body(name)
         if tick == self.when:
-            self.gripped = {"thumb", "index"} <= contacts(m, d, "syringe")
+            self.gripped = {"thumb", "index"} <= contacts(m, d, name)
             self.z = float(body.xpos[2])
             self.deadline = d.time + 0.220
             m.geom_friction[pads] = [0.001, 0.00001, 0.00001]
+        if a and self.when <= tick < self.when + 75:
+            # Partial actuator opening simulates loss of grip on the thin tube.
+            target[fingers] += 0.38 * (OPEN - target[fingers])
         if tick == self.when + 85:
             self.drop = round(1000 * (self.z - body.xpos[2]), 2)
             self.slipped = bool(
-                self.gripped
-                and self.drop > 15
-                and not {"thumb", "index"} <= contacts(m, d, "syringe")
+                self.gripped and self.drop > 15 and not {"thumb", "index"} <= contacts(m, d, name)
             )
-            if self.slipped:
+            if self.slipped and not a:
                 addr = m.jnt_dofadr[m.body("syringe").jntadr[0]]
                 m.dof_damping[addr] = 0.08
                 d.qvel[addr] += self.speed

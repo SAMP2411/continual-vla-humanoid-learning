@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-item recovery | SimLab Robotics</title>
+<link rel="stylesheet" href="/menu.css">
+<script defer src="/assets/lucide.min.js"></script><script defer src="/menu.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#142744;font:16px/1.55 system-ui}
+main{padding:32px 16px 70px;max-width:900px;margin:auto}h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:21px;margin:0 0 10px}small,a{color:#2155be;font-weight:650}section,article{background:white;border:1px solid #dfe6f2;border-radius:16px;padding:18px;margin:14px 0}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+article{margin:0;text-transform:capitalize}strong{display:block;color:#07695e;font-size:30px}
+article span{display:block;font-size:14px;text-transform:none}video{width:100%;border-radius:10px;background:#10203a}
+select{font:inherit;padding:5px;border-radius:6px;margin:4px}table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #dee5ee;text-align:left}th{position:sticky;top:0;background:#e8effa}tr.fail{color:#983416;background:#fff7f2}p{margin:8px 0 16px}
+</style>
+<main><small>SIMLAB ROBOTICS &nbsp; / &nbsp; UNITREE G1 &nbsp; / &nbsp; MUJOCO</small>
+<h1>Recovering a dropped medical item</h1>
+<p>Walk to the workstation. Use the Inspire thumb and index finger to transfer a syringe and a flexible catheter into a 15 &times; 15 &times; 5 cm green box.</p>
+<h2 id="score">Reading local trials...</h2><div id="cards"></div>
+<p id="extra"></p>
+<section><h2>Watch the catheter retry &middot; seed 4003</h2>
+<video controls muted playsinline preload="metadata" src="/catheter.mp4"></video>
+<p>At about 19.5 seconds the grip weakens. The robot opens its fingers, turns its waist to clear the view, rescans the work surface and tries again.</p></section>
+<section><h2>What counts as recovery?</h2>
+<p>The test changes friction for 220 ms. A dropped syringe receives a rolling impulse. The catheter test also partially opens the fingers for 150 ms. Syringe position and fault timing vary. The catheter starts in a fixed pose.</p>
+<p>The controller samples touch at 100 Hz. After a firm pinch, three weak samples on either pad for the syringe or both pads for the catheter trigger an alarm. The controller gets no fault schedule. Simulation contacts and drop height are checked separately.</p>
+<p>Each retry must lift more than 75 mm and maintain elevated two-pad contact for at least 200 ms. The full task also requires stable walking, both items placed and measured fingertip peaks below 10 N. Early stops count as failures.</p></section>
+<section><h2>Inspect the trials</h2>
+<label>Disturbance <select id="group"><option value="">All</option><option>control</option><option>syringe</option><option>catheter</option></select></label>
+<label><input type="checkbox" id="failed"> Failures only</label> &nbsp; <a href="/dual.json" download>Download JSON</a>
+<div style="overflow:auto;max-height:400px"><table><thead><tr><th>Seed</th><th>Test</th><th>Drop mm</th><th>Alarm ms</th><th>Catheter alarm</th><th>Peak N</th><th>Outcome</th></tr></thead><tbody id="data"></tbody></table></div></section>
+<section><small>KAGGLE &nbsp; / &nbsp; TWO T4 GPUs</small><h2>Separate vision, language and touch training</h2>
+<p>We randomly masked 10% of touch inputs while fitting SigLIP adapters. The selected checkpoint classified 10 of 10 validation examples correctly. On two held-out layouts, prediction errors averaged 1.375 mrad for the arm and 0.103 mrad for the fingers.</p>
+<p>These are offline measurements. The physical trials above use inverse kinematics and sensor feedback. They do not measure the trained policy. Isaac Sim still needs a compatible RTX machine.</p></section></main>
+<script>
+const el=id=>document.getElementById(id);
+fetch('/dual.json').then(r=>r.json()).then(rows=>{
+ const passed=g=>g.filter(r=>r.success).length;
+ el('score').textContent=passed(rows)+' of '+rows.length+' full tasks passed';
+ for(const item of ['control','syringe','catheter']){
+  const g=rows.filter(r=>r.item===item);
+  const a=document.createElement('article');
+  const detail=item==='control'?g.filter(r=>r.alarms.some(Boolean)).length+' with alarms':
+   g.filter(r=>r.slip&&r.delay!==null&&r.delay>=0).length+' verified drops with alarms';
+  a.innerHTML=item+'<strong>'+passed(g)+' / '+g.length+'</strong><span>'+detail+'</span>';
+  el('cards').append(a);
+ }
+ el('extra').textContent=rows.filter(r=>r.item==='syringe'&&r.alarms[1]!=null).length+' syringe tests also triggered a catheter alarm. For '+rows.filter(r=>r.item==='syringe'&&r.pinched_at_alarm[1]).length+' of these, both fingertips still touched the catheter at the alarm. Low pressure alone does not prove a drop.';
+ function show(){
+  el('data').replaceChildren();
+  for(const r of rows){
+   if((el('failed').checked&&r.success)||(el('group').value&&r.item!==el('group').value))continue;
+   const tr=el('data').insertRow();
+   if(!r.success)tr.className='fail';
+   const peak=r.peak_N?Math.max(...r.peak_N.flat()):null;
+   const outcome=r.success?'Pass':r.error||(peak>=10?'Force limit':r.placed?.includes(false)?'Placement':'Other checks');
+   for(const v of [r.seed,r.item,r.drop,r.delay,r.alarms[1]==null?'-':r.pinched_at_alarm[1]?'Both in contact':'Contact lost',peak,outcome])tr.insertCell().textContent=v??'-';
+  }
+ }
+ el('group').onchange=el('failed').onchange=show;show();
+}).catch(()=>el('score').textContent='Trial records unavailable');
+</script></html>

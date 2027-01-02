@@ -111,14 +111,17 @@ def locate(m, d):
     )
 
 
-def control(env, goal, policy=None, record=None, stabilize=False, delivery=None, scratch=None):
+def control(
+    env, goal, policy=None, record=None, stabilize=False, delivery=None, scratch=None, item=0
+):
+    name = ("syringe", "catheter")[item]
     m, d, advance, state, hold, cols = env
     arm = m.actuator_trnid[cols[:7], 0]
     q = m.jnt_qposadr[arm]
     hand = mj.MjData(m) if scratch is None else scratch
     hand.qpos[:] = d.qpos
     origin = d.body("right_wrist_yaw_link").xpos + ROT @ PAD
-    start = d.body("syringe").xpos.copy()
+    start = d.body(name).xpos.copy()
     target = hold.copy()
     contact = 0
     peak = 0.0
@@ -141,7 +144,10 @@ def control(env, goal, policy=None, record=None, stabilize=False, delivery=None,
             ik(m, hand, "right_wrist_yaw_link", pos - ROT @ PAD, ROT, arm, 3)
             target[cols] = np.r_[
                 hand.qpos[q],
-                OPEN + (CLOSED[0] - OPEN) * close * (1 - 0.008 * np.tanh(force.mean() / 2)),
+                OPEN
+                + (CLOSED[item] - OPEN)
+                * close
+                * (1 - (0 if item else 0.008) * np.tanh(force.mean() / 2)),
             ]
             if record is not None:
                 record.append(np.r_[features, target[cols]])
@@ -160,16 +166,14 @@ def control(env, goal, policy=None, record=None, stabilize=False, delivery=None,
         if j == 99:
             miss = float(
                 np.linalg.norm(
-                    (d.geom("thumb").xpos + d.geom("index").xpos) / 2 - d.body("syringe").xpos
+                    (d.geom("thumb").xpos + d.geom("index").xpos) / 2 - d.body(name).xpos
                 )
             )
-        if d.body("syringe").xpos[2] - start[2] > 0.075 and {"thumb", "index"} <= contacts(
-            m, d, "syringe"
-        ):
+        if d.body(name).xpos[2] - start[2] > 0.075 and {"thumb", "index"} <= contacts(m, d, name):
             contact += 10
         peak = max(peak, float(force.max()))
     result = dict(
-        lift=round(float(d.body("syringe").xpos[2] - start[2]) * 1000, 1),
+        lift=round(float(d.body(name).xpos[2] - start[2]) * 1000, 1),
         held=contact,
         peak=round(peak, 2),
         error=round(miss * 1000, 2),

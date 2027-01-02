@@ -26,7 +26,7 @@ CLOSED = np.array(
 )
 
 
-def scene(wide=False):
+def scene(wide=False, xml_only=False):
     root = build(xml_only=True)
     w = root.find("worldbody")
     torso = w.find(".//body[@name='torso_link']")
@@ -178,6 +178,8 @@ def scene(wide=False):
             tube(b, s * 0.006, 0.003, 0.005, 0.00024, kind="capsule")
             if j == 15 and s > 0:
                 tube(b, 0.014, 0.005, 0.005, 0.0004, ".58 .74 .8 1")
+    if xml_only:
+        return root
     return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
@@ -448,7 +450,7 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial, gait=None, fau
                         target[m.actuator("R_" + digit + "_" + joint).id] = 1.45 * mix
 
                 if fault is not None:
-                    fault.apply(m, d, a, tick)
+                    fault.apply(m, d, a, tick, target, fingers)
                 if servo is not None:
                     if hasattr(servo, "sense"):
                         servo.physics_hook = fault.advance if fault is not None else None

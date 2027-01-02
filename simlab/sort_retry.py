@@ -43,9 +43,22 @@ class Slip:
             raise RuntimeError(f"No slip: {drop}")
         self.regrasp(m, d, target, hands, frames, forces, drop)
 
-    def regrasp(self, m, d, target, hands, frames, forces, drop=None):
+    def regrasp(
+        self,
+        m,
+        d,
+        target,
+        hands,
+        frames,
+        forces,
+        drop=None,
+        item=0,
+        scan=None,
+        settle=75,
+        relief=0.04,
+    ):
         advance = stepper(m, d)
-        retry = Resume(0.04)
+        retry = Resume(relief)
         steps = 0
 
         def step(cmd, monitor=None):
@@ -55,8 +68,8 @@ class Slip:
                 if getattr(self, "physics_hook", None) is not None:
                     self.physics_hook(m, state)
                 retry.monitor(state)
-                forces[0] = np.maximum(
-                    forces[0], [state.sensor(k).data[0] for k in ("thumb", "index")]
+                forces[item] = np.maximum(
+                    forces[item], [state.sensor(k).data[0] for k in ("thumb", "index")]
                 )
                 if steps % 20 == 0:
                     frames.append(state.qpos.copy())
@@ -69,18 +82,27 @@ class Slip:
         for _ in range(30):
             step(opened)
         if self.speed is None:
-            for _ in range(75):
+            for _ in range(settle):
                 step(opened)
             trace = None
         else:
             trace = disturb(m, d, step, opened, self.speed, 0.08)
-        goal = locate(m, d)
+        if item:
+            clear = opened.copy()
+            clear[12] -= 0.48
+            for j in range(1, 81):
+                step(opened + (clear - opened) * blend(j / 80))
+            goal = scan()
+            for j in range(1, 81):
+                step(clear + (opened - clear) * blend(j / 80))
+        else:
+            goal = locate(m, d)
         if goal is None:
-            raise RuntimeError("No syringe in depth scan")
+            raise RuntimeError("No catheter in depth scan" if item else "No syringe in depth scan")
         goal[2] += self.height_mm / 1000
         env = (m, d, step, None, target.copy(), cols)
         saved = hands.qpos.copy()
-        self.result = control(env, goal, delivery=retry, scratch=hands)
+        self.result = control(env, goal, delivery=retry, scratch=hands, item=item)
         hands.qpos[:] = saved
         if trace is None:
             return
