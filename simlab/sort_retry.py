@@ -100,9 +100,13 @@ class Slip:
         if goal is None:
             raise RuntimeError("No catheter in depth scan" if item else "No syringe in depth scan")
         goal[2] += self.height_mm / 1000
+        prepare = getattr(self, "prepare", None)
+        feedback = prepare(m, d, item, goal) if prepare else None
         env = (m, d, step, None, target.copy(), cols)
         saved = hands.qpos.copy()
-        self.result = control(env, goal, delivery=retry, scratch=hands, item=item)
+        self.result = control(
+            env, goal, delivery=retry, scratch=hands, item=item, feedback=feedback
+        )
         hands.qpos[:] = saved
         if trace is None:
             return

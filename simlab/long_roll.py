@@ -112,7 +112,15 @@ def locate(m, d):
 
 
 def control(
-    env, goal, policy=None, record=None, stabilize=False, delivery=None, scratch=None, item=0
+    env,
+    goal,
+    policy=None,
+    record=None,
+    stabilize=False,
+    delivery=None,
+    scratch=None,
+    item=0,
+    feedback=None,
 ):
     name = ("syringe", "catheter")[item]
     m, d, advance, state, hold, cols = env
@@ -135,6 +143,8 @@ def control(
         )
         close = blend((j - 80) / 20)
         force = np.array([d.sensor(s).data[0] for s in ["thumb", "index"]])
+        if feedback is not None:
+            pos, close = feedback(j, pos, close, force, mix)
         hand.qpos[:7] = d.qpos[:7]
         if delivery is not None:
             target[12] = hold[12] + delivery.turn(goal) * mix

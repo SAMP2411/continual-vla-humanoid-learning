@@ -252,7 +252,9 @@ def run(
         return episode(m, r, dx, curl, hook, policy, servo, recovery, trial)
 
 
-def episode(m, r, dx, curl, hook, policy, servo, recovery, trial, gait=None, fault=None):
+def episode(
+    m, r, dx, curl, hook, policy, servo, recovery, trial, gait=None, fault=None, catheter_xy=None
+):
     hands = mj.MjData(m)
     fingers = [m.actuator(n).id for n in DIGITS]
     start = 11.0
@@ -331,6 +333,9 @@ def episode(m, r, dx, curl, hook, policy, servo, recovery, trial, gait=None, fau
                 d.qpos[:] = ref.qpos
                 addr = m.jnt_qposadr[m.body("syringe").jntadr[0]]
                 d.qpos[addr : addr + 2] += offset
+                if catheter_xy is not None:
+                    root = m.jnt_qposadr[m.body("catheter").jntadr[0]]
+                    d.qpos[root : root + 2] += catheter_xy
                 if trial is not None:
                     trial.randomize(m, d, rng)
                 mj.mj_forward(m, d)

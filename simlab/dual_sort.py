@@ -59,13 +59,26 @@ class Both(Slip):
         self.retries[a] = self.result
 
 
-def trial(m, r, seed, gait):
+def trial(m, r, seed, gait, agent=None, catheter_xy=None):
     item = int(seed % 5 in (3, 4))
     fault = Fault(seed, item=item)
     fault.original = m.geom_friction[[m.geom(n).id for n in ("thumb", "index")]]
-    agent = Both(r)
+    agent = agent or Both(r)
     try:
-        row = episode(m, r, seed, 1, None, None, agent, None, None, gait=gait, fault=fault)[2]
+        row = episode(
+            m,
+            r,
+            seed,
+            1,
+            None,
+            None,
+            agent,
+            None,
+            None,
+            gait=gait,
+            fault=fault,
+            catheter_xy=catheter_xy,
+        )[2]
     except RuntimeError as err:
         if str(err) not in (
             "No catheter in depth scan",
@@ -112,7 +125,7 @@ def trial(m, r, seed, gait):
     return row
 
 
-def run(first, count, file):
+def run(first, count, file, evaluate=trial):
     m = scene(wide=True)
     m.vis.global_.offwidth = 640
     m.vis.global_.offheight = 480
@@ -133,7 +146,7 @@ def run(first, count, file):
             for x, v in zip(arrays, initial, strict=True):
                 x[:] = v
             start = time.monotonic()
-            row = trial(m, r, seed, gait)
+            row = evaluate(m, r, seed, gait)
             with file.open("a") as f:
                 print(json.dumps(row), file=f)
             print(
